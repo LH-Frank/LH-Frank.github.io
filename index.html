@@ -1,0 +1,59 @@
+---
+layout: page
+profile_home: true
+description: Personal website of Hua Lin, with projects, awards, and writing on computer vision.
+---
+
+{% assign profile = site.data.profile %}
+<section id="about-me" class="profile-hero" aria-labelledby="profile-name">
+  {% if site.owner.avatar %}
+    <div class="profile-avatar">
+      <img src="{{ site.owner.avatar | relative_url }}" alt="{{ site.owner.name | escape }}’s avatar" width="1080" height="1080">
+    </div>
+  {% endif %}
+  <div class="profile-intro">
+    <p class="profile-kicker">About Me</p>
+    <h1 id="profile-name">{{ site.owner.name | escape }}</h1>
+    <p class="profile-summary">{{ profile.summary | escape }}</p>
+    <div class="profile-contact">
+      {% if site.owner.email %}<a href="mailto:{{ site.owner.email }}">Email</a>{% endif %}
+      {% if site.owner.github %}<a href="https://github.com/{{ site.owner.github }}">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if site.owner.cv %}<a href="{{ site.owner.cv | relative_url }}">CV <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="profile-grid">
+  {% for link in site.links offset: 1 %}
+    {% assign section = profile[link.section] %}
+    <section id="{{ link.section }}" class="profile-section" aria-labelledby="{{ link.section }}-title">
+      <header class="profile-section-header">
+        <h2 id="{{ link.section }}-title">{{ link.title | escape }}</h2>
+        {% if section.archive_label and link.archive %}
+          <a href="{{ link.archive | relative_url }}">{{ section.archive_label | escape }} <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </header>
+      {% if section.entries.size > 0 %}
+        <ul class="profile-entries">
+          {% for entry in section.entries %}
+            <li>
+              {% if entry.date %}
+                <time datetime="{{ entry.date | escape }}">{{ entry.date_label | default: entry.date | escape }}</time>
+              {% endif %}
+              <h3>
+                {% if entry.url %}
+                  <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+                {% else %}
+                  {{ entry.title | escape }}
+                {% endif %}
+              </h3>
+              {% if entry.detail %}<p>{{ entry.detail | escape }}</p>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="profile-empty">{{ section.empty | escape }}</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>

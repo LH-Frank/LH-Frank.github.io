@@ -1,10 +1,10 @@
 ---
 layout: page
 permalink: /blogs/PaperReview/20251026-LoCoRE/LoCoRE/index.html
-title: RankCLIP
+title: LoCoRE
 ---
 
-# RankCLIP
+# LoCoRE
 
 #### 论文主要方法总结
 

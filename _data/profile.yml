@@ -1,0 +1,44 @@
+summary: I write about computer vision and vision–language research, including image re-ranking and image–text pretraining.
+
+publications:
+  empty: No publications listed yet.
+  entries: []
+
+projects:
+  empty: No projects listed yet.
+  entries:
+    - title: Personal Website
+      detail: Jekyll site for my CV and research notes.
+      url: https://github.com/LH-Frank/LH-Frank.github.io
+
+awards:
+  archive_label: All awards
+  empty: No awards listed yet.
+  entries:
+    - title: CCPC National Invitational · Gold Medal
+      date: "2024-05"
+      date_label: May 2024
+    - title: 47th ICPC Asia Regional Contest · Silver Medal
+      date: "2022-11"
+      date_label: Nov 2022
+
+experience:
+  empty: No experience listed yet.
+  entries: []
+
+technical-report:
+  empty: No technical reports listed yet.
+  entries: []
+
+blog:
+  archive_label: All posts
+  empty: No posts listed yet.
+  entries:
+    - title: "RankCLIP: Ranking-Consistent Language-Image Pretraining"
+      date: "2025-10-26"
+      date_label: 26 Oct 2025
+      url: /blogs/PaperReview/20251026-RankCLIP/RankCLIP/
+    - title: "LoCoRE: Image Re-ranking with Long-Context Sequence Modeling"
+      date: "2025-10-26"
+      date_label: 26 Oct 2025
+      url: /blogs/PaperReview/20251026-LoCoRE/LoCoRE/
