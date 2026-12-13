@@ -4,7 +4,7 @@ title: "ViT-22B｜QK-Norm 为什么要放在点积之前？"
 description: "借视觉模型的发散实验，解释 Qwen3 对注意力分数尺度的控制。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/vit-22b/
 ---
 

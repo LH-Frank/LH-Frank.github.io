@@ -4,7 +4,7 @@ title: "YaRN｜为什么扩展上下文时不能把所有距离等比压缩？"
 description: "将频段缩放、注意力温度和训练长度拆开，读懂长文本困惑度的边界。"
 topic: Long Context
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/long-context/yarn/
 ---
 

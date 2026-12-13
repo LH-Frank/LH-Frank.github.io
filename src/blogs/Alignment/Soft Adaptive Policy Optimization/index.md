@@ -4,7 +4,7 @@ title: "SAPO｜为什么对负优势 token 的更新要更谨慎？"
 description: "从策略概率比和软门控出发，拆解 Qwen3-VL 的可验证任务训练。"
 topic: Alignment
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/alignment/soft-adaptive-policy-optimization/
 ---
 

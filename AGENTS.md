@@ -37,6 +37,8 @@
 
 ## 技术报告与论文博客归档
 
+- 论文博客的 Front Matter 统一使用不加引号的完整时间戳，例如 `date: 2026-12-13 00:00:00 +0800`。GitHub Pages 的 Jekyll 3.10 在合并博客索引时无法直接比较仅含日期的 Date 和含时区的 Time。
+
 - 界面按 Model 和 Module 分组。报告条目填写 `model`，博客使用 `topic` 表示模块，保留历史主题时另填 `module`。名称与目录对应，筛选项和计数由模板生成。
 
 - 技术报告使用 `src/technical_reports/<Model>/<报告名称>/index.md`。按模型家族分组，例如 Qwen、Minimax、GPT。在同级 `reference/` 保存报告原文，并在 `_data/profile.yml` 的 `technical-report.entries` 登记标题、日期、摘要和永久链接。

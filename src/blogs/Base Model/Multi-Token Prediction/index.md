@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "多 token 预测为什么可能学得更好，却未必生成得更快？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "分开看训练监督与推测解码，理解代码通过率、接受长度和实际延迟。"

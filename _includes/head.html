@@ -14,6 +14,23 @@
 <link rel="icon" href="{{ site.owner.avatar | relative_url }}">
 <link rel="apple-touch-icon" href="{{ site.owner.avatar | relative_url }}">
 <script>
+  {% if page.profile_home %}
+  // Old bookmarks used homepage fragments for sections that now have their own pages.
+  const oldSections = {
+    '#blog': "{{ '/blogs/' | relative_url }}",
+    '#technical-report': "{{ '/technical-reports/' | relative_url }}",
+    '#publications': "{{ '/publications/' | relative_url }}",
+    '#projects': "{{ '/projects/' | relative_url }}",
+    '#awards': "{{ '/awards/' | relative_url }}",
+    '#experience': "{{ '/experience/' | relative_url }}"
+  };
+  function openOldSection() {
+    const path = oldSections[location.hash];
+    if (path) location.replace(path + location.search);
+  }
+  window.addEventListener('hashchange', openOldSection);
+  openOldSection();
+  {% endif %}
   try {
     if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
   } catch {}

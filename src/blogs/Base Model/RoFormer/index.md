@@ -4,7 +4,7 @@ title: "RoFormer｜绝对位置的旋转如何变成相对距离？"
 description: "从二维旋转推导 RoPE，再看图像行列和视频时间为什么需要分开编码。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/roformer/
 ---
 

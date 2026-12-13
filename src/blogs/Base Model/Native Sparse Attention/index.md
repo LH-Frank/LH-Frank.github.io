@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Native Sparse Attention 为什么要成块读取？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "稀疏率相同，访存成本可能相差很大。理解压缩、选择与局部窗口各自保留了什么。"

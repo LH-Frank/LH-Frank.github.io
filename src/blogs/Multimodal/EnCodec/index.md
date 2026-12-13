@@ -4,7 +4,7 @@ title: "EnCodec｜多个码本怎样逐层补回声音细节？"
 description: "从残差向量量化到听感实验，解释 Qwen Omni 中语音编码和生成的分工。"
 topic: Multimodal
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/multimodal/encodec/
 ---
 

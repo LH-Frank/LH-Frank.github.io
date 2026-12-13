@@ -4,7 +4,7 @@ title: "GQA｜七个查询头共享键值，为什么仍能看向不同地方？
 description: "从 KV 缓存到 T5 转换实验，区分查询自由度、内存流量和解码速度。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/gqa/
 ---
 

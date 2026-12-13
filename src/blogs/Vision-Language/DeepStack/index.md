@@ -4,7 +4,7 @@ title: "DeepStack｜视觉细节能否沿网络深度传递？"
 description: "比较多尺度输入和多层 ViT 特征，解释保留序列长度时付出的额外成本。"
 topic: Vision-Language
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/vision-language/deepstack/
 ---
 

@@ -4,7 +4,7 @@ title: "Muon｜为什么优化器要知道权重矩阵的形状？"
 description: "比较更新方向和步幅，理解 Qwen3.8-Next 为什么保留一部分 AdamW。"
 topic: Pre-training
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/pre-training/muon/
 ---
 

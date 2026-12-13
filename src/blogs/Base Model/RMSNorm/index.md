@@ -4,7 +4,7 @@ title: "RMSNorm｜去掉减均值之后，归一化保留了什么？"
 description: "从一个两维例子区分缩放与平移，再看前置归一化和 QK-Norm 的不同位置。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/rmsnorm/
 ---
 

@@ -4,7 +4,7 @@ title: "DPO｜不用单独训练奖励模型，偏好信号从哪里来？"
 description: "将一个最小回答对代入目标函数，比较 Qwen2 的在线配对与 Qwen2.5 的离线验证。"
 topic: Alignment
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/alignment/direct-preference-optimization/
 ---
 

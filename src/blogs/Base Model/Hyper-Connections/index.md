@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "从 Hyper-Connections 到门控残差，四条流如何共享一次计算？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "比较跨层特征的读取、写入与混合，解释为什么消融时要控制归一化。"

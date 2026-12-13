@@ -4,7 +4,7 @@ title: "MInference｜长文档的第一枚输出为何要等这么久？"
 description: "拆开离线模式搜索和在线关键位置选择，分析百万长度预填充的精度代价。"
 topic: Long Context
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/long-context/minference/
 ---
 

@@ -4,7 +4,7 @@ title: "Fill-in-the-Middle｜为什么会补一整行，却不会补半个变量
 description: "从片段重排到字符级切分，分析代码中间补全的训练分布。"
 topic: Pre-training
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/pre-training/fill-in-the-middle/
 ---
 

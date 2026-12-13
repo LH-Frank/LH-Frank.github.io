@@ -4,7 +4,7 @@ title: "NaViT｜不同长宽比的图片怎样放进同一个批次？"
 description: "从补丁打包到注意力掩码，分析动态分辨率的计算预算。"
 topic: Vision-Language
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/vision-language/navit/
 ---
 

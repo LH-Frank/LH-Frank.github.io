@@ -4,7 +4,7 @@ title: "SigLIP 2｜整图匹配学得好，为什么还要训练局部特征？"
 description: "从图文匹配、区域描述到掩码预测，分析视觉编码器为文档理解提供的信号。"
 topic: Vision-Language
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/vision-language/siglip-2/
 ---
 

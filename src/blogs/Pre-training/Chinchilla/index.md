@@ -4,7 +4,7 @@ title: "Chinchilla｜算力固定时，应该增加参数还是多读数据？"
 description: "理解等计算量曲线，以及 Qwen2.5 为什么还要预测学习率和批量。"
 topic: Pre-training
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/pre-training/chinchilla/
 ---
 

@@ -4,7 +4,7 @@ title: "Matryoshka 表示学习｜截短向量之后，为什么还能检索？"
 description: "把向量前缀当成多个训练目标，分析索引容量、召回率和重排成本。"
 topic: Retrieval
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/retrieval/matryoshka-representation-learning/
 ---
 

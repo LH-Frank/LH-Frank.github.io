@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Qwen Sparse Attention 怎样学会挑出关键片段？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "从索引蒸馏到百万长度检索，解读 Qwen3.8-Next 报告中的 QSA 对照实验。"

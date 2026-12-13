@@ -4,7 +4,7 @@ title: "MoE 负载均衡｜为什么每篇文档都均匀分配，反而妨碍�
 description: "比较微批量与全局批量的统计范围，区分路由专门化和设备负载。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/demons-in-the-detail/
 ---
 

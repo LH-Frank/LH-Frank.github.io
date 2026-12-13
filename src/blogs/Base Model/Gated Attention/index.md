@@ -4,7 +4,7 @@ title: "Gated Attention｜读完上下文后，注意力头能否选择少写一
 description: "从首位置注意力聚集到输出门控，区分注意力分配、写入和计算稀疏。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/gated-attention/
 ---
 

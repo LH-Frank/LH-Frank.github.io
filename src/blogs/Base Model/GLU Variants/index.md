@@ -4,7 +4,7 @@ title: "SwiGLU｜前馈层多一条投影，比较时要缩掉多少宽度？"
 description: "用参数预算推导门控层宽度，再看原论文怎样分离激活函数与乘法的作用。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/glu-variants/
 ---
 

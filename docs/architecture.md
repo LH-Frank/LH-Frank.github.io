@@ -20,6 +20,10 @@ About Me 独占根路径。七个分类的入口均在 `src/` 下，公开地址
 
 ## 内容与共享资源
 
+旧首页的 `/#blog`、`/#technical-report` 等书签由首页脚本跳转至对应的独立栏目。关闭 JavaScript 时仍可直接使用顶部导航。
+
+GitHub Pages 从 main 分支根目录构建。本站本地使用 Jekyll 4.4.1，远端构建日志显示 Jekyll 3.10.0。为兼容两个版本，参与博客排序的页面日期统一写为带时区的完整时间戳，例如 `date: 2026-12-13 00:00:00 +0800`。技术报告列表单独对 YAML 日期字符串排序。
+
 - 姓名、头像和联系方式由站点配置提供。简介、研究兴趣、出版物、项目、经历和技术报告使用 [profile.yml](../_data/profile.yml)。奖项在对应分类的 Markdown 中维护。
 - [页面布局](../_layouts/page.html) 载入共享导航、页脚和 [样式](../assets/css/profile.css)。首页展示个人介绍与研究兴趣，分类页使用作者侧栏，文章使用单栏排版。[站点脚本](../assets/js/site.js) 负责主题切换和首页点阵，导航与文章内容均由构建生成。
 - [博客索引](../src/blog/index.md) 合并 `site.posts` 与使用 [post 布局](../_layouts/post.html) 的旧页面，按日期倒序排列。[新文章](../src/blog/_posts/) 使用 `YYYY-MM-DD-slug.md`，生成 `/blogs/YYYY/MM/DD/slug/`。写作示例见 [README](../README.md#写博客)。

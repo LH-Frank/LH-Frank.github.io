@@ -4,7 +4,7 @@ title: "Sparse Upcycling｜如何让一份稠密权重长出多个专家？"
 description: "从复制、路由分化到部分重置，区分启动成本和最终训练成本。"
 topic: Base Model
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/base-model/sparse-upcycling/
 ---
 

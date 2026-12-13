@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Gated DeltaNet 如何改写一条记忆，又保留其他线索？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "把整体遗忘和定向纠错分开，理解线性注意力为什么需要两种更新。"

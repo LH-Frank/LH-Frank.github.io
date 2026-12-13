@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "DeepSeekMoE 为什么要让部分专家始终工作？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "从重复学习公共知识的问题出发，分析细粒度专家与共享专家的分工。"

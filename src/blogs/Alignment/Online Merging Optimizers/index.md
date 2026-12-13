@@ -4,7 +4,7 @@ title: "Online Merging Optimizers｜偏好分数上升时，怎样保住原来�
 description: "从训练结束后的参数插值走向逐步合并，理解 Qwen2 的对齐代价。"
 topic: Alignment
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/alignment/online-merging-optimizers/
 ---
 

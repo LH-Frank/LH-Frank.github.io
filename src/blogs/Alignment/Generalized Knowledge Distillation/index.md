@@ -4,7 +4,7 @@ title: "在线蒸馏｜为什么学生写错以后，教师的分布更有用？
 description: "比较标准答案、教师答案和学生轨迹三种前缀，解释 Qwen3-8B 的训练对照。"
 topic: Alignment
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/alignment/generalized-knowledge-distillation/
 ---
 

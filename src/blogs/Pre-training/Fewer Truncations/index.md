@@ -4,7 +4,7 @@ title: "Best-fit Packing｜少切断几份文档，为什么会影响代码编�
 description: "用相同 token 预算比较连续切分、补齐与装箱，追踪补丁相似度和空补丁率。"
 topic: Pre-training
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/pre-training/fewer-truncations/
 ---
 

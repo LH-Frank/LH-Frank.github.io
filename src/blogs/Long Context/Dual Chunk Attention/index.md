@@ -4,7 +4,7 @@ title: "Dual Chunk Attention｜分块之后，怎样让相邻两句话保持相�
 description: "用跨边界的单位和数字，解释三类相对位置映射与分块归一化。"
 topic: Long Context
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/long-context/dual-chunk-attention/
 ---
 

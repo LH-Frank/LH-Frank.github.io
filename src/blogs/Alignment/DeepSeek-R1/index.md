@@ -4,7 +4,7 @@ title: "DeepSeek-R1｜冷启动解决了哪些纯强化学习没有解决的问�
 description: "用阶段检查点比较解题准确率、语言一致性和指令遵循。"
 topic: Alignment
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/alignment/deepseek-r1/
 ---
 

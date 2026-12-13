@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Engram 与 N-gram 嵌入，哪些知识值得查表？"
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 topic: Base Model
 lang: zh-CN
 description: "从固定参数预算和插入层位置两组实验，理解局部记忆能替主干省下什么。"

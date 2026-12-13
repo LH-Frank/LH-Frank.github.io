@@ -4,7 +4,7 @@ title: "DeepSeekMath｜GRPO 为什么要给同一道题采样多次？"
 description: "用一组有对有错的答案解释相对优势，以及全对、全错和奖励噪声的影响。"
 topic: Alignment
 lang: zh-CN
-date: 2026-12-13
+date: 2026-12-13 00:00:00 +0800
 permalink: /blogs/alignment/deepseekmath/
 ---
 
