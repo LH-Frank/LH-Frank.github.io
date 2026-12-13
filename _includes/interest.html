@@ -1,0 +1,17 @@
+<svg viewBox="0 0 60 60" width="58" height="58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% case include.icon %}
+  {% when 'vision' %}
+    <path d="M6 20v-9q0-4 4-4h10M40 7h10q4 0 4 4v9M6 40v9q0 4 4 4h10M40 53h10q4 0 4-4v-9"/>
+    <path d="M8 30q22-29 44 0-22 29-44 0Z" fill="currentColor" fill-opacity=".08"/>
+    <circle cx="30" cy="30" r="9"/><circle cx="30" cy="30" r="4" fill="currentColor"/>
+  {% when 'layers' %}
+    <path d="m30 6 25 13-25 13L5 19Z" fill="currentColor" fill-opacity=".14"/>
+    <path d="m5 29 25 13 25-13M5 39l25 13 25-13M30 32v20M5 19v20m50-20v20" stroke-dasharray="2 4" opacity=".6"/>
+    <path d="m5 29 25 13 25-13M5 39l25 13 25-13"/>
+    <path d="m21 19 9-4 9 4-9 4Z" fill="currentColor" fill-opacity=".4"/>
+  {% when 'search' %}
+    <rect x="5" y="9" width="42" height="34" rx="4" fill="currentColor" fill-opacity=".07"/>
+    <path d="m5 36 14-14 9 9 5-5 3 3"/><circle cx="35" cy="18" r="3"/>
+    <circle cx="40" cy="39" r="11" fill="var(--paper)"/><path d="m48 47 8 8" stroke-width="3"/>
+  {% endcase %}
+</svg>

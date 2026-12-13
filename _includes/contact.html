@@ -1,0 +1,5 @@
+<div class="contact">
+  {% if site.owner.email %}<a href="mailto:{{ site.owner.email }}">{% include icon.html name="mail" %} Email</a>{% endif %}
+  {% if site.owner.github %}<a href="https://github.com/{{ site.owner.github }}">{% include icon.html name="github" %} GitHub {% include icon.html name="external" %}</a>{% endif %}
+  {% if site.owner.cv %}<a href="{{ site.owner.cv | relative_url }}">CV {% include icon.html name="external" %}</a>{% endif %}
+</div>

@@ -12,27 +12,31 @@ google_verify: "SkiyuGpJOKT74vv5GmXLvYXXDkXy4v8VWPtbelYz3Hs"
 
 links:
   - title: About Me
-    section: about-me
+    url: /
   - title: Publications
-    section: publications
-    archive: /publications/
+    url: /publications/
   - title: Projects
-    section: projects
+    url: /projects/
   - title: Awards
-    section: awards
-    archive: /awards/
+    url: /awards/
   - title: Experience
-    section: experience
+    url: /experience/
   - title: Technical Reports
-    section: technical-report
+    url: /technical-reports/
   - title: Blog
-    section: blog
-    archive: /blogs/
+    url: /blogs/
 
 timezone: Asia/Shanghai
 future: true
 highlighter: rouge
-permalink: /:categories/:title
+permalink: /blogs/:year/:month/:day/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: zh-CN
 
 kramdown:
   auto_ids: true
@@ -42,6 +46,10 @@ kramdown:
   enable_coderay: false
 
 exclude:
+  - "src/blogs/*/*/reference"
+  - "src/technical_reports/*/*/reference"
+  - debug.log
+  - AGENTS.md
   - README.md
   - docs/
   - assets/less/

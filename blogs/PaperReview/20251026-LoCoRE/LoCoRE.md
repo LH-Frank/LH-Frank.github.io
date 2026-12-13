@@ -1,10 +1,13 @@
 ---
-layout: page
+layout: post
+date: 2025-10-26 00:00:00 +0800
+lang: zh-CN
+topic: Paper Review
+module: Image Retrieval
+description: 通过长上下文序列建模，让候选图像之间的关系参与图像检索重排序。
 permalink: /blogs/PaperReview/20251026-LoCoRE/LoCoRE/index.html
-title: LoCoRE
+title: "LoCoRE: Image Re-ranking with Long-Context Sequence Modeling"
 ---
-
-# LoCoRE
 
 #### 论文主要方法总结
 

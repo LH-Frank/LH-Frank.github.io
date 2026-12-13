@@ -28,17 +28,85 @@ experience:
 
 technical-report:
   empty: No technical reports listed yet.
-  entries: []
-
-blog:
-  archive_label: All posts
-  empty: No posts listed yet.
   entries:
-    - title: "RankCLIP: Ranking-Consistent Language-Image Pretraining"
-      date: "2025-10-26"
-      date_label: 26 Oct 2025
-      url: /blogs/PaperReview/20251026-RankCLIP/RankCLIP/
-    - title: "LoCoRE: Image Re-ranking with Long-Context Sequence Modeling"
-      date: "2025-10-26"
-      date_label: 26 Oct 2025
-      url: /blogs/PaperReview/20251026-LoCoRE/LoCoRE/
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen2-VL｜同一张图多给像素，何时反而读得更差？"
+      url: /technical-reports/qwen2-vl/
+      detail: "用固定和动态分辨率、1D-RoPE 和 M-RoPE 两组实验分析视觉信息损失。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen2.5-VL｜窗口注意力如何兼顾小字、布局和视频时间？"
+      url: /technical-reports/qwen2-5-vl/
+      detail: "解释局部窗口、全局交互、坐标变换和动态帧率的关系。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3-VL｜DeepStack 传递了哪些图表细节？"
+      url: /technical-reports/qwen3-vl/
+      detail: "从内部模型的 ChartQA 消融，区分视觉特征注入、视频时间编码与后训练收益。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen2.5-Omni｜如何让听觉、画面和回答共享时间线？"
+      url: /technical-reports/qwen2-5-omni/
+      detail: "从两秒交错输入讲到 Thinker 与 Talker 分工，分析语音偏好对如何构造。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3-Omni｜234 毫秒首包延迟包含哪些步骤？"
+      url: /technical-reports/qwen3-omni/
+      detail: "拆开多码本语音生成、分阶段训练与并发下的首帧等待时间。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3.5-Omni｜语音输入如何借用文本推理能力？"
+      url: /technical-reports/qwen3-5-omni/
+      detail: "从同题录音和文字的质量差距出发，分析跨模态蒸馏、交互奖励和 ARIA。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3-Coder-Next｜为什么训练修复代码要重建一个能运行的仓库？"
+      url: /technical-reports/qwen3-coder-next/
+      detail: "从真实补丁到执行反馈，分析数据重写、领域教师和智能体工具对成绩的影响。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3 Embedding｜怎样分辨召回、重排和合成数据的贡献？"
+      url: /technical-reports/qwen3-embedding/
+      detail: "比较假负例过滤、合成监督、模型合并与固定候选的重排实验。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen2.5-1M｜训到 256K 后，怎样读完一百万 token？"
+      url: /technical-reports/qwen2-5-1m/
+      detail: "用 RULER 的分阶段测试，区分训练长度、位置外推和稀疏预填充。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3.8-Next｜从混合注意力到稀疏检索，哪些改动经得起消融？"
+      url: /technical-reports/qwen3-8-next/
+      detail: "对照 Next、3.5 和 3.6 模型卡，解读稀疏注意力、查表预算与 Muon 稳定性试验。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen2.5｜18T 语料怎么选，DPO 和 GRPO 怎么分工"
+      url: /technical-reports/qwen2-5/
+      detail: "比较通用模型与 Turbo 的长度课程，追踪合成数据、答案验证和在线采样各自的作用。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen2｜7T 数据、分组注意力与两轮偏好优化"
+      url: /technical-reports/qwen2/
+      detail: "从 7B 的 KV 缓存算起，拆解稠密权重转专家、数据筛选和在线 DPO。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen3｜推理、直接回答和小模型蒸馏如何共存"
+      url: /technical-reports/qwen3/
+      detail: "读表 21 和 22，比较双模式训练的能力取舍与两条小模型训练路线的成本。"
+    - date: "2026-12-13"
+      model: Qwen
+      title: "Qwen4-35B-A3B 如何在百万 token 中寻找证据？"
+      url: /technical-reports/qwen4-35b-a3b/
+      detail: "拆解混合注意力、稀疏专家与 N-gram 查表，估算缓存成本，并设计跨页图表问答实验。"
+
+interests:
+  - title: Computer Vision
+    icon: vision
+    detail: Visual features and image matching
+  - title: Vision–Language
+    icon: layers
+    detail: Image–text pretraining
+  - title: Image Retrieval
+    icon: search
+    detail: Ranking and re-ranking visual results

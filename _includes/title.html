@@ -1,0 +1,12 @@
+{%- assign text = include.entry.content | strip -%}
+{%- assign start = text | slice: 0, 3 -%}
+{%- assign prefix = text | slice: 0, 2 -%}
+{%- if include.entry.layout != 'post' -%}
+  {{- include.entry.title | default: '404' | escape -}}
+{%- elsif start == '<h1' -%}
+  {{- text | split: '</h1>' | first | strip_html -}}
+{%- elsif prefix == '# ' -%}
+  {{- text | newline_to_br | split: '<br />' | first | markdownify | strip_html | strip -}}
+{%- else -%}
+  {{- include.entry.title | default: '404' | escape -}}
+{%- endif -%}

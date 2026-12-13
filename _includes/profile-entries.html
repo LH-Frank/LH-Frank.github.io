@@ -1,0 +1,13 @@
+{% if section.entries.size > 0 %}
+<ul class="profile-entries">
+  {% for entry in section.entries %}
+  <li>
+    {% if entry.date %}<time datetime="{{ entry.date | escape }}">{{ entry.date_label | default: entry.date | escape }}</time>{% endif %}
+    <h2>{% if entry.url %}<a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h2>
+    {% if entry.detail %}<p>{{ entry.detail | escape }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>{{ section.empty | escape }}</p>
+{% endif %}

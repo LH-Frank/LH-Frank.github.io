@@ -1,0 +1,40 @@
+---
+layout: page
+permalink: /
+title: About Me
+profile_home: true
+---
+
+<section class="hero" aria-labelledby="profile-name">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <div class="intro">
+      <p class="eyebrow">About Me</p>
+      <h1 id="profile-name">{{ site.owner.name | escape }}<span>.</span></h1>
+      <p class="summary">{{ site.data.profile.summary | escape }}</p>
+      {% include contact.html %}
+    </div>
+    <div class="portrait">
+      <div class="orbit" aria-hidden="true"></div>
+      <img src="{{ site.owner.avatar | relative_url }}" alt="{{ site.owner.name | escape }}’s avatar" width="1080" height="1080">
+    </div>
+  </div>
+</section>
+
+<section class="wrap interests" aria-labelledby="research">
+  <div class="section-heading">
+    <h2 id="research">Research Interests</h2>
+    <a href="{{ '/blogs/' | relative_url }}">Read my blog {% include icon.html name="arrow" %}</a>
+  </div>
+  <ul>
+    {% for interest in site.data.profile.interests %}
+    <li>
+      {% include interest.html icon=interest.icon %}
+      <div>
+        <h3>{{ interest.title | escape }}</h3>
+        <p>{{ interest.detail | escape }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

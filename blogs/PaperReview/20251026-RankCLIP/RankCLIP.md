@@ -1,10 +1,14 @@
 ---
-layout: page
+layout: post
+date: 2025-10-26 00:00:00 +0800
+lang: zh-CN
+topic: Paper Review
+module: Vision-Language
+math: true
+description: 从一对一图文匹配到列表式学习，理解排名一致性如何帮助模型分辨语义相似程度。
 permalink: /blogs/PaperReview/20251026-RankCLIP/RankCLIP/index.html
-title: RankCLIP
+title: "RankCLIP: Ranking-Consistent Language-Image Pretraining"
 ---
-
-# RankCLIP
 
 #### 论文主要方法总结
 
@@ -27,12 +31,13 @@ title: RankCLIP
 
 #### 核心方法
 
-- **Plackett-Luce (PL) 排名模型**：用于估计图像-文本对的排名概率分布，计算模态内和跨模态的余弦相似度（$S_{i,j}$）。
+- **Plackett-Luce (PL) 排名模型**：用于估计图像-文本对的排名概率分布，计算模态内和跨模态的余弦相似度（$$S_{i,j}$$）。
 - **跨模态一致性排名（Cross-modal Consistency Ranking）**：确保图像与多个文本的相似性排名与文本与多个图像的排名一致。例如，狗的图片与“猫”文本的相似性应高于“飞机”文本，反之亦然。
 - **模态内一致性排名（In-modal Consistency Ranking）**：确保相似图像（如狗和猫）对应的文本也相似。
 - **动态权重调整**：在训练初期，排名一致性权重（λ1,λ2）逐步增加，避免早期优化不稳定。
 
-RANKCLIP与训练损失函数为: 
+RANKCLIP与训练损失函数为
+
 $$
 \mathcal{L}_{RANKCLIP}=\mathcal{L}_{CLIP}+\lambda_1\mathcal{L}_{cross}+\lambda_{2}\mathcal{L}_{in}
 $$
@@ -65,15 +70,15 @@ $$
 
 #### 算法流程
 
-- **输入**：一批图像-文本对 ${(V_i,T_j)}$。
-- **编码**：分别通过图像编码器（如ViT）和文本编码器（如Transformer）生成嵌入向量 $v_i$和 $t_j$。
+- **输入**：一批图像-文本对 $${(V_i,T_j)}$$。
+- **编码**：分别通过图像编码器（如ViT）和文本编码器（如Transformer）生成嵌入向量 $$v_i$$和 $$t_j$$。
 - **相似性计算**：
-  - 跨模态相似性：$S_{i,j}=v_i\cdot t_j$（余弦相似度）。
-  - 模态内相似性：图像-图像 $v_i\cdot v_j$，文本-文本 $t_i\cdot t_j$。
+  - 跨模态相似性：$$S_{i,j}=v_i\cdot t_j$$（余弦相似度）。
+  - 模态内相似性：图像-图像 $$v_i\cdot v_j$$，文本-文本 $$t_i\cdot t_j$$。
 - **排名损失**：
-  - 跨模态损失 $\mathcal{L}_{cross}$：最小化图像-文本排名与文本-图像排名的差异，即$\forall i,j$图文对$(v_i\cdot t_j,t_i,v_j)$基于第二元素进行排序后计算$\mathcal{L}_{cross}=-\log(\prod_{i,j}\frac{v_i\cdot t_j}{\sum_{k,l\land t_i\cdot v_j\geq t_k\cdot v_l}v_k\cdot t_l})$。
-  - 模态内损失 $\mathcal{L}_{in}$：最小化图像-图像与文本-文本排名的差异, 即$\forall i,j$图图和文文对$(v_i\cdot v_j, t_i\cdot t_j)$基于第二元素进行排序后计算$\mathcal{L}_{in}=-\log(\prod\frac{v_i\cdot v_j}{\sum_{k,l\land t_i\cdot t_j\geq t_k\cdot t_l}v_k\cdot v_l})$。
-- **动态权重调整**：$\lambda_1$,$\lambda_2$随训练轮次线性增加, 在本论文中$\lambda_1=\lambda_2=\text{clip}(\frac{3i-1}{n-1},0,2)$。
+  - 跨模态损失 $$\mathcal{L}_{cross}$$：最小化图像-文本排名与文本-图像排名的差异，即$$\forall i,j$$图文对$$(v_i\cdot t_j,t_i,v_j)$$基于第二元素进行排序后计算$$\mathcal{L}_{cross}=-\log(\prod_{i,j}\frac{v_i\cdot t_j}{\sum_{k,l\land t_i\cdot v_j\geq t_k\cdot v_l}v_k\cdot t_l})$$。
+  - 模态内损失 $$\mathcal{L}_{in}$$：最小化图像-图像与文本-文本排名的差异, 即$$\forall i,j$$图图和文文对$$(v_i\cdot v_j, t_i\cdot t_j)$$基于第二元素进行排序后计算$$\mathcal{L}_{in}=-\log(\prod\frac{v_i\cdot v_j}{\sum_{k,l\land t_i\cdot t_j\geq t_k\cdot t_l}v_k\cdot v_l})$$。
+- **动态权重调整**：$$\lambda_1$$,$$\lambda_2$$随训练轮次线性增加, 在本论文中$$\lambda_1=\lambda_2=\text{clip}(\frac{3i-1}{n-1},0,2)$$。
 
 <img src="../FIG/FIG2.png" style="zoom:100%;" />
 
@@ -83,8 +88,8 @@ $$
 
 ##### 图3 超参数对零样本任务的影响
 
-- **实验目的**: 主要是为了探究超参数$\lambda_1$和 $\lambda_2$对模型在零样本分类（基于ImageNet 1K数据集）和零样本检索（基于MSCOCO数据集）任务上性能的影响。通过改变这两个超参数的值，观察模型的Top - 1准确率（针对零样本分类任务）和Recall@1（针对零样本检索任务）的变化情况，从而找到可能的最优超参数取值范围，以提升模型在这两个下游任务上的性能表现。
-- **实验结论**: 从图中可以看出，超参数 $\lambda_1$和$\lambda_2$在各自的取值范围内，对模型在零样本分类和零样本检索任务上的性能影响均不强烈，模型在这两个任务上表现出一定的稳定性。然而，在$\lambda_1=1.5$和$\lambda_2=1.5$附近，两个任务的性能都出现了轻微的下滑，后续可以考虑避开这一取值区域进一步优化超参数，或者结合更多的实验来确定更优的超参数设置。
+- **实验目的**: 主要是为了探究超参数$$\lambda_1$$和 $$\lambda_2$$对模型在零样本分类（基于ImageNet 1K数据集）和零样本检索（基于MSCOCO数据集）任务上性能的影响。通过改变这两个超参数的值，观察模型的Top - 1准确率（针对零样本分类任务）和Recall@1（针对零样本检索任务）的变化情况，从而找到可能的最优超参数取值范围，以提升模型在这两个下游任务上的性能表现。
+- **实验结论**: 从图中可以看出，超参数 $$\lambda_1$$和$$\lambda_2$$在各自的取值范围内，对模型在零样本分类和零样本检索任务上的性能影响均不强烈，模型在这两个任务上表现出一定的稳定性。然而，在$$\lambda_1=1.5$$和$$\lambda_2=1.5$$附近，两个任务的性能都出现了轻微的下滑，后续可以考虑避开这一取值区域进一步优化超参数，或者结合更多的实验来确定更优的超参数设置。
 
 <img src="../FIG/FIG3.png" style="zoom:100%;" />
 
@@ -93,7 +98,7 @@ $$
 - **实验目的**: 探究不同规模训练数据对CLIP与RankCLIP模型在ImageNet1K图像分类任务中Top1准确率的影响，重点验证RankCLIP是否具备更高的数据利用效率。
 - **实验结论**:RankCLIP在数据效率和分类性能上均优于传统CLIP，为大规模视觉-语言预训练提供了更优的轻量化训练方案。
   - **数据效率优势**：RankCLIP在相同数据量下的Top1准确率显著高于标准CLIP（如15M数据时RankCLIP达约28%，CLIP仅约20%），且随数据量增长性能差距扩大，表明其在小样本场景下表现更优。
-  - **线性拟合对比**：右侧散点图中，RankCLIP数据点（如RankCLIP-15M）明显偏离“$y=x$”基准线并贴近拟合线，说明其准确率提升速率超越标准训练的线性增长预期，进一步验证了RankCLIP通过对比学习优化特征表示的有效性。
+  - **线性拟合对比**：右侧散点图中，RankCLIP数据点（如RankCLIP-15M）明显偏离“$$y=x$$”基准线并贴近拟合线，说明其准确率提升速率超越标准训练的线性增长预期，进一步验证了RankCLIP通过对比学习优化特征表示的有效性。
   - **泛化能力增强**：RankCLIP的高效数据利用特性可能源于其引入的排序任务对语义关系的强化学习，使其在有限数据下仍能捕捉更细粒度的语义区分能力，从而提升跨数据集泛化表现。
 
 <img src="../FIG/FIG4.png" style="zoom:100%;" />

@@ -1,0 +1,29 @@
+<div class="archive" id="all">
+  <nav aria-label="{{ include.label }} filter">
+    <span>{{ include.label }}</span>
+    <a href="#all">All <small>{{ include.total }}</small></a>
+    {% for group in include.groups %}
+    <a href="#{{ include.label | downcase }}-{{ group.name | slugify }}">{{ group.name | escape }} <small>{{ group.size }}</small></a>
+    {% endfor %}
+  </nav>
+  {% for group in include.groups %}
+  <section id="{{ include.label | downcase }}-{{ group.name | slugify }}">
+    <h2>{{ group.name | escape }}</h2>
+    <ul class="posts">
+      {% for item in group.items %}
+      <li>
+        <a href="{{ item.url | remove: 'index.html' | relative_url }}">
+          <span class="metadata"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y.%m.%d' }}</time></span>
+          <strong>{% include title.html entry=item %}</strong>
+          {% assign description = item.description | default: item.detail %}
+          {% if description %}<span lang="{{ item.lang | default: 'zh-CN' | escape }}">{{ description | escape }}</span>{% endif %}
+          {% include icon.html name="arrow" %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <p>No entries yet.</p>
+  {% endfor %}
+</div>

@@ -1,20 +1,25 @@
 {% assign page_path = page.url | remove: 'index.html' %}
 <header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+  <div class="wrap site-header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      <svg viewBox="0 0 42 34" width="39" height="32" aria-hidden="true">
+        <path fill="currentColor" d="M9 3h7L12 14h9l4-11h7L22 31h-7l4-11h-9L6 31H0z"/>
+        <path fill="currentColor" d="M35 3h7l-8 22h8l-2 6H25z"/>
+      </svg>
+      {{ site.title | escape }}
+    </a>
     <nav class="site-nav" aria-label="Main navigation">
       <ul>
         {% for link in site.links %}
-          {% if page.profile_home %}
-            {% assign href = link.section | prepend: '#' %}
-          {% else %}
-            {% assign href = '/' | relative_url | append: '#' | append: link.section %}
-          {% endif %}
           <li>
-            <a href="{{ href }}"{% if page.profile_home and forloop.first %} aria-current="location"{% elsif link.archive and page_path == link.archive %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            <a href="{{ link.url | relative_url }}"{% if page_path == link.url %} aria-current="page"{% elsif page.layout == 'post' and link.url == '/blogs/' %} aria-current="location"{% endif %}>{{ link.title | escape }}</a>
           </li>
         {% endfor %}
       </ul>
     </nav>
+    <button type="button" class="theme-switch" aria-label="Dark mode" aria-pressed="false" hidden>
+      {% include icon.html name="moon" %}
+      {% include icon.html name="sun" %}
+    </button>
   </div>
 </header>

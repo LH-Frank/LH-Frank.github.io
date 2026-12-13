@@ -1,0 +1,13 @@
+---
+layout: page
+---
+<article class="wrap post">
+  <a class="back" href="{{ '/blogs/' | relative_url }}">{% include icon.html name="arrow" %} Blog</a>
+  <header>
+    <p class="metadata">{% include metadata.html entry=page %}</p>
+    {% assign start = content | strip | slice: 0, 3 %}
+    {% unless start == '<h1' %}<h1>{{ page.title | escape }}</h1>{% endunless %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  <a class="back" href="{{ '/blogs/' | relative_url }}">{% include icon.html name="arrow" %} All posts</a>
+</article>
