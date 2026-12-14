@@ -29,6 +29,36 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-14"
+      model: GPT
+      title: "GPT-6.3 Astra｜用户报过的错，重答时还会犯吗？"
+      url: /technical-reports/gpt-6-3-astra/
+      detail: "分析 1,000 条用户反馈对话的重答评测，区分原错复现、其他重大错误与推理预算。"
+    - date: "2026-12-14"
+      model: Claude
+      title: "Claude 5.2｜净得分提高，是更会答，还是更会弃答？"
+      url: /technical-reports/claude-fable-mythos-5-2/
+      detail: "从闭卷问答的三种去向到 MASK 的样本筛选，拆解 Mythos 5.2 的诚实性评测。"
+    - date: "2026-12-14"
+      model: Qwen
+      title: "Qwen3.8-Omni｜为什么分段回看能少用近一半 token？"
+      url: /technical-reports/qwen3-8-omni/
+      detail: "对照三项长视频任务，分析音视频取证、跨轮上下文和工具调用的代价。"
+    - date: "2026-12-14"
+      model: Kimi
+      title: "Kimi K3｜2.5 倍训练效率，能归功于哪项改动？"
+      url: /technical-reports/kimi-k3/
+      detail: "结合缩放曲线、视觉塔梯度和图表推理的工具对照，判断不同证据能解释什么。"
+    - date: "2026-12-14"
+      model: DeepSeek
+      title: "DeepSeek V4.1 Flash｜890 字节能存下一个 token 的哪些状态？"
+      url: /technical-reports/deepseek-v4-1-flash/
+      detail: "分开核算全局缓存、滑动窗口和持久化成本，再看长上下文评测。"
+    - date: "2026-12-14"
+      model: MiniMax
+      title: "MiniMax M4｜为什么先教智能体做前几步？"
+      url: /technical-reports/minimax-m4/
+      detail: "对照三条训练曲线，追踪多教师蒸馏的 GPU 时耗、长轨迹偏移和推理时的 KV 读取。"
     - date: "2026-12-13"
       model: Qwen
       title: "Qwen2-VL｜同一张图多给像素，何时反而读得更差？"
