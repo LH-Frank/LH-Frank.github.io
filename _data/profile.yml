@@ -29,6 +29,21 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-15"
+      model: Qwen
+      title: "Qwen-Image-2.1｜透明图像生成与多图编辑"
+      url: /technical-reports/qwen-image-2-1/
+      detail: "从同一张透明贴纸的输入和输出，分析双 VAE 的兼容性、透明度蒸馏和八图编辑的计时基线。"
+    - date: "2026-12-15"
+      model: Qwen
+      title: "Qwen-SVG｜同一份代码如何控制图像、字幕与声音"
+      url: /technical-reports/qwen-svg/
+      detail: "沿 4.4 秒的示例核对图形、字形和声音的编辑单位，区分九类任务展示与定量评测。"
+    - date: "2026-12-15"
+      model: MiniMax
+      title: "MiniMax Code｜同一份 M4 权重在八种执行框架下的成本"
+      url: /technical-reports/minimax-code/
+      detail: "对照 230 道任务的快照和最终成绩，拆开缓存读取、质量区间和程序化工具调用的代价。"
     - date: "2026-12-14"
       model: GPT
       title: "GPT-6.3 Astra｜用户报过的错，重答时还会犯吗？"
@@ -53,7 +68,7 @@ technical-report:
       model: DeepSeek
       title: "DeepSeek V4.1 Flash｜890 字节能存下一个 token 的哪些状态？"
       url: /technical-reports/deepseek-v4-1-flash/
-      detail: "分开核算全局缓存、滑动窗口和持久化成本，再看长上下文评测。"
+      detail: "区分全局缓存、局部窗口与持久化开销，附 1214 模型卡的并行工具调用和耗时对照。"
     - date: "2026-12-14"
       model: MiniMax
       title: "MiniMax M4｜为什么先教智能体做前几步？"
