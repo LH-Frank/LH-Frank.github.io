@@ -29,6 +29,16 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-16"
+      model: Qwen
+      title: "Qwen-Audio-3.1-Captioner｜跨过一分钟的声音如何只记一次"
+      url: /technical-reports/qwen-audio-3-1-captioner/
+      detail: "沿跨窗掌声核对三条时间线、负时间戳与事件定位，再区分说话人分离和逐人转写。"
+    - date: "2026-12-16"
+      model: Qwen
+      title: "Qwen-Audio-3.1-ASR｜会议转写中的术语、说话人和时间"
+      url: /technical-reports/qwen-audio-3-1-asr/
+      detail: "比较历史转写与分级热词对生僻词的影响，核对 Flash 和 Next 在四套多说话人数据上的差异。"
     - date: "2026-12-15"
       model: Qwen
       title: "Qwen-Image-2.1｜透明图像生成与多图编辑"
