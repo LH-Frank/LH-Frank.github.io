@@ -1,0 +1,3 @@
+# Preserve the original bytes of archived sources across platforms.
+src/**/reference/*.pdf binary
+src/**/reference/*.html -text

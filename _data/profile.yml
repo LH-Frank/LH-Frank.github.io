@@ -29,6 +29,16 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-17"
+      model: MiniMax
+      title: "MiniMax-M1｜从 40K 到 80K，模型还学了什么"
+      url: /technical-reports/minimax-m1/
+      detail: "补录 2025 年报告。对照两次训练检查点，追踪长回答中的样本失衡、概率重算和预算变化。"
+    - date: "2026-12-17"
+      model: MiniMax
+      title: "MiniMax-01｜在四百万个 token 里找回一句话之后"
+      url: /technical-reports/minimax-01/
+      detail: "补录 2025 年报告。比较混合注意力与滑窗，区分长文检索、多轮指代和跨段推理。"
     - date: "2026-12-16"
       model: Qwen
       title: "Qwen-Audio-3.1-Captioner｜跨过一分钟的声音如何只记一次"
@@ -83,7 +93,7 @@ technical-report:
       model: MiniMax
       title: "MiniMax M4｜为什么先教智能体做前几步？"
       url: /technical-reports/minimax-m4/
-      detail: "对照三条训练曲线，追踪多教师蒸馏的 GPU 时耗、长轨迹偏移和推理时的 KV 读取。"
+      detail: "对照多教师蒸馏与全长训练的 GPU 时耗。补充 12 月 16 日官方分析，解释分组都改善而整体差距扩大的原因。"
     - date: "2026-12-13"
       model: Qwen
       title: "Qwen2-VL｜同一张图多给像素，何时反而读得更差？"
