@@ -29,6 +29,11 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-18"
+      model: LIVoice
+      title: "LIVoice-Simul｜先开口的同传模型，为什么反而晚收尾？"
+      url: /technical-reports/livoice-simul/
+      detail: "腾讯开源同传报告。用同一组中英音频对照首音、播完时间和停顿，复算读写阈值实验。"
     - date: "2026-12-17"
       model: MiniMax
       title: "MiniMax-M1｜从 40K 到 80K，模型还学了什么"

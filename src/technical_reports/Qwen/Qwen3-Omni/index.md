@@ -37,6 +37,8 @@ Thinker 接收多模态输入并生成语义内容。Talker 沿时间推进，�
 
 评估时可以先固定文字答案检查合成质量，再让模型从原音频独立生成答案。两者差距有助于定位错误发生在语义理解还是语音实现。
 
+同传场景把计时起点挪到了原声开始。可以接着读 [LIVoice-Simul 的读写决策](/technical-reports/livoice-simul/)，再用 [FluentS2STBench](/blogs/evaluation/fluent-s2st-bench/) 检查第一段声音播完以后，下一段有没有及时接上。
+
 ## 相关论文笔记
 
 [EnCodec]({{ '/blogs/multimodal/encodec/' | relative_url }}) · [Generalized Knowledge Distillation]({{ '/blogs/alignment/generalized-knowledge-distillation/' | relative_url }}) · [Direct Preference Optimization]({{ '/blogs/alignment/direct-preference-optimization/' | relative_url }})
