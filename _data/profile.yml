@@ -29,6 +29,16 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-19"
+      model: GPT
+      title: "GPT-Live-1.2 系统卡｜视频里看得见，系统就会提醒吗？"
+      url: /technical-reports/gpt-live-1-2/
+      detail: "拆开全双工视频、后端委托和离线审核，对照五类视频测试与一组方向相反的子集结果。"
+    - date: "2026-12-19"
+      model: Xing-Audio
+      title: "Xing-Audio｜会议转写该给主题、专名表，还是对话历史？"
+      url: /technical-reports/xing-audio/
+      detail: "对照中国电信星辰团队的总报告与 ASR 专报，追踪提示信息如何改变专名、说话人和接话判断。"
     - date: "2026-12-18"
       model: LIVoice
       title: "LIVoice-Simul｜先开口的同传模型，为什么反而晚收尾？"
