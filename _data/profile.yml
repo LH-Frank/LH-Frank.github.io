@@ -29,6 +29,16 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-20"
+      model: DeepSeek
+      title: "DeepSeek-OCR 2｜读对顺序，为什么还会抄错字？"
+      url: /technical-reports/deepseek-ocr-2/
+      detail: "补录 2026 年 1 月报告。对照九类文档的顺序与文字误差，核查新编码器、采样变化和线上重复率。"
+    - date: "2026-12-20"
+      model: DeepSeek
+      title: "DeepSeek-OCR｜一页纸压到 100 个视觉词元，能读回多少？"
+      url: /technical-reports/deepseek-ocr/
+      detail: "补录 2025 年报告。按页数复算 Fox 的「十倍压缩」，再看报纸和中英文文档需要多少视觉词元。"
     - date: "2026-12-19"
       model: GPT
       title: "GPT-Live-1.2 系统卡｜视频里看得见，系统就会提醒吗？"
