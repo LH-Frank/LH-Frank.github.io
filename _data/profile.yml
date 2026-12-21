@@ -29,6 +29,16 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-21"
+      model: Kimi
+      title: "Kimi K2.5｜图文一起训练，收益要跟谁比？"
+      url: /technical-reports/kimi-k2-5/
+      detail: "补录 2026 年 8 月修订版。对照等量图文训练、视觉强化学习和智能体调度，核查 4.5 倍加速的适用条件。"
+    - date: "2026-12-21"
+      model: Kimi
+      title: "Kimi-VL｜图表题答错了，多给推理时间有用吗？"
+      url: /technical-reports/kimi-vl/
+      detail: "补录 2025 年报告。拆开输入分辨率、思考长度和版本升级，复算五个推理基准的分差。"
     - date: "2026-12-20"
       model: DeepSeek
       title: "DeepSeek-OCR 2｜读对顺序，为什么还会抄错字？"
