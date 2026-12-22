@@ -29,6 +29,36 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-22"
+      model: Kimi
+      title: "Kimi K3.2 Flash｜图表题允许用 Python，差距还剩多大？"
+      url: /technical-reports/kimi-k3-2-flash/
+      detail: "官方技术博客解读。核查两组图表与视觉题的工具设置，区分三个训练检查点的演示和定量对照。"
+    - date: "2026-12-22"
+      model: Claude
+      title: "Claude 5.6｜同一个窗口，为何两代 Opus 排名对调？"
+      url: /technical-reports/claude-opus-sonnet-5-6/
+      detail: "核对 ProgramBench 的 166 个任务、带工具问答与内部会话回放，区分运行条件和模型变化。"
+    - date: "2026-12-22"
+      model: Claude
+      title: "Claude 对齐训练｜一条失败记录怎样成为下一代的示范？"
+      url: /technical-reports/claude-alignment-training/
+      detail: "追踪预训练过滤、监督微调重写和两阶段强化学习，检查训练曲线能分离哪些效果。"
+    - date: "2026-12-22"
+      model: Claude
+      title: "Claude 对齐评测｜留出题进步了，部署后也更可靠吗？"
+      url: /technical-reports/claude-alignment-evaluations/
+      detail: "对照四种评测的抽样单位、模拟器能看到的信息，以及 10 至 14 个模型上的部署相关性。"
+    - date: "2026-12-22"
+      model: GPT
+      title: "GPT-Ada 增补｜重答得分更高，为什么更容易替人做主？"
+      url: /technical-reports/gpt-ada/
+      detail: "对照 596 个对话上下文、定向测试和工作任务，复核事实题换样与训练监测的分母。"
+    - date: "2026-12-22"
+      model: GPT
+      title: "GPT-6.2 Cyber｜什么时候该停，什么时候该继续？"
+      url: /technical-reports/gpt-6-2-cyber/
+      detail: "用两组警告题计算任务构成改变排序的临界点，区分授权、误操作和旧错回放。"
     - date: "2026-12-21"
       model: Kimi
       title: "Kimi K2.5｜图文一起训练，收益要跟谁比？"
