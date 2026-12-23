@@ -14,11 +14,13 @@ permalink: /technical-reports/kimi-k3-2-flash/
 
 # {{ page.title | escape }}
 
-Moonshot AI · [2026-12-21 官方技术博客](https://www.kimi.com/en/blog/kimi-k3-2-flash) · [原始成绩表与脚注](https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/78da8baa-7297-4fb5-8e6d-21dfb575e774.webp) · [研究目录](https://www.kimi.com/blog/)
+Moonshot AI · [2026-12-22 官方技术博客](https://www.kimi.com/en/blog/kimi-k3-2-flash) · [原始成绩表与脚注](https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/78da8baa-7297-4fb5-8e6d-21dfb575e774.webp) · [研究目录](https://www.kimi.com/blog/)
 
 在同一份成绩表中，Kimi K3.2 Flash 在 Chartography 上领先 DeepSeek-V4.1-Flash-1214 **35.0 分**。查看标有 Python 的同名任务，两者只差 **4.8 分**。挑哪一行取决于你要评估直接读图，还是允许助手用程序辅助处理图表。
 
 本页依据发布博客和配套原表。发布时公告把 API 和开放权重列为后续计划，未附独立架构报告。此前 [Kimi K3 的参数和训练设计](/technical-reports/kimi-k3/)不能直接套到 Flash 上。
+
+12 月 23 日复核时，官方博客的发布日期已从首次存档的 12 月 21 日改为 22 日。[Kimi API 快速入门](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)给出了模型名和调用示例，页首仍标注平台暂未开放，需联系销售获取访问权限。本文没有验证账号权限，也未在官方模型目录找到 Flash 的独立权重。
 
 ## 同一项任务，先对齐工具栏
 

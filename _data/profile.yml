@@ -29,6 +29,21 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-23"
+      model: Qwen
+      title: "QwenPaw-Data 2.0｜换一个统计口径，旧结果还能用吗？"
+      url: /technical-reports/qwenpaw-data-2/
+      detail: "核对新增的 DataSpace 结果，分开看底座选择、跨任务经验和追问后的交付成功率。"
+    - date: "2026-12-23"
+      model: Sage
+      title: "Sage S2.1 Flash｜表格得分第一，换到整套办公任务呢？"
+      url: /technical-reports/sage-s2-1-flash/
+      detail: "对读 v3 与 v4 的 33 项结果，追踪工具组合、交付物核验和视觉操作训练如何连接。"
+    - date: "2026-12-23"
+      model: Ideogram
+      title: "Ideogram 4.0｜海报上的字对了，位置也对了吗？"
+      url: /technical-reports/ideogram-4/
+      detail: "核对结构化标注、双分支采样和四项评测，追查横幅尺寸在论文与参考实现间的差异。"
     - date: "2026-12-22"
       model: Kimi
       title: "Kimi K3.2 Flash｜图表题允许用 Python，差距还剩多大？"

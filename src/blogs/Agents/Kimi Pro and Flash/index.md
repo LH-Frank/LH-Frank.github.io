@@ -9,7 +9,7 @@ date: 2026-12-22 00:00:00 +0800
 permalink: /blogs/agents/kimi-pro-flash/
 ---
 
-Moonshot AI · [Kimi K3.2 Flash 发布博客，2026-12-21](https://www.kimi.com/en/blog/kimi-k3-2-flash) · [成绩表解读](/technical-reports/kimi-k3-2-flash/)
+Moonshot AI · [Kimi K3.2 Flash 发布博客，2026-12-22](https://www.kimi.com/en/blog/kimi-k3-2-flash) · [成绩表解读](/technical-reports/kimi-k3-2-flash/)
 
 ## Summary
 
