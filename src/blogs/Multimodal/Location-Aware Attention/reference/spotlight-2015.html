@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="NIPS Website">
+      <meta name="author" content="NIPS Foundation">
+      <!--   <link rel="shortcut icon" href="../../assets/ico/favicon.ico"> -->
+
+
+    <title>NIPS 2015 </title>
+
+    <!-- Custom styles for this template -->
+    <link rel="stylesheet" href="nips.css" type="text/css">
+    <link rel="stylesheet" href="bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="offcanvas.css" type="text/css">
+    <link rel="stylesheet" href="custom.css" type="text/css">
+    <link rel="stylesheet" href="glyphicons.css" type="text/css">
+    <link rel="stylesheet" href="bootstrap-wizard.css" type="text/css">
+
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+  "tex2jax": {
+    "inlineMath": [["$","$"], ["\\(","\\)"]],
+    "displayMath": [["\\[","\\]"]],
+    "processEscapes": true
+  }
+}
+);
+</script>
+
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML">
+</script>
+
+
+    <style>
+	a[href]:after { content: none !important; }
+	button:after { content:none !important;}
+	</style>
+<!--This script keeps local links inside the web app rather than opening them
+in Safari, and has nothing to do with editing or Aloha.-->
+
+<script type="text/javascript">
+	(function(document,navigator,standalone) {
+		// prevents links from apps from oppening in mobile safari
+		// this javascript must be the first script in your <head>
+		if ((standalone in navigator) && navigator[standalone]) {
+			var curnode, location=document.location, stop=/^(a|html)$/i;
+			document.addEventListener('click', function(e) {
+				curnode=e.target;
+				while (!(stop).test(curnode.nodeName)) {
+					curnode=curnode.parentNode;
+				}
+				// Condidions to do this only on links to your own app
+				// if you want all links, use if('href' in curnode) instead.
+				if(
+					'href' in curnode && // is a link
+					(chref=curnode.href).replace(location.href,'').indexOf('#') && // is not an anchor
+					(	!(/^[a-z\+\.\-]+:/i).test(chref) ||                       // either does not have a proper scheme (relative links)
+						chref.indexOf(location.protocol+'//'+location.host)===0 ) // or is in the same protocol and domain
+				) {
+					e.preventDefault();
+					location.href = curnode.href;
+				}
+			},false);
+		}
+	})(document,window.navigator,'standalone');
+</script>        
+
+<!-- This style sets the minimum size of a blurb to 260 px unless there is a
+template context variable blurb_min_height that sets it otherwise. If blurbs
+aren't all about the same size, they don't flow well when the window is
+resized.-->
+
+
+<style>
+/*This is here rather that in a .css file for a reason.*/
+    @media screen and (min-width: 767px) {
+        .blurb {
+            min-height:260px;
+        }
+    }
+</style>
+
+
+
+<script src="https://code.jquery.com/jquery-2.2.4.min.js"   integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44="   crossorigin="anonymous"></script>
+<script>if (typeof jQuery === 'undefined') {
+  document.write(unescape('%3Cscript%20src%3D%22//static/admin/js/jquery-2.2.4.min.js%22%3E%3C/script%3E'));
+}
+</script>
+
+
+<script>
+    var jq2 = jQuery;
+    /*Store a pointer to jquery2 so I can reference it later.  Aloha loads jquery 1.7 and much of bootstrap 3 is not compatible*/
+
+</script>
+
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<script>
+	if(typeof($.fn.modal) === 'undefined')
+		{document.write('<script src="https://static/admin/bootstrap/dist/js/bootstrap.min.js"><\/script>')}
+</script>
+
+
+
+
+<script src="ajax-csrf-snippet.js" type="text/javascript"></script>
+
+
+<link rel="stylesheet" href="font-awesome.css" type="text/css" media="screen">
+
+
+
+
+<link rel="stylesheet" href="nipssched.css" type="text/css">
+<link rel="stylesheet" href="cardStyles.css" type="text/css">
+
+
+
+  </head>
+
+  <body style="min-height:900px">
+      
+    <br><br>
+    
+    <div id="scheduleBar" class="noprint">
+        <!--These spans with nbsps are there to push the scheduleBar over to the right when the sidebar is displayed. Doing this in css causes layering problems. -->
+        <span class="hidden-xs">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <span class="hidden-sm hidden-xs">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <button id="showScheduleButton" class="btn btn-default invisible" onClick="showSchedule();" ><span class="glyphicon glyphicon-chevron-left"></span> Back</button>
+        <span class="dropdown">
+          <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown"><i class="fa fa-circle red"></i><i class="fa fa-circle gray"></i><i class="fa fa-circle invitedtalkstext"></i> 
+              <span class="hidden-xs"> Filter</span>
+            <span class="caret"></span> 
+          </button>
+          <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+              <li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);" class="left8"><i class="fa fa-circle"></i><i class="fa fa-circle gray left8"></i><i class="fa fa-circle lightgray left16"></i><span class="left8">Show All</span></span></li><li role="presentation" class="divider"></li><li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle BreakColor"></i> &nbsp;Break</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle TutorialColor"></i> &nbsp;Tutorial</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle SessionColor"></i> &nbsp;Session</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle PosterColor"></i> &nbsp;Poster</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle InvitedTalkColor"></i> &nbsp;Invited Talk</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle OralColor"></i> &nbsp;Oral</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle SpotlightColor"></i> &nbsp;Spotlight</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle DemonstrationColor"></i> &nbsp;Demonstration</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle SymposiumColor"></i> &nbsp;Symposium</span></li>
+<li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1" class="filterHover"> <span class="right10" onClick="filterType(this);"><i class="fa fa-circle WorkshopColor"></i> &nbsp;Workshop</span></li>
+
+          </ul>
+        </span><!--Dropdown-->
+        
+        
+        
+        <span class="dropdown">
+          <button class="btn btn-default dropdown-toggle" type="button" id="WeekdayMenu" data-toggle="dropdown">
+              <span class="hidden-xs"> Day</span>
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu" role="menu" aria-labelledby="WeekdayMenu">
+              <li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('ShowAll');">Show All</div></a></li><li role="presentation" class="divider"></li><li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('0');">&nbsp;Mon</div></a></li>
+ <li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('1');">&nbsp;Tue</div></a></li>
+ <li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('2');">&nbsp;Wed</div></a></li>
+ <li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('3');">&nbsp;Thu</div></a></li>
+ <li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('4');">&nbsp;Fri</div></a></li>
+ <li role="presentation" class="divider"></li>
+<li role="menuitem" tabindex="-1"><a class="filterHover"><div onClick="filterDay('5');">&nbsp;Sat</div></a></li>
+ 
+          </ul>
+        </span><!--Dropdown-->
+        
+                <button class="btn btn-default" data-toggle="modal" data-target="#help_modal"><span class="glyphicon glyphicon-question-sign"></span> &nbsp</button>
+        
+            <button id="clearFilter" class="btn btn-default" onClick="clearFilter();" ><span class="glyphicon glyphicon-remove-circle"></span>&nbsp;<span class="hidden-xs"> Filtering for Spotlights</span></button>
+        
+        <!--<button id="gotoNowButton" class="btn btn-default" onClick="setSearchToSearchSchedule();$('#toggleSearch').click();" ><span class="glyphicon glyphicon-search"></span><span class="hidden-xs"></span></button>-->
+        
+    </div>
+
+
+      <div class="noprint">
+      <div class="navbar navbar-fixed-top navbar-inverse showborder" role="navigation" style="height:50px !important">
+        <div class="container showborder">
+            <p class="pull-left visible-xs">
+              <button type="button" class="navbar-toggle" data-toggle="offcanvas" onclick="window.scrollTo(0, 0);" id="hamburger">
+                  <span class="sr-only">Toggle navigation</span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+
+              </button>
+            </p>
+          <div class="navbar-header" style="white-space:nowrap;">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" style="position:relative;top:-5px" id="toggleSearch">
+                  <span class="sr-only">Toggle navigation</span>
+                  <span class="glyphicon glyphicon-search" style="color:white;"></span>
+                </button>
+				<a class="navbar-brand" href="https://nips.cc/"><span class="glyphicon glyphicon-home"></span></a>
+
+
+                
+
+                  
+                      
+                      <a href="https://nips.cc/accounts/login?nextp=/Conferences/2015/Schedule" class="navbar-brand"><span class="glyphicon glyphicon-log-in"></span> Login</a>
+                  
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+          </div>
+          <div class="collapse navbar-inverse navbar-collapse" style="padding-left:50px">
+
+                <form class="navbar-form " role="search" action="https://nips.cc/search">
+                        <div class="input-group" style="max-width:400px">
+                            <input type="text" class="form-control" spellcheck="false" placeholder="Search nips.cc" name="q" id="nips-search" style="width:100%">
+                            <div class="input-group-btn">
+                                <button class="btn btn-primary" type="submit"><i class="glyphicon glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                   </form>
+
+          </div><!-- /.nav-collapse -->
+        </div><!-- /.container -->
+      </div><!-- /.navbar -->
+      </div><!--noprint div-->
+      <!--For unit tests-->
+      <div id="menuLoad"></div>
+      
+
+
+    <div class="container pull-left" style="min-height:00px"> <!--The main container for the page content-->
+
+      <div id="wholepage" class="row row-offcanvas row-offcanvas-left" style="z-index:5"> <!--This holds the whole page including the navbar-->
+
+          <!-- Sidebar on the left-->
+
+              <div class="col-xs-6 col-sm-3 sidebar-offcanvas noprint" id="sidebar" role="navigation" style="z-index:5">
+                <div class="list-group">
+                  <div class="dropdown list-group-item active" style="background-color: #357ebd; border-color: #357ebd;" id="dropdownMenu1">
+                    <div class="dropdown-toggle btn-link" data-toggle="dropdown" style="color:white">
+                        <span class="hidden-xs">Year </span><span id="conferenceYear"  class="blink">(2015)</span> <span class="caret"></span>
+                    </div>
+                      <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1" id="previousConferencesMenu">
+                        <li class="" role="menuitem" tabindex="-1"> <a href="https://nips.cc/Conferences/2017">2017</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a href="https://nips.cc/Conferences/2016">2016</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a href="https://nips.cc/Conferences/2015">2015</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a href="https://nips.cc/Conferences/2014">2014</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2013">2013</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2012">2012</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2011">2011</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2010">2010</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2009">2009</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2008">2008</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2007">2007</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/2006">2006</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li class="" role="menuitem" tabindex="-1"> <a  href="https://nips.cc/Conferences/PastConferences">Earlier Conferences</a></li>
+                      </ul>
+                  </div>
+
+
+                
+                
+                
+                
+
+                <div class="dropdown list-group-item">
+                  <div class="dropdown-toggle btn-link" id="dropdownMenu4" data-toggle="dropdown">
+                      Help <span class="caret"></span>
+                  </div>
+                      <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu4">
+  						<li role="menuitem" tabindex="-1"><a href='Schedule%3Ftype=Spotlight.html#' id="feedback" title="Leave feedback about this page"><span class="glyphicon glyphicon-comment text-primary"></span> Feedback</a></li>
+						<li role="presentation" class="divider"></li>
+                        <li role="menuitem" tabindex="-1"> <a  href="https://nips.cc/FAQ"><span class="glyphicon glyphicon-question-sign text-primary"></span> FAQ</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li role="menuitem" tabindex="-1"> <a href="https://nips.cc/Help/Contact"><span class="glyphicon glyphicon-envelope text-primary"></span> Contact NIPS</a></li>
+						<li role="presentation" class="divider"></li>
+						<li role="menuitem" tabindex="-1"> <a href="https://nips.cc/About"><span class="glyphicon glyphicon-info-sign text-primary"></span> About NIPS</a></li>
+						<li role="presentation" class="divider"></li>
+            <li role="menuitem" tabindex="-1"> <a href="https://nips.cc/EditProfile"><span class="glyphicon glyphicon-info-sign text-primary"></span> Edit Profile</a></li>
+            <li role="presentation" class="divider"></li>
+						<li role="menuitem" tabindex="-1"> <a href="https://nips.cc/Profile/create"><span class="glyphicon glyphicon-user text-primary"></span> Create an Account</a></li>
+						<li role="presentation" class="divider"></li>
+						<li role="menuitem" tabindex="-1"> <a href="https://nips.cc/Profile/resetpassword"><span class="glyphicon glyphicon-user text-primary"></span> Forgot Password</a></li>
+						<li role="presentation" class="divider"></li>
+						<li role="menuitem" tabindex="-1"> <a href="https://nips.cc/MergeAccounts"><i class="fa fa-user-plus text-primary"></i> Merge Profiles</a></li>
+						<li role="presentation" class="divider"></li>
+						<li role="menuitem" tabindex="-1"> <a href="https://nips.cc/Help/WebSiteWelcome2014"><span class="glyphicon glyphicon-info-sign text-primary"></span> Website Tips</a></li>
+						<li role="presentation" class="divider"></li>
+						<li role="menuitem" tabindex="-1"> <a href="https://nips.cc/public/PrivacyPolicy"><span class="glyphicon glyphicon-info-sign text-primary"></span> Privacy Policy</a></li>
+                      </ul>
+                </div><!--HelpListGroup-->
+
+            <li class="list-group-item" role="menuitem" > <a  href="https://nips.cc/Profile">My Registrations</a></li>
+
+                  <!--=============Account================-->
+                  <div class="dropdown list-group-item">
+                      <div class="dropdown-toggle btn-link" id="account" data-toggle="dropdown">
+                          <span>Profile <span class="caret"></span></span>
+                      </div>
+                      <ul class="dropdown-menu" role="menu" aria-labelledby="account">
+						
+                        <li role="menuitem" > <a  href="https://nips.cc/EditProfile"><span class="glyphicon glyphicon-edit text-primary"></span> Edit Profile</a></li>
+						  <li role="presentation" class="divider"></li>
+					  <li role="menuitem" > <a  href="https://nips.cc/Profile/change-password"><span class="glyphicon glyphicon-asterisk text-primary"></span> Change Password</a></li>
+                        <li role="presentation" class="divider"></li>
+                        <li role="menuitem" > <a  href="https://nips.cc/MergeAccounts"><i class="fa fa-share-alt text-primary"></i> Merge Profiles</a></li>
+					  <li role="presentation" class="divider"></li>
+					  <li role="menuitem" > <a  href="https://nips.cc/Profile/create"><i class="fa fa-user-plus text-primary"></i> Create New Profile</a></li>
+                        <li role="presentation" class="divider"></li>
+					  <li role="menuitem" > <a  href="https://nips.cc/Profile/resetpassword"><i class="fa fa-unlock-alt text-primary"></i> Recover Lost Password</a></li>
+                        <li role="presentation" class="divider"></li>
+					  <li role="menuitem" > <a  href="https://nips.cc/accounts/login?nextp=/"><span class="glyphicon glyphicon-log-in text-primary"></span> Log In</a></li>
+                        <li role="presentation" class="divider"></li>
+					  <li role="menuitem" > <a  href="https://nips.cc/logout"><span class="glyphicon glyphicon-log-out text-primary"></span> Log Out </a></li>
+                      </ul>
+                    </div>
+                <!--=============Account================-->
+
+
+
+
+                <a href="https://nips.cc/Sponsors/sponsorinfo" class="list-group-item">Sponsor Info</a>
+                <a href="https://nips.cc/Sponsors/exhibitorinfo" class="list-group-item">Exhibitor Info</a>
+
+                  <!--<a href="/Conferences/2015/Committees" class="list-group-item">Committees</a>-->
+        				  <a href="https://papers.nips.cc" class="list-group-item">Publications</a>
+                  <a href="https://nips.cc/Conferences/2015/Conferences/2016/Board" class="list-group-item">NIPS Board</a>
+
+                  <a href="https://nips.cc/Conferences/FutureMeetings" class="list-group-item">Future Meetings</a>
+                  <a href="http://wimlworkshop.org" class="list-group-item">Women in Machine Learning</a>
+                  <div class="list-group-item" >
+                    <img style="max-width:100px;" src="LogoDrawn.svg" width="100%" alt="NIPSLogo">
+                  </div>
+
+                </div><!--Sidebar ListGroup-->
+
+
+
+            </div><!--/sidebar on the left-->
+
+
+
+
+        
+      <main id="main">
+
+            
+
+
+
+
+<div class="col-xs-12 col-sm-9">
+    <span style="color:lightgray" class="pull-left">67 &nbsp;</span>
+    
+    
+
+    <div>
+        <span class="pull-right" style="color:#efefe0;position:relative;top:35px"> 67</span>
+        
+        <a class="pull-right" href="ProgramHighlights.html">Program Highlights &raquo;</a>
+    </div>
+
+    <div class="maincardContainer" id="maincardContainer">
+        
+            <div id="posterToggle" class="btn btn-lg Poster" style="position:relative;left:4px;width:100% !important;" onClick='$(".maincard.Poster").toggleClass("hidden");$("#visIndicator").toggleClass("fa-eye");$("#visIndicator").toggleClass("fa-eye-slash");'>
+                Toggle Poster Visibility <i id="visIndicator" class="fa fa-eye"></i> 
+            </div>
+        
+        
+    </div>
+
+
+         <!--The html template for event cards stored in the Event model.-->
+         <input type='hidden' name='csrfmiddlewaretoken' value='YSSxhFUn1f37ESI20ycrOWhWkNeWhBmewKo6JiQznHNL31QPkJSoSKfGFKCizQzA' />
+        
+        
+
+            
+                <div onClick="showDetail(5410)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5410">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Minimum Weight Perfect Matching via Blossom Belief Propagation</div>
+            <div class="maincardFooter">Sungsoo Ahn &middot; Sung-Soo Ahn &middot; Sejun Park &middot; Misha Chertkov &middot; Jinwoo Shin</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#"></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5431)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5431">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Super-Resolution Off the Grid</div>
+            <div class="maincardFooter">Qingqing Huang &middot; Sham Kakade</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259583" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5422)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5422">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">b-bit Marginal Regression</div>
+            <div class="maincardFooter">Martin Slawski &middot; Ping Li</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259583" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5449)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5449">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">LASSO with Non-linear Measurements is Equivalent to One With Linear Measurements</div>
+            <div class="maincardFooter">CHRISTOS THRAMPOULIDIS &middot; Ehsan Abbasi &middot; Babak Hassibi</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259583" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5406)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5406">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Optimal Rates for Random Fourier Features</div>
+            <div class="maincardFooter">Bharath Sriperumbudur &middot; Zoltan Szabo</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259583" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5443)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5443">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Submodular Hamming Metrics</div>
+            <div class="maincardFooter">Jennifer Gillenwater &middot; Rishabh K Iyer &middot; Bethany Lusch &middot; Rahul Kidambi &middot; Jeff A Bilmes</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259583" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5396)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5396">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Top-k Multiclass SVM</div>
+            <div class="maincardFooter">Maksim Lapin &middot; Matthias Hein &middot; Bernt Schiele</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259583" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5415)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5415">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Distributionally Robust Logistic Regression</div>
+            <div class="maincardFooter">Soroosh Shafieezadeh Abadeh &middot; Peyman Esfahani &middot; Daniel Kuhn</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5423)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5423">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">On some provably correct cases of variational inference for topic models</div>
+            <div class="maincardFooter">Pranjal Awasthi &middot; Andrej Risteski</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5395)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5395">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Extending Gossip Algorithms to Distributed Estimation of U-statistics</div>
+            <div class="maincardFooter">Igor Colin &middot; Aurélien Bellet &middot; Joseph Salmon &middot; Stéphan Clémençon</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5446)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5446">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">The Self-Normalized Estimator for Counterfactual Learning</div>
+            <div class="maincardFooter">Adith Swaminathan &middot; Thorsten Joachims</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5407)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5407">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Frank-Wolfe Bayesian Quadrature: Probabilistic Integration with Theoretical Guarantees</div>
+            <div class="maincardFooter">François-Xavier Briol &middot; Chris Oates &middot; Mark Girolami &middot; Michael A Osborne</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5408)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5408">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Newton-Stein Method: A Second Order Method for GLMs via Stein's Lemma</div>
+            <div class="maincardFooter">Murat A. Erdogdu</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5434)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5434">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Asynchronous Parallel Stochastic Gradient for Nonconvex Optimization</div>
+            <div class="maincardFooter">Xiangru Lian &middot; Yijun Huang &middot; Yuncheng Li &middot; Ji Liu</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5439)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5439">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Distributed Submodular Cover: Succinctly Summarizing Massive Data</div>
+            <div class="maincardFooter">Baharan Mirzasoleiman &middot; Amin Karbasi &middot; Ashwinkumar Badanidiyuru &middot; Andreas Krause</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259590" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5412)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5412">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Linear Response Methods for Accurate Covariance Estimates from Mean Field Variational Bayes</div>
+            <div class="maincardFooter">Ryan J Giordano &middot; Tamara Broderick &middot; Michael I Jordan</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5454)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5454">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Latent Bayesian melding for integrating individual and population models</div>
+            <div class="maincardFooter">Mingjun Zhong &middot; Nigel Goddard &middot; Charles Sutton</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5442)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5442">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Rapidly Mixing Gibbs Sampling for a Class of Factor Graphs Using Hierarchy Width</div>
+            <div class="maincardFooter">Christopher M De Sa &middot; Ce Zhang &middot; Kunle Olukotun &middot; Christopher Ré &middot; Christopher Ré</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5397)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5397">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Automatic Variational Inference in Stan</div>
+            <div class="maincardFooter">Alp Kucukelbir &middot; Rajesh Ranganath &middot; Andrew Gelman &middot; David Blei</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5447)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5447">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Data Generation as Sequential Decision Making</div>
+            <div class="maincardFooter">Philip Bachman &middot; Doina Precup</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5425)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5425">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Stochastic Expectation Propagation</div>
+            <div class="maincardFooter">Yingzhen Li &middot; José Miguel Hernández-Lobato &middot; Richard E Turner</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5400)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5400">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Deep learning with Elastic Averaging SGD</div>
+            <div class="maincardFooter">Sixin Zhang &middot; Anna E Choromanska &middot; Yann LeCun</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259601" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5437)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5437">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">The Human Kernel</div>
+            <div class="maincardFooter">Andrew G Wilson &middot; Christoph Dann &middot; Chris Lucas &middot; Eric P Xing</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5390)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5390">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">On the Pseudo-Dimension of Nearly Optimal Auctions</div>
+            <div class="maincardFooter">Jamie H Morgenstern &middot; Tim Roughgarden</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5421)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5421">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">High-dimensional neural spike train analysis with generalized count linear dynamical systems</div>
+            <div class="maincardFooter">YUANJUN GAO &middot; Lars Busing &middot; Krishna V Shenoy &middot; John Cunningham</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5394)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5394">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Measuring Sample Quality with Stein's Method</div>
+            <div class="maincardFooter">Jackson Gorham &middot; Lester Mackey</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5418)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5418">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Biologically Inspired Dynamic Textures for Probing Motion Perception</div>
+            <div class="maincardFooter">Jonathan Vacher &middot; Andrew Isaac Meso &middot; Laurent U Perrinet &middot; Gabriel Peyré</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5445)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5445">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Large-Scale Bayesian Multi-Label Learning via Topic-Based Label Embeddings </div>
+            <div class="maincardFooter">Piyush Rai &middot; Changwei Hu &middot; Ricardo Henao &middot; Lawrence Carin</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5399)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5399">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Closed-form Estimators for High-dimensional Generalized Linear Models</div>
+            <div class="maincardFooter">Eunho Yang &middot; Aurelie C Lozano &middot; Pradeep K Ravikumar</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5452)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5452">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Tue Dec 8th 05:30  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Learning Stationary Time Series using Gaussian Processes with Nonparametric Kernels</div>
+            <div class="maincardFooter">Felipe Tobar &middot; Thang Bui &middot; Richard E Turner</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259610" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5401)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5401">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Empirical Localization of Homogeneous Divergences on Discrete Sample Spaces</div>
+            <div class="maincardFooter">Takashi Takenouchi &middot; Takafumi Kanamori</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5409)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5409">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Multi-Layer Feature Reduction for Tree Structured Group Lasso via Hierarchical Projection</div>
+            <div class="maincardFooter">Jie Wang &middot; Jieping Ye</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5453)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5453">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Optimal Testing for Properties of Distributions</div>
+            <div class="maincardFooter">Jayadev Acharya &middot; Constantinos Daskalakis &middot; Gautam C Kamath</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5426)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5426">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Market Scoring Rules Act As Opinion Pools For Risk-Averse Agents</div>
+            <div class="maincardFooter">Mithun Chakraborty &middot; Sanmay Das</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5444)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5444">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Information-theoretic lower bounds for convex optimization with erroneous oracles</div>
+            <div class="maincardFooter">Yaron Singer &middot; Jan Vondrak</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5440)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5440">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Bandit Smooth Convex Optimization: Improving the Bias-Variance Tradeoff</div>
+            <div class="maincardFooter">Ofer Dekel &middot; Ronen Eldan &middot; Tomer Koren</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5436)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5436">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Accelerated Mirror Descent in Continuous and Discrete Time</div>
+            <div class="maincardFooter">Walid Krichene &middot; Alexandre Bayen &middot; Peter L Bartlett</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5448)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5448">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 10:10  - 10:35 AM @ Room 210 A</div>
+            <div class="maincardBody">Adaptive Online Learning</div>
+            <div class="maincardFooter">Dylan J Foster &middot; Alexander Rakhlin &middot; Karthik Sridharan</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259621" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5398)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5398">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Attention-Based Models for Speech Recognition</div>
+            <div class="maincardFooter">Jan K Chorowski &middot; Dzmitry Bahdanau &middot; Dmitriy Serdyuk &middot; Kyunghyun Cho &middot; Yoshua Bengio</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5393)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5393">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Where are they looking?</div>
+            <div class="maincardFooter">Adria Recasens &middot; Aditya Khosla &middot; Carl Vondrick &middot; Antonio Torralba</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5403)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5403">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Semi-supervised Convolutional Neural Networks for Text Categorization via Region Embedding</div>
+            <div class="maincardFooter">Rie Johnson &middot; Tong Zhang</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5427)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5427">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Training Very Deep Networks</div>
+            <div class="maincardFooter">Rupesh K Srivastava &middot; Klaus Greff &middot; Juergen Schmidhuber</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5428)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5428">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Deep Convolutional Inverse Graphics Network</div>
+            <div class="maincardFooter">Tejas D Kulkarni &middot; William F. Whitney &middot; Pushmeet Kohli &middot; Josh Tenenbaum</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5419)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5419">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Learning to Segment Object Candidates</div>
+            <div class="maincardFooter">Pedro O Pinheiro &middot; Ronan Collobert &middot; Piotr Dollar</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5432)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5432">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">The Return of the Gating Network: Combining Generative Models and Discriminative Training in Natural Image Priors</div>
+            <div class="maincardFooter">Dan Rosenbaum &middot; Yair Weiss</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5420)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5420">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 11:35 AM - 12:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Spatial Transformer Networks</div>
+            <div class="maincardFooter">Max Jaderberg &middot; Karen Simonyan &middot; Andrew Zisserman &middot; koray kavukcuoglu</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259633" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5392)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5392">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Inferring Algorithmic Patterns with Stack-Augmented Recurrent Nets</div>
+            <div class="maincardFooter">Armand Joulin &middot; Tomas Mikolov</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5413)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5413">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Decoupled Deep Neural Network for Semi-supervised Semantic Segmentation</div>
+            <div class="maincardFooter">Seunghoon Hong &middot; Hyeonwoo Noh &middot; Bohyung Han</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5438)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5438">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Action-Conditional Video Prediction using Deep Networks in Atari Games</div>
+            <div class="maincardFooter">Junhyuk Oh &middot; Xiaoxiao Guo &middot; Honglak Lee &middot; Richard L Lewis &middot; Satinder Singh</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5451)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5451">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">On-the-Job Learning with Bayesian Decision Theory</div>
+            <div class="maincardFooter">Keenon Werling &middot; Arun Tejasvi Chaganty &middot; Percy S Liang &middot; Christopher Manning</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5429)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5429">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Learning Wake-Sleep Recurrent Attention Models</div>
+            <div class="maincardFooter">Jimmy Ba &middot; Ruslan R Salakhutdinov &middot; Roger B Grosse &middot; Brendan J Frey</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5405)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5405">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Backpropagation for Energy-Efficient Neuromorphic Computing</div>
+            <div class="maincardFooter">Steve K Esser &middot; Rathinakumar Appuswamy &middot; Paul Merolla &middot; John Arthur &middot; Dharmendra S Modha</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5416)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5416">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">A Tractable Approximation to Optimal Point Process Filtering: Application to Neural Encoding</div>
+            <div class="maincardFooter">Yuval Harel &middot; Ron Meir &middot; Manfred Opper</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5391)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5391">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 03:30  - 04:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Color Constancy by Learning to Predict Chromaticity from Luminance</div>
+            <div class="maincardFooter">Ayan Chakrabarti</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259646" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5433)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5433">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 05:40  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Pointer Networks</div>
+            <div class="maincardFooter">Oriol Vinyals &middot; Meire Fortunato &middot; Navdeep Jaitly</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259653" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5402)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5402">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 05:40  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Precision-Recall-Gain Curves: PR Analysis Done Right</div>
+            <div class="maincardFooter">Peter Flach &middot; Meelis Kull</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259653" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5430)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5430">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 05:40  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">NEXT: A System for Real-World Development, Evaluation, and Application of Active Learning</div>
+            <div class="maincardFooter">Kevin G Jamieson &middot; Lalit Jain &middot; Chris Fernandez &middot; Nicholas J. Glattard &middot; Rob Nowak</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259653" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5441)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5441">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 05:40  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Structured Transforms for Small-Footprint Deep Learning</div>
+            <div class="maincardFooter">Vikas Sindhwani &middot; Tara Sainath &middot; Sanjiv Kumar</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259653" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5414)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5414">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Wed Dec 9th 05:40  - 06:00 PM @ Room 210 A</div>
+            <div class="maincardBody">Equilibrated adaptive learning rates for non-convex optimization</div>
+            <div class="maincardFooter">Yann Dauphin &middot; Harm de Vries &middot; Yoshua Bengio</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259653" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5389)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5389">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Logarithmic Time Online Multiclass prediction</div>
+            <div class="maincardFooter">Anna E Choromanska &middot; John Langford</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5424)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5424">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Collaborative Filtering with Graph Information: Consistency and Scalable Methods</div>
+            <div class="maincardFooter">Nikhil Rao &middot; Hsiang-Fu Yu &middot; Pradeep K Ravikumar &middot; Inderjit S Dhillon</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5435)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5435">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Efficient and Parsimonious Agnostic Active Learning</div>
+            <div class="maincardFooter">Tzu-Kuo Huang &middot; Alekh Agarwal &middot; Daniel J Hsu &middot; John Langford &middot; Robert Schapire</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5450)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5450">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Matrix Completion with Noisy Side Information</div>
+            <div class="maincardFooter">Kai-Yang Chiang &middot; Cho-Jui Hsieh &middot; Inderjit S Dhillon</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5388)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5388">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Learning with Symmetric Label Noise: The Importance of Being Unhinged</div>
+            <div class="maincardFooter">Brendan van Rooyen &middot; Aditya Menon &middot; Robert Williamson</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5411)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5411">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Scalable Semi-Supervised Aggregation of Classifiers</div>
+            <div class="maincardFooter">Akshay Balsubramani &middot; Yoav Freund</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5417)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5417">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Spherical Random Features for Polynomial Kernels</div>
+            <div class="maincardFooter">Jeffrey Pennington &middot; Felix Yu &middot; Sanjiv Kumar</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#"></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+                <div onClick="showDetail(5404)">
+                    
+    <div class="maincard narrower Spotlight" onClick="showDetail(this);" id="maincard_5404">
+            <div class='pull-right maincardHeader maincardType'>Spotlight</div>
+            <div class="maincardHeader">Thu Dec 10th 10:10  - 10:40 AM @ Room 210 A</div>
+            <div class="maincardBody">Fast and Guaranteed Tensor Decomposition via Sketching</div>
+            <div class="maincardFooter">Yining Wang &middot; Hsiao-Yu Tung &middot; Alex J Smola &middot; Anima Anandkumar</div>
+            
+            <div>
+                <a href="Schedule%3Ftype=Spotlight.html#">
+                <span class="maincard_media maincard_media_Video">
+                    <a href="http://research.microsoft.com/apps/video/?id=259660" class="btn btn-default btn-xs href_Video" title=""><i class="fa fa-video-camera"></i>  &raquo;</a>&nbsp;
+                </span></a>
+            </div>
+        
+    </div>
+    
+                </div>
+            
+            
+            
+        
+
+
+    
+    
+   
+</div><!--col-sm9-->
+
+<script>
+/*This is an array of existing GET parameters sent by django*/
+var GETArray = ["type=Spotlight"];
+</script>
+
+<script>
+function toggleDetail(element){
+    jq2('.detailcard, .maincardContainer').toggleClass('showdetail');
+}
+function showSchedule(){
+    if (window.scrollPosition != undefined) {
+        $(window).scrollTop(scrollPosition);
+    }
+    jq2('.detailcard, .maincardContainer, .detailcard2').removeClass("showdetail");
+    jq2('.detailcard, .maincardContainer, .detailcard2').removeClass("showdetail2");
+    jq2("#showScheduleButton").addClass("invisible");
+}
+
+function setDetailInfo(element){
+    var eventID = element.id;
+    /*Store the event id in a place where we can get it in SetDetail2Info*/
+    document.eventID = element.id;
+    $.ajax({
+        url:"/ajax/schedule_detail",
+        type: "POST",
+        data: {
+            eventID: eventID,
+            csrfmiddlewaretoken: csrftoken,
+        },
+        success: function(data){
+            $("#detailcard").html(data);
+            MathJax.Hub.Typeset();
+        },
+        error: function(jqXHR, textStatus, errorThrown){
+            $("#detailcard").html(textStatus);
+        }
+        
+        
+    })
+}
+
+function setDetail2Info(userID){
+    $.ajax({
+        url:"/ajax/schedule_detail",
+        type: "POST",
+        data: {
+            userID: userID,
+            eventID2: document.eventID,
+            csrfmiddlewaretoken: csrftoken,
+        },
+        success: function(data){
+            $("#detailcard2").html(data);
+            MathJax.Hub.Typeset();
+        },
+        error: function(jqXHR, textStatus, errorThrown){
+            $("#detailcard2").html(textStatus);
+        }
+    })
+}
+
+function showDetail(eventID){
+    window.location.assign("/Conferences/2015/Schedule?showEvent=" + eventID);
+}
+
+function showSpeaker(speakerID) { 
+    var params = $.param({showSpeaker:speakerID });
+    window.location.assign("/Conferences/2015/Schedule?" + params );
+}
+
+
+
+function setSearchToSearchSchedule() {
+    /*Change the search form on the main page to point to /searchschedule rather than /search*/
+    $("#nips-search").parent().parent().attr("action", "/Conferences/2015/Schedule");
+    $("#nips-search").attr("placeholder","Search Schedule");
+}
+
+
+setSearchToSearchSchedule();
+
+
+
+function filterType(element){
+    var filter = element.textContent.trim();
+        
+    /*Remove all elements of GETArray that contain type=*/
+    for (var i = 0; i < GETArray.length; i++) {
+        if (GETArray[i].indexOf("type=") > -1) {
+            GETArray.splice(i, 1);
+        }    
+    }
+    if (filter != "Show All"){
+        /*Add this fitler to the GETArray, urlencode it and window.location.replace using the new url.*/
+        GETArray.push("type="+filter);
+    };
+    url = window.location.href.split("?")[0]
+    if (GETArray.length != 0) {
+        url += "?" + GETArray.join("&");
+    }
+    window.location.replace(url);
+    
+}
+
+function filterDay(element){
+    
+
+        
+    /*Remove all elements of GETArray that contain day=*/
+    for (var i = 0; i < GETArray.length; i++) {
+        if (GETArray[i].indexOf("day=") > -1) {
+            GETArray.splice(i , 1);
+        }    
+    }
+    if (element != "ShowAll"){
+        /*Add this fitler to the GETArray, urlencode it and window.location.replace using the new url.*/
+        GETArray.push("day="+element);
+    };
+    url = window.location.href.split("?")[0]
+    if (GETArray.length != 0) {
+        url += "?" + GETArray.join("&");
+    }
+    window.location.replace(url);
+    
+}
+
+function clearFilter(){
+    /*Remove all elements of GETArray that contain type=*/
+    for (var i = 0; i < GETArray.length; i++) {
+        if (GETArray[i].indexOf("type=") > -1) {
+            GETArray.splice(i, 1);
+        }    
+    }
+    /*Remove all elements of GETArray that contain day=*/
+    for (var i = 0; i < GETArray.length; i++) {
+        if (GETArray[i].indexOf("day=") > -1) {
+            GETArray.splice(i , 1);
+        }    
+    }
+    url = window.location.href.split("?")[0]
+    if (GETArray.length != 0) {
+        url += "?" + GETArray.join("&");
+    }
+    window.location.replace(url);
+    
+    
+}
+
+
+
+$().ready(function(){
+    var showEventID = "";
+    if (showEventID != "") {
+        element = $("#maincard_" + showEventID)[0];
+        showDetail(element);
+    }
+    if ( $(".maincard.Poster").length == 0 ) {
+        $("#posterToggle").addClass("hidden");
+    }
+})
+        
+
+
+
+</script>
+
+
+
+      </main>
+        <!--END BLOCK CONTENT-->
+
+
+      </div><!--/row-->
+
+      
+
+
+
+
+    </div><!--/Page.container-->
+
+
+    <!--Footer for the edit button-->
+    
+<script src="bootstrap-wizard.js" type="text/javascript"></script>
+<script>
+	/*
+		Set up the feedback button with the correct URL for this page.
+	*/
+
+	/*Get the URL for this page and parse out just the path part*/
+
+
+	feedbackPath = "/Help/Feedback?path=" + encodeURIComponent(location.protocol + "//" + location.hostname + ":" + location.port + location.pathname + location.search);
+
+
+	/*Poke that as the hrefinto the button*/
+
+	$("#feedback").attr("href", feedbackPath);
+
+    $(function(){
+        if ( $(".editable").length == 0){
+            $("#editFooter").hide();
+        }
+    })
+</script>
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+
+
+    <script src="fastclick.min.js" type="text/javascript"></script>
+
+
+    <script>
+		$(document).ready(function() {
+		  $('[data-toggle=offcanvas]').click(function() {
+		    $('.row-offcanvas').toggleClass('active');
+		  });
+		});
+	</script>
+
+
+    <script src="modernizr.js" type="text/javascript" charset="utf-8"></script>
+
+
+
+
+    <!--We don't know if there are editable tags on the page until after the django template engine has rendered the page. So,
+test in javascript for "editable" tags and if present, load the ckeditor engine dynamically. -->
+
+<script>
+  if (document.getElementsByClassName('editable').length > 0 ){
+    var script   = document.createElement("script");
+    script.type  = "text/javascript";
+    script.src   = "/static/admin/ckeditor/ckeditor.js";    // use this for linked script
+    script.text  = "alert('voila!');"               // use this for inline script
+    document.body.appendChild(script);
+  }
+  
+</script>
+
+
+<script>
+function fetchContent(){
+  $(".editable").each(function(index){
+    var myself = this;
+    var docvID = this.getAttribute('documentversion');
+    var blurbtext = this.getAttribute("blurbtext");
+    $.ajax({
+       url: "/Admin/RetrieveDocumentVersion",
+       type:"POST",
+       data:{
+           docvID : docvID,
+           blurbtext : blurbtext,
+           csrfmiddlewaretoken: csrftoken,
+       },
+       success: function(data, textStatus, jqXHR) {
+           myself.setAttribute("contenteditable", "true");
+           myself.innerHTML = data;
+           CKEDITOR.inline(myself.id);
+       },
+    });
+  })
+}
+
+$("#nopageedit").hide();
+function start_edit(){
+    $(".editable").addClass("warning-ring");
+
+    //At the beginning of an edit, we need to replace the content of the
+    //editable div with it's databased content in order to preserve the
+    //template tags. We want the tag, not the rendered tag.
+
+    /* You must remove any countdown.js timers on the page before replacing the page with it's
+    document version otherwise, Javascript will throw an exception.  */
+
+
+    jq2("[class$='-countdown']").parent().remove();
+    fetchContent();
+    $(".editable").attr("onblur", "ckeditorsave(this)");
+    window.status.bold();
+    window.status = "Click outside the editable area to save. Changes are LIVE!! Refresh page to discard changes.";
+    $("#editpage").hide();
+    $("#noeditpage").show();
+}
+
+
+function stop_edit(){
+    $("#noeditpage").hide();
+    $("#editpage").show();
+    location.reload();
+
+}
+function ckeditorsave(event){
+  for (var name in CKEDITOR.instances){
+    if ( CKEDITOR.instances[name].checkDirty() ){
+      editor = CKEDITOR.instances[name];
+      saveEditable(editor);
+    }
+  }
+}
+
+function saveEditable(editor){
+  var content = editor.getData();
+  var contentId = editor.name;
+  var pageId = window.location.pathname;
+  var originalContent = "N/A";
+  var documentversion = editor.container.getAttribute("documentversion");
+  var blurbtext = editor.container.getAttribute("blurbtext");
+  if ( contentId.match(/-aloha$/gi) ) {
+    contentId = contentId.replace( /-aloha/gi, '' );
+  }  /*I'm not sure what this does but it seems like it would matter*/
+  var request = jQuery.ajax({
+    url: "/Admin/SaveDocument",
+    type: "POST",
+    data: {
+      content : content,
+      originalContent: originalContent,
+      contentId : contentId,
+      pageId : pageId,
+      documentversion:documentversion,
+      blurbtext : blurbtext,
+      csrfmiddlewaretoken: csrftoken
+    },
+    success: function(data){
+        if (data['message']){
+            alert(data['message']);
+        }
+
+    },
+    error: function(xqXHR, textStatus){
+        window.status = textStatus;
+        debugger;
+    }
+
+  });
+
+};
+
+
+
+
+</script>
+
+<script type="text/javascript">
+       jQuery(document).ajaxSend(function(event, xhr, settings) {
+           function getCookie(name) {
+               var cookieValue = null;
+               if (document.cookie && document.cookie != '') {
+                   var cookies = document.cookie.split(';');
+                   for (var i = 0; i < cookies.length; i++) {
+                       var cookie = jQuery.trim(cookies[i]);
+                       // Does this cookie string begin with the name we want?
+                       if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                           cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                           break;
+                       }
+                   }
+               }
+               return cookieValue;
+           }
+           function sameOrigin(url) {
+               // url could be relative or scheme relative or absolute
+               var host = document.location.host; // host + port
+               var protocol = document.location.protocol;
+               var sr_origin = '//' + host;
+               var origin = protocol + sr_origin;
+               // Allow absolute or scheme relative URLs to same origin
+               return (url == origin || url.slice(0, origin.length + 1) == origin + '/') ||
+                   (url == sr_origin || url.slice(0, sr_origin.length + 1) == sr_origin + '/') ||
+                   // or any other URL that isn't scheme relative or absolute i.e relative.
+                   !(/^(\/\/|http:|https:).*/.test(url));
+           }
+           function safeMethod(method) {
+               return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+           }
+
+           if (!safeMethod(settings.type) && sameOrigin(settings.url)) {
+               xhr.setRequestHeader("X-CSRFToken", getCookie('csrftoken'));
+           }
+       });
+</script>
+
+
+    <script>
+    window.addEventListener('load', function() {
+		/*Minified*/
+		var attachFastClick = Origami.fastclick;
+		attachFastClick(document.body);
+		/*Not minified*/
+        /*FastClick.attach(document.body);*/
+    }, false);
+
+
+
+    </script>
+
+    <!--Prevent links from opening externally-->
+
+    
+ 
+        <div class="modal fade" id="help_modal">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Schedule Help</h4>
+              </div>
+              <div class="modal-body">
+                
+            <ul>
+                <li class="listitem">
+                     <span class="dropdown">
+                      <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown"><i class="fa fa-circle red"></i><i class="fa fa-circle gray"></i><i class="fa fa-circle invitedtalkstext"></i>
+                          <span class="hidden-xs"> Filter</span>
+                        <span class="caret"></span>
+                      </button>
+                      <ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+
+                      </ul>
+                    </span><!--Dropdown-->
+                    <p>Is used to filter for Event types: 'Breaks, Demonstrations, Invited Talks, Mini Symposiums, Orals, Placeholders, Posner Lectures, Posters, Sessions, Spotlights, Talks, Tutorials, Workshops'. Select Show All to clear this filter</p>
+                </li>
+                <li class="listitem">
+                    <span class="dropdown"></span>
+                      <button class="btn btn-default dropdown-toggle" type="button" id="WeekdayMenu" data-toggle="dropdown">
+                          <span class="hidden-xs"> Day</span>
+                        <span class="caret"></span>
+                      </button>
+                      <ul class="dropdown-menu" role="menu" aria-labelledby="WeekdayMenu">
+
+                      </ul>
+                    </span><!--Dropdown-->
+                    <p>Is used to filter for events by day. Select Show All to clear this filter.
+                </li>
+                <li class="listitem">
+                    <button id="clearFilter" class="btn btn-default" onClick="clearFilter();" ><span class="glyphicon glyphicon-remove-circle"></span>&nbsp;</button>
+                    <p>Is used to clear both the Event and Day filters. This button is only present when filters are set.</p>
+
+                <li class="listitem">
+                <b>Searching with the search box</b>
+                <div class="input-group" style="max-width:200px">
+                    <input type="text" class="form-control" spellcheck="false" placeholder="Search Schedule" name="q" style="width:100%" disabled>
+                    <div class="input-group-btn">
+                        <button class="btn btn-primary" type="submit"><i class="glyphicon glyphicon-search"></i></button>
+                    </div>
+                </div>
+                <p>When viewing the schedule, the search box only searches the schedule. When not viewing the schedule, it searches everything but the schedule.</p>
+                Search Examples:
+                <table class="table table-condensed">
+                <tr><th style="width:30%;">Query</th><th>Result</th>
+                <tr><td>Kernel</td><td>Current meeting year events with kernel in the abstract, author names, room location, date, or abstract</td></tr>
+                <tr><td>&nbsp;Deep Learning</td><td>Deep or Learning</td></tr>
+                <tr><td>"Deep Learning"</td><td>Deep Learning</td></tr>
+                <tr><td>@"Boston University"</td><td>Search for "Boston University" but only in the Institution and email fields of authors. Prefix a search term with the @ symbol to constrain it to just email and institution.</td></tr>
+                </table>
+            
+              </div> 
+              <div class="modal-footer">
+                <button  type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+              </div>
+            </div><!-- /.modal-content -->
+          </div><!-- /.modal-dialog -->
+        </div><!-- /.modal -->
+
+ <script>
+     $(".maincard a").on ("mousedown mouseup click", function (e) {
+         e.stopPropagation();
+     } );
+ </script>
+
+<script>
+     /*var queryStr = '';
+     console.log(queryStr);
+    $("#nips-search").attr("value", queryStr);*/
+</script>
+
+<script>
+function clearAndSubmit(){
+    $.when(
+        $("input").removeAttr("checked")
+        ).then($('#bySubjectForm').submit());
+     
+}
+</script>
+
+     <div class='hidden'>Successful Page Load</div>
+	 <div class='hidden'>Do not remove: This comment is monitored to verify that the site is working properly</div>
+
+   <!--Web analytics-->
+
+   <script src="https://static.getclicky.com/js" type="text/javascript"></script>
+   <script type="text/javascript">try{ clicky.init(100964351); }catch(e){}</script>
+   <noscript><p><img alt="Clicky" width="1" height="1" src="https://in.getclicky.com/100964351ns.gif" /></p></noscript>
+
+   <script src="https://static.getclicky.com/js" type="text/javascript"></script>
+   <script type="text/javascript">try{ clicky.init(100964360); }catch(e){}</script>
+ <noscript><p><img alt="Clicky" width="1" height="1" src="https://in.getclicky.com/100964360ns.gif" /></p></noscript>
+  </body>
+</html>

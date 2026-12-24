@@ -29,6 +29,21 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-24"
+      model: Sound
+      title: "OpenAI Sound｜两次筛查合起来挡下了多少请求？"
+      url: /technical-reports/openai-sound/
+      detail: "系统卡解读。拆开脚本、表演和非语言声音三种风险，核对 98.7% 的分母与来源标记的用途。"
+    - date: "2026-12-24"
+      model: dots
+      title: "dots.scribe｜词错率相近，谁听见了同时说话的人？"
+      url: /technical-reports/dots-scribe/
+      detail: "对读 160 场远场会议、长短录音对照和新增 Mini 成绩，复算同一句插话的时间覆盖。"
+    - date: "2026-12-24"
+      model: KT
+      title: "Mi:dm K 3.0 Pro｜函数调用更准，任务却完成得更少？"
+      url: /technical-reports/midm-k-3-pro/
+      detail: "从韩语工具编排的排名反转追到训练数据与多轮轨迹，核查长上下文、量化均分和推理吞吐。"
     - date: "2026-12-23"
       model: Qwen
       title: "QwenPaw-Data 2.0｜换一个统计口径，旧结果还能用吗？"
