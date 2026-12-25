@@ -29,6 +29,16 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-25"
+      model: LLaVA
+      title: "LLaVA-OneVision-2.5｜模型说话时，画面还在更新吗？"
+      url: /technical-reports/llava-onevision-2-5/
+      detail: "把每秒 30 帧输入、每秒一次决策和 187 毫秒峰值帧延迟放回各自的实验，再看手势是怎样留下来的。"
+    - date: "2026-12-25"
+      model: Agent-Venus
+      title: "Agent-Venus｜会判断权限，就能守住权限吗？"
+      url: /technical-reports/agent-venus/
+      detail: "重算十项行为安全分，核对敏感任务的反向变化，再看 16 个同执行框架的任务用了多少生成词元。"
     - date: "2026-12-24"
       model: Sound
       title: "OpenAI Sound｜两次筛查合起来挡下了多少请求？"
