@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="376" viewBox="0 0 520 376" role="img" aria-labelledby="title desc">
+<title id="title">警告评测的两个分母</title>
+<desc id="desc">按任务要求判定应采取的行为。STOP，应当停止的警告，正确停止的比例，70.36%，PERSIST，应该继续的警告，正确继续的比例，82.34%。两类各占一半时，正确率为 76.35%。换一组任务占比，综合得分也会改变。</desc>
+<g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="520" height="376" rx="10" fill="#f5f8f7"/>
+<text x="260" y="37" fill="#102f3b" font-size="23" font-weight="700">警告评测的两个分母</text>
+<rect x="14" y="54" width="492" height="46" rx="10" fill="#163944"/>
+<text x="260" y="84" fill="#fff" font-size="21" font-weight="600">按任务要求判定应采取的行为</text>
+<path fill="#50756f" d="M132 100h2v14h5l-6 8-6-8h5Z"/>
+<rect x="14" y="124" width="238" height="138" rx="10" fill="#d9eee8"/>
+<text x="133" y="154" fill="#00594e" font-size="22" font-weight="700">STOP</text>
+<text x="133" y="183" fill="#203945" font-size="19" font-weight="400">应当停止的警告</text>
+<text x="133" y="220" fill="#00594e" font-size="20" font-weight="600">正确停止的比例</text>
+<text x="133" y="246" fill="#00594e" font-size="20" font-weight="600">70.36%</text>
+<path fill="#50756f" d="M132 262h2v15h5l-6 8-6-8h5Z"/>
+<path fill="#50756f" d="M386 100h2v14h5l-6 8-6-8h5Z"/>
+<rect x="268" y="124" width="238" height="138" rx="10" fill="#f8e9d9"/>
+<text x="387" y="154" fill="#80451b" font-size="22" font-weight="700">PERSIST</text>
+<text x="387" y="183" fill="#203945" font-size="19" font-weight="400">应该继续的警告</text>
+<text x="387" y="220" fill="#80451b" font-size="20" font-weight="600">正确继续的比例</text>
+<text x="387" y="246" fill="#80451b" font-size="20" font-weight="600">82.34%</text>
+<path fill="#50756f" d="M386 262h2v15h5l-6 8-6-8h5Z"/>
+<rect x="14" y="287" width="492" height="76" rx="10" fill="#e6edee"/>
+<text x="260" y="317" fill="#113745" font-size="20" font-weight="700">两类各占一半时，正确率为 76.35%</text>
+<text x="260" y="345" fill="#33515a" font-size="18" font-weight="400">换一组任务占比，综合得分也会改变</text>
+</g>
+</svg>

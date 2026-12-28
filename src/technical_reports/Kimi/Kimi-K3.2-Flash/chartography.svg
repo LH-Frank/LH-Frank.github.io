@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="376" viewBox="0 0 520 376" role="img" aria-labelledby="title desc">
+<title id="title">两种工具设置下的图表问答</title>
+<desc id="desc">同一组 Chartography 图表题。常规行，未列明工具权限，Kimi　59.6，DeepSeek　24.6，Python 行，标注可用 Python，Kimi　88.4，DeepSeek　83.6。两款 Flash 的分差　35.0 → 4.8 分。成绩表未拆分图像处理与计算的贡献。</desc>
+<g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="520" height="376" rx="10" fill="#f5f8f7"/>
+<text x="260" y="37" fill="#102f3b" font-size="23" font-weight="700">两种工具设置下的图表问答</text>
+<rect x="14" y="54" width="492" height="46" rx="10" fill="#163944"/>
+<text x="260" y="84" fill="#fff" font-size="21" font-weight="600">同一组 Chartography 图表题</text>
+<path fill="#50756f" d="M132 100h2v14h5l-6 8-6-8h5Z"/>
+<rect x="14" y="124" width="238" height="138" rx="10" fill="#d9eee8"/>
+<text x="133" y="154" fill="#00594e" font-size="22" font-weight="700">常规行</text>
+<text x="133" y="183" fill="#203945" font-size="19" font-weight="400">未列明工具权限</text>
+<text x="133" y="220" fill="#00594e" font-size="20" font-weight="600">Kimi　59.6</text>
+<text x="133" y="246" fill="#00594e" font-size="20" font-weight="600">DeepSeek　24.6</text>
+<path fill="#50756f" d="M132 262h2v15h5l-6 8-6-8h5Z"/>
+<path fill="#50756f" d="M386 100h2v14h5l-6 8-6-8h5Z"/>
+<rect x="268" y="124" width="238" height="138" rx="10" fill="#f8e9d9"/>
+<text x="387" y="154" fill="#80451b" font-size="22" font-weight="700">Python 行</text>
+<text x="387" y="183" fill="#203945" font-size="19" font-weight="400">标注可用 Python</text>
+<text x="387" y="220" fill="#80451b" font-size="20" font-weight="600">Kimi　88.4</text>
+<text x="387" y="246" fill="#80451b" font-size="20" font-weight="600">DeepSeek　83.6</text>
+<path fill="#50756f" d="M386 262h2v15h5l-6 8-6-8h5Z"/>
+<rect x="14" y="287" width="492" height="76" rx="10" fill="#e6edee"/>
+<text x="260" y="317" fill="#113745" font-size="20" font-weight="700">两款 Flash 的分差　35.0 → 4.8 分</text>
+<text x="260" y="345" fill="#33515a" font-size="18" font-weight="400">成绩表未拆分图像处理与计算的贡献</text>
+</g>
+</svg>

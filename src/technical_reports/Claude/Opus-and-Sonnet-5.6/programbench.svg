@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="376" viewBox="0 0 520 376" role="img" aria-labelledby="title desc">
+<title id="title">ProgramBench 的上下文提示对照</title>
+<desc id="desc">166 项任务　·　100 万词元窗口。不显示余额，模型自行安排进度，Opus 5.5　91.2%，Opus 5.6　78.6%，逐步显示余额，每步给出剩余词元，Opus 5.5　91.1%，Opus 5.6　95.4%。新版相对旧版　−12.6 → +4.3 个百分点。两组都按隐藏测试通过率评分。</desc>
+<g text-anchor="middle" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="520" height="376" rx="10" fill="#f5f8f7"/>
+<text x="260" y="37" fill="#102f3b" font-size="23" font-weight="700">ProgramBench 的上下文提示对照</text>
+<rect x="14" y="54" width="492" height="46" rx="10" fill="#163944"/>
+<text x="260" y="84" fill="#fff" font-size="21" font-weight="600">166 项任务　·　100 万词元窗口</text>
+<path fill="#50756f" d="M132 100h2v14h5l-6 8-6-8h5Z"/>
+<rect x="14" y="124" width="238" height="138" rx="10" fill="#d9eee8"/>
+<text x="133" y="154" fill="#00594e" font-size="22" font-weight="700">不显示余额</text>
+<text x="133" y="183" fill="#203945" font-size="19" font-weight="400">模型自行安排进度</text>
+<text x="133" y="220" fill="#00594e" font-size="20" font-weight="600">Opus 5.5　91.2%</text>
+<text x="133" y="246" fill="#00594e" font-size="20" font-weight="600">Opus 5.6　78.6%</text>
+<path fill="#50756f" d="M132 262h2v15h5l-6 8-6-8h5Z"/>
+<path fill="#50756f" d="M386 100h2v14h5l-6 8-6-8h5Z"/>
+<rect x="268" y="124" width="238" height="138" rx="10" fill="#f8e9d9"/>
+<text x="387" y="154" fill="#80451b" font-size="22" font-weight="700">逐步显示余额</text>
+<text x="387" y="183" fill="#203945" font-size="19" font-weight="400">每步给出剩余词元</text>
+<text x="387" y="220" fill="#80451b" font-size="20" font-weight="600">Opus 5.5　91.1%</text>
+<text x="387" y="246" fill="#80451b" font-size="20" font-weight="600">Opus 5.6　95.4%</text>
+<path fill="#50756f" d="M386 262h2v15h5l-6 8-6-8h5Z"/>
+<rect x="14" y="287" width="492" height="76" rx="10" fill="#e6edee"/>
+<text x="260" y="317" fill="#113745" font-size="20" font-weight="700">新版相对旧版　−12.6 → +4.3 个百分点</text>
+<text x="260" y="345" fill="#33515a" font-size="18" font-weight="400">两组都按隐藏测试通过率评分</text>
+</g>
+</svg>
