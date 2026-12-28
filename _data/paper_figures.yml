@@ -152,6 +152,13 @@ claude-fable-mythos-5-2-fig-6-5-5-2-B:
   source: Claude 5.2 系统卡 · 图 6.5.5.2.B · PDF 第 139 页
   url: https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=139
   caption: 先横向比较五类压力，再观察每组中的代际变化。虚假信息一项中，各代模型的差距比其他几组更大。
+claude-opus-sonnet-5-6-fig-6-5-3-1-B:
+  image: claude-opus-sonnet-5-6-fig-6-5-3-1-B.png
+  width: 1792
+  height: 1008
+  source: Claude 5.6 系统卡 · 图 6.5.3.1.B · PDF 第 139 页
+  url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=139
+  caption: 浅色柱统计仅有轻微问题的回放，深色柱统计有重大问题的回放。两柱都以该模型的全部回放为分母，误差线为 95% 置信区间。
 claude-opus-sonnet-5-6-fig-6-5-7-A:
   image: claude-opus-sonnet-5-6-fig-6-5-7-A.png
   width: 1770

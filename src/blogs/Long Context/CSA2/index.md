@@ -47,11 +47,11 @@ CSA2 可以共享缓存内容，又允许部分层重新挑选读取位置。后
 
 {% include paper-figure.html id="deepseek-v4-1-flash-fig-5" %}
 
-第 2.3.2 节图 5 中，解码器第一个 Full 层为所有可见全局位置打分。它一边选出自己要读的位置，一边用块内最高分建立后续层的候选池。
+第 2.3.2 节图 5 中，解码器第一个 Full 层为所有可见全局位置打分。它一边选出自己要读的位置，一边用块内最高分建立后续层的候选池。把图中每层的 512 个最终位置和第 12 页的选块算例放在一起，可以算出重排会留下多大比例的候选。
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="第 2.3.2 节与图 5 · 示例中的选择预算">
   <table>
-    <caption class="evidence-note"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf#page=11">第 2.3.2 节与图 5 · 示例中的选择预算 ↗</a></caption>
+    <caption class="evidence-note"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf#page=12">第 2.3.2 节与图 5 · 示例中的选择预算 ↗</a></caption>
     <thead><tr><th scope="col">步骤</th><th scope="col">数量</th><th scope="col">留给下一步的范围</th></tr></thead>
     <tbody>
       <tr><th scope="row">选块</th><td>2,048 块</td><td>每块 8 个位置</td></tr>

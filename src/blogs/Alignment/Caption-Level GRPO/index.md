@@ -62,17 +62,19 @@ Captioner 同时计算每个事件被找回的比例、总时长被覆盖的比�
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 3 · 从监督微调到 GRPO，差值及区间按百分点计">
   <table>
     <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.14740v1#page=12">表 3 · 从监督微调到 GRPO，差值及区间按百分点计 ↗</a></caption>
-    <thead><tr><th scope="col">测量项</th><th scope="col">微调后</th><th scope="col">GRPO</th><th scope="col">差值</th><th scope="col">差值区间</th></tr></thead>
+    <thead><tr><th scope="col">测量项</th><th scope="col">微调后</th><th scope="col">GRPO</th><th scope="col">报告差值</th><th scope="col">差值区间</th></tr></thead>
     <tbody>
       <tr><th scope="row">AISHELL-4 重叠召回</th><td>63.47</td><td>76.80</td><td>+13.33</td><td>[11.55, 15.72]</td></tr>
       <tr><th scope="row">AISHELL-4 重叠精确率</th><td>62.99</td><td>62.39</td><td>−0.60</td><td>[−3.22, 2.42]</td></tr>
-      <tr><th scope="row">AMI 重叠召回</th><td>54.33</td><td>61.40</td><td>+7.07</td><td>[5.24, 8.81]</td></tr>
+      <tr><th scope="row">AMI 重叠召回</th><td>54.33</td><td>61.40</td><td>+7.06</td><td>[5.24, 8.81]</td></tr>
       <tr><th scope="row">AMI 重叠精确率</th><td>92.75</td><td>92.21</td><td>−0.54</td><td>[−0.90, −0.14]</td></tr>
       <tr><th scope="row">非音乐音效命中率</th><td>58.39</td><td>71.71</td><td>+13.32</td><td>[9.85, 17.35]</td></tr>
       <tr><th scope="row">音乐命中率</th><td>89.96</td><td>92.66</td><td>+2.70</td><td>[−1.40, 7.22]</td></tr>
     </tbody>
   </table>
 </div>
+
+AMI 的重叠召回率从 54.33% 升到 61.40%。直接用这两个显示值相减得到 7.07 个百分点，原表和第 5.4 节正文都报告 7.06 个百分点。两次测量各自舍入就可能造成这 0.01 个百分点的差异。作者未列出更高精度的值，表中保留报告差值。
 
 两组会议都找回了更多重叠发言。AMI 的精确率小幅下降，区间也完全落在零以下。AISHELL-4 的精确率差值和音乐命中率差值都跨过了零。音效的“命中”只要求时间相交且语义至少 3 分（满分 5 分），不能理解成边界已经准确。独立的 SpotSound-Bench 上，平均时间交并比从 43.00% 变为 45.76%。
 
