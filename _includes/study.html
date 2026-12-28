@@ -1,0 +1,36 @@
+<section id="study" class="study{% if page.layout == 'post' %} wrap{% endif %}" aria-labelledby="study-title" lang="zh-CN">
+  <div class="study-label"><span>研究动机与实验分析</span><a href="{{ study.url | escape }}">原始资料 ↗</a></div>
+  <h2 id="study-title">{{ study.heading | escape }}</h2>
+  <p>{{ study.why | escape }}</p>
+  <figure id="mechanism" class="mechanism{% if study.parallel %} parallel{% endif %}">
+    <figcaption>
+      <span class="study-diagram">{{ study.diagram | escape }} <small>据原文整理</small></span>
+      {% if study.locator %}<a href="{{ study.url | escape }}#page={{ study.page }}">原文第 {{ study.page }} 页 · {{ study.locator | escape }} ↗</a>{% endif %}
+    </figcaption>
+    <ol>
+      {% for node in study.nodes %}
+      <li><strong>{{ node[0] | escape }}</strong><span>{{ node[1] | escape }}</span></li>
+      {% endfor %}
+    </ol>
+  </figure>
+  <h3 id="comparison">实验对照与结论边界</h3>
+  {% if study.table %}
+  <div class="study-scroll" tabindex="0" role="region" aria-label="实验数据">
+    <table>
+      <caption>{{ study.source | escape }}</caption>
+      <thead><tr>{% for label in study.table[0] %}<th scope="col">{{ label | escape }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for row in study.table offset:1 %}
+        <tr>{% for cell in row %}{% if forloop.first %}<th scope="row">{{ cell | escape }}</th>{% else %}<td>{{ cell | escape }}</td>{% endif %}{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elsif study.source %}<p class="study-note">{{ study.source | escape }}</p>{% endif %}
+  <p>{{ study.ex | escape }}</p>
+  <div id="open-question">
+    <h3>还可以怎样验证 <span>本文提出，尚未实测</span></h3>
+    <p>{{ study.probe | escape }}</p>
+  </div>
+  <div class="study-top"><a href="#page-top">回到篇首 ↑</a>{% if page.layout == 'post' %}<a href="{{ '/blogs/' | relative_url }}">全部博客 →</a>{% endif %}</div>
+</section>

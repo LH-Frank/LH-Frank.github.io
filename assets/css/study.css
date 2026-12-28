@@ -1,0 +1,51 @@
+.study-jump, .study { --tone: #006d63; --wash: #edf6f4; --edge: #bad9d3; }
+:root[data-theme=dark] :is(.study-jump, .study) { --tone: #74dac9; --wash: #142c36; --edge: #396068; }
+.study-jump { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4em 1.5em; font-size: .9rem; padding-top: 1.1rem; }
+.study-jump a, .study a { color: var(--tone); }
+.study, .study [id] { scroll-margin-top: 6rem; }
+.study { border-top: 2px solid var(--tone); padding: 1.2rem 0 2.5rem; font-size: 1.04rem; line-height: 1.95; overflow-wrap: anywhere; color: var(--ink); }
+.study.wrap { max-width: 780px; }
+.study-label { display: flex; gap: 1rem; justify-content: space-between; color: var(--tone); font-size: .9rem; font-weight: 600; }
+.study h2 { font-size: clamp(1.32rem, 3vw, 1.65rem); margin: .75rem 0; line-height: 1.5; }
+.study h3 { font-size: 1.14rem; margin: 1.8rem 0 .6rem; line-height: 1.55; }
+.study p { margin: .8em 0; }
+.study .mechanism { margin: 1.45rem 0; }
+.mechanism figcaption, .study #open-question h3 { display: flex; gap: .5em 1em; flex-wrap: wrap; justify-content: space-between; align-items: baseline; color: var(--ink); font-size: 1rem; font-weight: 600; }
+.mechanism figcaption small, .study #open-question h3 span, .study .study-note, .study caption { font-size: .86rem; font-weight: 400; color: var(--muted); }
+.mechanism figcaption small { margin-left: .5rem; }
+.mechanism figcaption a { font-size: .88rem; font-weight: 500; }
+.mechanism ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 0; margin: .6rem 0 0; gap: 26px; list-style: none; }
+.mechanism li { position: relative; padding: .9rem 1rem; background: var(--wash); border: 1px solid var(--edge); border-radius: 8px; line-height: 1.65; font-size: .95rem; }
+.mechanism strong { display: block; margin-bottom: .3rem; color: var(--tone); font-size: 1rem; }
+.mechanism:not(.parallel) li + li::before { content: "→"; position: absolute; left: -27px; top: calc(50% - 13px); width: 26px; line-height: 26px; font-size: 19px; text-align: center; color: var(--tone); }
+.mechanism.parallel ol { border-top: 2px solid var(--edge); padding-top: 15px; gap: .8rem; }
+.mechanism.parallel li::before { content: ""; position: absolute; height: 15px; top: -16px; left: 50%; border-left: 2px solid var(--edge); }
+.study-scroll { overflow-x: auto; }
+.study table { display: table; width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.study caption { padding: 0 0 .7rem; text-align: left; }
+.study :is(th,td) { color: var(--ink); padding: .6em .75em; background: transparent; border: 0; border-bottom: 1px solid var(--line); text-align: right; white-space: normal; overflow-wrap: normal; }
+.study th:first-child { text-align: left; }
+.study thead th { background: var(--wash); color: var(--tone); }
+.study tbody th { font-weight: 500; }
+.study #open-question { margin: 1.6rem 0 .9rem; border-left: 3px solid var(--tone); padding-left: 1rem; }
+.study #open-question h3 { margin: 0; }
+.study #open-question p { margin-top: .4rem; }
+.study-top { display: flex; justify-content: space-between; font-size: .9rem; }
+main:has(> .study) > .post > .back:last-child { display: none; }
+main:has(> .study) > .post { padding-bottom: 1.6rem; }
+@media (max-width: 720px) {
+  .study-jump { justify-content: space-between; gap: .4rem; font-size: clamp(.775rem,3.45vw,.9rem); }
+  .study { font-size: 1rem; }
+  .mechanism ol { grid-template-columns: minmax(0,1fr); }
+  .mechanism li { padding: .7rem .9rem; }
+  .mechanism:not(.parallel) li + li::before { content: "↓"; left: calc(50% - 13px); top: -27px; }
+  .mechanism.parallel ol { padding: 0 0 0 12px; border: 0; border-left: 2px solid var(--edge); }
+  .mechanism.parallel li::before { top: 50%; left: -14px; width: 13px; height: 0; border: 0; border-top: 2px solid var(--edge); }
+  .study table { font-size: clamp(.8rem,3.55vw,.92rem); }
+  .study :is(th,td) { padding: .55em .3em; overflow-wrap: anywhere; }
+  .study td { overflow-wrap: normal; }
+}
+@media print {
+  .study-jump, .study-top { display: none; }
+  .study table, .study figure, .study #open-question { break-inside: avoid; }
+}
