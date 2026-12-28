@@ -19,11 +19,17 @@ Sage S2.1 Flash Team · 上海人工智能实验室等 · [arXiv v4](https://arx
 
 把两个接口的输入输出类型对齐，只解决了最简单的问题。查询结果和目录编号都可能是整数。把前者填进后者的位置，类型检查照样通过。即便编号正确，移动文件后再根据旧路径读取也会失败。生成多步任务，得同时保证参数有来源、状态有延续。
 
+<div id="study" class="reading-point"></div>
+
 ## 研究动机
 
 手写流程通常只有一条解法。把整段成功轨迹交给教师复述，容易让训练集充满固定顺序。论文先把已观察到的局部依赖组合成候选路径，再从执行成功的终点反推任务。教师拿到目标后可以另选路线，最终接受与否取决于验证脚本。
 
+<div id="mechanism" class="reading-point"></div>
+
 ## 方法分析
+
+{% include paper-figure.html id="sage-s2-1-flash-v3-fig-4" %}
 
 图的节点表示一种调用模式，包含工具身份、输入输出结构和规范化参数。原始记录中的相邻调用可以形成三类边。下面用文件管理举例。
 
@@ -38,10 +44,31 @@ Sage S2.1 Flash Team · 上海人工智能实验室等 · [arXiv v4](https://arx
 
 从初始快照出发，每一步只考虑当前可调用、参数可获得的相邻工具。执行若失败或状态不符，先回到调用前，再试其他边。达到调用数和跨环境数要求的路径要保存关键状态。脚本据此核查中间快照、最终状态和输出字段。教师重新解题，也必须通过这些检查。
 
+<div id="comparison" class="reading-point"></div>
+
 ## 实验分析
 
 报告第 6 页列出 2,042 个规范化工具、77,760 个调用模式节点、804 个环境。监督微调轨迹至少含 5 次调用，平均 18.86 次，最多 209 次。每条平均跨 2.29 个环境，最多 22 个。这两组上限未必来自同一条轨迹。节点数量也不能当作独立工具数量。
 
+BFCL V4 与 AutomationBench 把考察范围从函数调用扩展到多步任务。下面固定 Claude Opus 5 为对手，读的是两种任务中相对排序能否保持。
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="Sage v4 表 2 · 函数调用与工作流得分 ↑">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2611.21072v4#page=16">Sage v4 表 2 · 函数调用与工作流得分 ↑ ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">BFCL V4</th><th scope="col">AutomationBench</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sage S2.1 Flash</th><td>75.5</td><td>56.7</td></tr>
+      <tr><th scope="row">Claude Opus 5</th><td>80.6</td><td>49.4</td></tr>
+    </tbody>
+  </table>
+</div>
+
+BFCL V4 侧重函数调用，AutomationBench 更接近多步自动化。Sage 在前一项低于 Opus 5 共 5.1 分，在后一项高出 7.3 分。差异提示单步排名不够预测工作流表现，仍缺删除工具图训练的消融。
+
 一个值得单独测的情况是，助手把同名文件复制到新目录，却没移动原件。如果脚本只验新目录有文件，两种操作都会得分。加上原目录中该对象已移除和文件身份一致这两个条件，才有机会识别错误。若任务只要求备份，原件又应保留。验证规则必须来自任务语义。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　固定工具集合与调用总数，分别用随机拼接、只按参数连边和增加状态重放的样本训练，在未见环境统计中途失败和最终任务通过率。</p>
 
 我会固定一组目标，各写一条正确的替代路径、一条保留旧副本的错误路径，检查脚本能否接纳前者并拒绝后者。该测试尚未运行。[报告的工具基准](/technical-reports/sage-s2-1-flash/)给出整套模型表现，没有单独移除回滚采样的结果。

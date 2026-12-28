@@ -21,11 +21,17 @@ Xing-Audio Team · [ASR 专报 v1](https://arxiv.org/pdf/2612.01575v1) 第 3.5.3
 
 只按整段的字符错误率（CER）训练，一个关键名字在几百个字里可能只占很小一部分。只数提示词命中量，又会鼓励照抄。专报把逐字稿、整理稿、专名和输出结构放到同一条训练样本里检查。
 
+<div id="study" class="reading-point"></div>
+
 ## 研究动机
 
 总报告说明最后阶段使用 GRPO。对同一段录音生成一组回答时，假如每个回答都能满分，组内的相对差异就消失了。专报第 3.5.3 节先用监督微调后的模型对训练集贪心解码，把未拿满分的样本找出来，再针对热词和格式失败做排序。筛样用的是两项等权的分数，训练时还要算另外两项。
 
+<div id="mechanism" class="reading-point"></div>
+
 ## 方法分析
+
+{% include paper-figure.html id="xing-audio-fig-1" caption="词表从左侧提示入口影响转写。图上方同时保留多种监督信号，评估热词利用时要区分给了什么候选、模型实际写了什么。" %}
 
 先区分两份词表。lab 是确认出现在参考文本中的词，ctx 是提示里的候选，允许有噪声。按第 3.6.3 节，匹配前会把繁体转成简体。
 
@@ -49,15 +55,40 @@ Xing-Audio Team · [ASR 专报 v1](https://arxiv.org/pdf/2612.01575v1) 第 3.5.3
 
 当两份名单分别变成「没有真热词」「有噪声候选」时，同样插入两字，A 仍为 0.90，但 H 降到 0，总分只剩 0.770。这是两条不同样本的比较。输出在真实训练中也可能同时改变整理稿，不能把 0.770 当作任何误插的固定惩罚。
 
+<div id="comparison" class="reading-point"></div>
+
 ## 实验分析
 
-专报表 7 中，GSR-PACE 的 WER 从无上下文的 6.99% 降到提供热词时的 3.06%。这个实验改了输入。要知道双热词奖励本身贡献多少，还需要在相同训练样本、推理提示和预算下训练去掉热词项的版本，分别统计漏掉真词和插入假词的情况。本文只复算公式，没有重训。
+固定同一套 ASR 系统，先在 GSR-PACE 上换一份输入。若只看整段转写，热词能减少多少错误？
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="ASR 专报表 7 · GSR-PACE 词错率 WER ↓">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.01575v1#page=27">ASR 专报表 7 · GSR-PACE 词错率 WER ↓ ↗</a></caption>
+    <thead><tr><th scope="col">输入</th><th scope="col">WER</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">无上下文</th><td>6.99%</td></tr>
+      <tr><th scope="row">提供热词</th><td>3.06%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+GSR-PACE 加入热词后 WER 相对降低约 56%。该实验切换了输入条件。正文算例中多写一个人名仍得满额热词项，说明不能从较低 WER 推出误插已解决。 要量出奖励本身的贡献，还要在相同训练样本、推理提示和预算下重训一个去掉热词项的版本。
 
 另一个复现问题在第 12 页。作者给出清洗后约 4,564 万条困难样本，随后列出两档筛选数。用这个近似基数反算如下。
 
-| 原文写法 | 基数乘比例 | 原文列出的条数 |
-| --- | ---: | ---: |
-| 0.2% | 91,280 | 91,275 |
-| 0.5‰ | 22,820 | 228,188 |
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="第 12 页 · 按约 4,564 万条样本复核抽样数量">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.01575v1#page=12">第 12 页 · 按约 4,564 万条样本复核抽样数量 ↗</a></caption>
+    <thead><tr><th scope="col">原文写法</th><th scope="col">基数乘比例</th><th scope="col">原文列出的条数</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0.2%</th><td>91,280</td><td>91,275</td></tr>
+      <tr><th scope="row">0.5‰</th><td>22,820</td><td>228,188</td></tr>
+    </tbody>
+  </table>
+</div>
 
 第二档按条数反推约为 0.50%，是印刷比例的十倍。即便只从符合条件的较小子集按 0.5‰ 抽取，也无法得到 228,188 条。后续保留的 201,122 条与 228,188 条及约 88.14% 的保留率相符。**目前能核对的是条数之间的关系，实际筛选代码用的阈值仍待确认。**
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　交叉开关热词奖励和推理提示，分别在零命中、部分命中、全命中候选表上记录假阳性与召回。</p>

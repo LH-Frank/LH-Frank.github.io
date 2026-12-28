@@ -19,13 +19,19 @@ Haoran Wei、Yaofeng Sun、Yukun Li · [DeepSeek-AI，arXiv 2510.18234v1，第 3
 
 读一张带图例的折线图，需要看清小字号年份，也要把远处的图例和曲线配起来。前一件事要求在较高分辨率下保留笔画，后一件事要求交换跨区域信息。若让每个图块从一开始就和全部图块交互，边长翻倍，图块数会变成四倍，稠密注意力的配对数变成十六倍。
 
+<div id="study" class="reading-point"></div>
+
 ## 研究动机
 
 第 3.2 节把这两件事安排在压缩前后。先在高分辨率网格上以窗口注意力为主抽取局部特征，再对较短的序列做全局注意力。前半段取自 [SAM 的图像编码器](/blogs/computer-vision/segment-anything/)，原版 SAM 根据点击返回掩码的解码器不参与转写。后半段采用 CLIP-large，去掉从像素切块的第一层，直接接收已经处理过的特征。
 
+<div id="mechanism" class="reading-point"></div>
+
 ## 方法分析
 
 ### 逐层算一次尺寸
+
+{% include paper-figure.html id="deepseek-ocr-fig-3" %}
 
 图 3 中间的压缩器由两层卷积组成。每层卷积核边长 3，步幅 2，两边各补 1。对偶数边长，输出恰好减半。下面按 1024 × 1024 的输入推算，数字表示空间位置。
 
@@ -41,6 +47,8 @@ Haoran Wei、Yaofeng Sun、Yukun Li · [DeepSeek-AI，arXiv 2510.18234v1，第 3
 
 ### 把一张竖版页分别送入三种模式
 
+{% include paper-figure.html id="deepseek-ocr-fig-4" %}
+
 假设源图为 1,000 × 2,000。Small 直接拉到 640 × 640，保留 100 个位置，圆形图标也跟着变扁。Base 等比缩放后补成 1024 × 1024，内容占一半宽度。按第 6 页式 (1)，用总位置数乘短边与长边之比，再向上取整，得到 128。这个数是面积估计，边界处的卷积还会混入相邻像素。
 
 若改用 Gundam，假设切成上下两张 640 × 640 的局部图，再加一张 Base 全局图，总数为 2 × 100 + 256 = 456。切片放大了小字，全局图仍保留上下关系。论文允许按页面形状调整切片数，复算时要记录实际切了几张。
@@ -51,8 +59,27 @@ Haoran Wei、Yaofeng Sun、Yukun Li · [DeepSeek-AI，arXiv 2510.18234v1，第 3
 
 第 3.5 节先接一个小语言模型，以预测下一个词元来训练编码器。用 OCR 1.0、OCR 2.0 和一亿条通用图文数据训练两轮，序列长度为 4,096。接入最终的 MoE 解码器时，冻结 SAM 和两层卷积，继续训练 CLIP 部分与语言模型。此时序列长度为 8,192，数据混合比例为 OCR 70%、通用视觉 20%、纯文本 10%。更大的 Gundam-M 单独续训，以免超大输入拖慢其他批次。
 
+<div id="comparison" class="reading-point"></div>
+
 ## 实验分析
 
-表 3 里，中文文档从 Base 换到 Large，文本编辑距离从 0.205 降到 0.143，表格编辑距离却从 0.100 变到 0.104。两列共用同一批模式，方向不同。更清晰的字能帮转写，跨行跨列的归属仍是另一个问题。与此类似，[Pix2Struct 的预训练对照](/blogs/vision-language/pix2struct/)专门比较了只读文字和恢复网页结构。
+把 OmniDocBench 的比较固定在中文文档，逐列看分辨率升高后，文字、公式和表格是否一起变好。
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="DeepSeek-OCR 表 3，中文子集编辑距离 ↓">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2510.18234v1#page=11">DeepSeek-OCR 表 3，中文子集编辑距离 ↓ ↗</a></caption>
+    <thead><tr><th scope="col">模式</th><th scope="col">文字</th><th scope="col">公式</th><th scope="col">表格</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Base</th><td>0.205</td><td>0.474</td><td>0.100</td></tr>
+      <tr><th scope="row">Large</th><td>0.143</td><td>0.461</td><td>0.104</td></tr>
+    </tbody>
+  </table>
+</div>
+
+OmniDocBench 中文子集上，Large 的文字编辑距离较 Base 降低 0.062，表格却增加 0.004。提高整页分辨率对字形更有帮助，现有差值尚难支持表格结构同步改善。两个模式都使用压缩器，因而这也测不到移除压缩的代价。 与此类似，[Pix2Struct 的预训练对照](/blogs/vision-language/pix2struct/)专门比较了只读文字和恢复网页结构。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　固定输入像素和输出位置数，用平均池化替换卷积，在细线表格和无框表格上分别统计合并单元格错误。</p>
 
 我会用一张已知数据表生成两组图。第一组只缩小刻度字体，第二组只把图例从图内移到页脚。固定分辨率和切片数，分别记录刻度转写精度、系列归属正确率以及二者同时正确的比例。若只有第二组退化，优先检查图例与曲线是否被切开。本文只做了尺寸推算，未运行这组实验。

@@ -10,147 +10,142 @@ permalink: /blogs/PaperReview/20251026-RankCLIP/RankCLIP/index.html
 title: "RankCLIP: Ranking-Consistent Language-Image Pretraining"
 ---
 
-#### 论文主要方法总结
+一张狗的照片配一条狗的描述，另外两条文字分别写猫和飞机。CLIP 可以把正确描述排第一，却没有直接的标签规定猫和飞机谁该排第二。RankCLIP 想利用的，正是这两个未配对候选之间还保留的关系。
 
-**RANKCLIP** 是一种基于**排名一致性（Ranking-Consistent）**的视觉-语言预训练方法，旨在改进传统的对比学习方法（如CLIP）中的**一对一匹配限制**。CLIP 通过对比损失（Contrastive Loss）优化图像-文本对的相似性，但忽略了**多对多关系**（如“狗”和“猫”在语义上比“狗”和“汽车”更接近）。RANKCLIP 提出了一种**列表式（List-wise）损失函数**，利用**跨模态（Cross-modal）和模态内（In-modal）的排名一致性**来捕捉更丰富的语义关系。
+<div id="study" class="reading-point"></div>
 
-<img src="../FIG/FIG1.png" style="zoom:100%;" />
+## 一对一的标注漏掉了什么
 
-​	如上图展示了**对比学习（Contrastive Learning）**在**图文嵌入（Text-Image Embedding）**任务中的应用，特别是对比了两种方法：基于CLIP的方法和作者提出RankCLIP的方法。 我们可以将图分成几个部分来理解：
+{% include paper-figure.html id="rankclip-fig-1" %}
 
-- **pull closer（拉近）**: 实线箭头，表示让两个嵌入向量的距离更近（在嵌入空间中靠近）。
-- **push away（推远）**: 虚线箭头，表示让两个嵌入向量的距离更远（在嵌入空间中远离）。
-- **Semantic related（语义相关）**: 绿色虚线，表示两个嵌入向量在语义上是相关的（例如，狗的图像和“狗”的文本）。
-- **Semantic unrelated（语义无关）**: 红色虚线，表示两个嵌入向量在语义上是无关的（例如，狗的图像和“猫”的文本）。
+同一批训练对里，两张照片可能属于相近类别，也可能共享颜色、场景和动作。对比损失会用相似度区分负例难度，但训练标签只标出各自的配对项。把所有近邻一概拉近又会伤害精确检索，尤其是两个商品只差一个型号时。
 
-​	CLIP依赖严格的**一对一对比学习**，仅优化正确匹配的图文对，将所有未匹配对视为同等负面样本。这忽略了真实数据中存在的复杂语义关系和图文间的潜在相关性。
+作者提出的假设是，图像一侧已经学到的相对顺序，可以给文本一侧提供额外监督，反方向也一样。这个假设最容易在配文省略关键差异时失败。若两张照片共享一句宽泛的标题，文字分支并不知道型号应该如何排序。
 
-​	RANKCLIP能够识别如"狗"与"猫"的语义相似性高于"狗"与"飞机"，即使它们都不是严格匹配对。这种**相对相似性感知**使模型学习更细粒度的语义结构。
+<div id="mechanism" class="reading-point"></div>
 
-----
+## 四张相似度矩阵怎样给彼此提供监督
 
-#### 核心方法
+{% include paper-figure.html id="rankclip-fig-2" %}
 
-- **Plackett-Luce (PL) 排名模型**：用于估计图像-文本对的排名概率分布，计算模态内和跨模态的余弦相似度（$$S_{i,j}$$）。
-- **跨模态一致性排名（Cross-modal Consistency Ranking）**：确保图像与多个文本的相似性排名与文本与多个图像的排名一致。例如，狗的图片与“猫”文本的相似性应高于“飞机”文本，反之亦然。
-- **模态内一致性排名（In-modal Consistency Ranking）**：确保相似图像（如狗和猫）对应的文本也相似。
-- **动态权重调整**：在训练初期，排名一致性权重（λ1,λ2）逐步增加，避免早期优化不稳定。
+### 编码和候选对齐
 
-RANKCLIP与训练损失函数为
+图像塔与文本塔分别输出单位向量。按配对顺序把它们排成矩阵 V、T，第 i 张图对应第 i 段文字。因此两个方向的第 j 列虽然一个是图、一个是句子，却都指向第 j 个样本对。这个索引对应关系让排序可以跨模态比较。
 
-$$
-\mathcal{L}_{RANKCLIP}=\mathcal{L}_{CLIP}+\lambda_1\mathcal{L}_{cross}+\lambda_{2}\mathcal{L}_{in}
-$$
+| 比较范围 | 一侧的相似度 | 另一侧的相似度 | 用同一行检查什么 |
+| --- | --- | --- | --- |
+| 跨模态 | 图找文 VTᵀ | 文找图 TVᵀ | 交换查询模态后，哪一对仍排得靠前 |
+| 模态内 | 图找图 VVᵀ | 文找文 TTᵀ | 图像近邻能否在文字中保持接近 |
 
-#### 算法创新点
+### Plackett–Luce 损失怎样惩罚一次排错
 
-- **从一对一到多对多关系**：传统CLIP仅优化匹配对的相似性，而RANKCLIP利用未匹配对的**次级相似性**（如“狗”与“猫”的隐含关联）。
-- **列表式优化**：不同于CLIP的成对（Pair-wise）损失，RANKCLIP通过全局排名优化整个批次（Batch）的相似性。
-- **无需额外数据或模块**：仅需在损失函数中增加排名一致性项，即可提升性能。
+对一行候选，用一侧排序得到参考顺序，另一侧给出分数。按式（1）至（3），每一步只在未被选走的候选中做 softmax，取参考项的概率。把各步概率相乘，取负对数就是这条次序的损失。
 
----
+以下是一个三项演算。参考顺序为 A、B、C，表中是模型分数取指数后的非负权重。两行都把 A 排在第一位。
 
-#### 论文动机
+| A、B、C 权重 | 第一步选 A | 第二步选 B | 目标顺序概率 | 负对数损失 ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| 6、3、1 | 6/10 | 3/4 | 0.45 | 0.799 |
+| 6、1、3 | 6/10 | 1/4 | 0.15 | 1.897 |
 
--  **为什么使用该算法**
+普通首位配对损失在两行都只看到 0.6。列表损失还会追问选掉 A 后能不能把 B 放在 C 前面，多出的惩罚约为 ln 3。原论文以批内样本构造候选，批中有没有相近样本会改变这部分监督的价值。
 
-  - **现实数据中存在多对多关系**：例如，一张“狗”的图片可能与“宠物”“动物”等多个文本相关，而CLIP的严格一对一匹配无法捕捉这种复杂性。
-  - **排名一致性可挖掘隐含信息**：通过优化未匹配对的相似性排名，模型能更高效地学习语义结构。
+### 什么时候信任参考排名
 
--  **该算法的作用**
-  - **提升跨模态对齐**：通过排名一致性，模型能更好地理解图像和文本之间的细粒度关系。
-  - **增强下游任务性能**：如零样本分类（Zero-shot Classification）和跨模态检索（Cross-modal Retrieval）。
-  
-- **相比其他算法的优越性**
-  - **对比CLIP**：CLIP仅优化匹配对，忽略未匹配对的语义差异；RANKCLIP利用未匹配对的相对排序信息。
-  - **对比CyCLIP（循环一致性）**：CyCLIP强调嵌入空间的几何约束，但仍是基于成对比较；RANKCLIP的列表级损失能全局优化批量内所有样本的排序。
-  - **对比ALIP（合成标题增强）**：ALIP依赖外部数据生成，而RANKCLIP仅通过改进损失函数实现更高效的语义对齐。
+式（8）保留原始 CLIP 损失，再加上带权重的模态内与跨模态排序损失。训练早期两个塔的邻域都不稳定，直接让它们相互监督，错误次序也可能被放大。作者先让配对目标形成基本结构，再逐渐提高两项排序权重。
 
----
+<div id="comparison" class="reading-point"></div>
 
-#### 算法流程
+## 分类、双向检索和迁移分开看
 
-- **输入**：一批图像-文本对 $${(V_i,T_j)}$$。
-- **编码**：分别通过图像编码器（如ViT）和文本编码器（如Transformer）生成嵌入向量 $$v_i$$和 $$t_j$$。
-- **相似性计算**：
-  - 跨模态相似性：$$S_{i,j}=v_i\cdot t_j$$（余弦相似度）。
-  - 模态内相似性：图像-图像 $$v_i\cdot v_j$$，文本-文本 $$t_i\cdot t_j$$。
-- **排名损失**：
-  - 跨模态损失 $$\mathcal{L}_{cross}$$：最小化图像-文本排名与文本-图像排名的差异，即$$\forall i,j$$图文对$$(v_i\cdot t_j,t_i,v_j)$$基于第二元素进行排序后计算$$\mathcal{L}_{cross}=-\log(\prod_{i,j}\frac{v_i\cdot t_j}{\sum_{k,l\land t_i\cdot v_j\geq t_k\cdot v_l}v_k\cdot t_l})$$。
-  - 模态内损失 $$\mathcal{L}_{in}$$：最小化图像-图像与文本-文本排名的差异, 即$$\forall i,j$$图图和文文对$$(v_i\cdot v_j, t_i\cdot t_j)$$基于第二元素进行排序后计算$$\mathcal{L}_{in}=-\log(\prod\frac{v_i\cdot v_j}{\sum_{k,l\land t_i\cdot t_j\geq t_k\cdot t_l}v_k\cdot v_l})$$。
-- **动态权重调整**：$$\lambda_1$$,$$\lambda_2$$随训练轮次线性增加, 在本论文中$$\lambda_1=\lambda_2=\text{clip}(\frac{3i-1}{n-1},0,2)$$。
+### 同样的 ViT-B/32，改目标后谁真正受益
 
-<img src="../FIG/FIG2.png" style="zoom:100%;" />
+表 1 使用 CC3M 训练。ImageNet-1K 零样本 Top-1 看正确类别能否排第一。MSCOCO 的 Recall@K 看前 K 个位置里有没有有效配对，两个检索方向允许的正确答案集合不同。CLIP 是基础对照，CyCLIP 检查其他一致性约束，ALIP 则提供另一种处理图文监督的参照。
 
----
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="表 1 · 分类和 MSCOCO 检索，单位为 % ↑">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2404.09387v3#page=4">表 1 · 分类和 MSCOCO 检索，单位为 % ↑ ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">分类 Top-1</th><th scope="col">图搜文 R@1</th><th scope="col">文搜图 R@1</th><th scope="col">文搜图 R@10</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CLIP</th><td>9.06</td><td>6.68</td><td>3.70</td><td>14.04</td></tr>
+      <tr><th scope="row">CyCLIP</th><td>9.40</td><td>6.50</td><td>3.72</td><td>16.06</td></tr>
+      <tr><th scope="row">ALIP</th><td>9.71</td><td>6.04</td><td>3.70</td><td>14.38</td></tr>
+      <tr><th scope="row">RankCLIP</th><td>10.16</td><td>7.18</td><td>3.74</td><td>14.18</td></tr>
+    </tbody>
+  </table>
+</div>
 
-### 实验设置与结论
+相对 CLIP，分类多 1.10 个百分点，图搜文首位多 0.50，文搜图首位只多 0.04。若应用展示十张图片，文搜图反而是 CyCLIP 最好。正文对检索的总体评价需要结合方向与 K 来读，0.04 个百分点也缺少重复训练区间来判断稳定性。
 
-##### 图3 超参数对零样本任务的影响
+### 换测试分布和换读出方式，是两个问题
 
-- **实验目的**: 主要是为了探究超参数$$\lambda_1$$和 $$\lambda_2$$对模型在零样本分类（基于ImageNet 1K数据集）和零样本检索（基于MSCOCO数据集）任务上性能的影响。通过改变这两个超参数的值，观察模型的Top - 1准确率（针对零样本分类任务）和Recall@1（针对零样本检索任务）的变化情况，从而找到可能的最优超参数取值范围，以提升模型在这两个下游任务上的性能表现。
-- **实验结论**: 从图中可以看出，超参数 $$\lambda_1$$和$$\lambda_2$$在各自的取值范围内，对模型在零样本分类和零样本检索任务上的性能影响均不强烈，模型在这两个任务上表现出一定的稳定性。然而，在$$\lambda_1=1.5$$和$$\lambda_2=1.5$$附近，两个任务的性能都出现了轻微的下滑，后续可以考虑避开这一取值区域进一步优化超参数，或者结合更多的实验来确定更优的超参数设置。
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="表 2 · 不重新训练的零样本 Top-1（%）↑">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2404.09387v3#page=5">表 2 · 不重新训练的零样本 Top-1（%）↑ ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">V2-Matched</th><th scope="col">V2-Threshold</th><th scope="col">V2-Top</th><th scope="col">ImageNet-R</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CLIP</th><td>7.53</td><td>8.89</td><td>10.76</td><td>9.36</td></tr>
+      <tr><th scope="row">CyCLIP</th><td>7.68</td><td>9.10</td><td>11.20</td><td>9.23</td></tr>
+      <tr><th scope="row">ALIP</th><td>7.82</td><td>9.65</td><td>11.43</td><td>10.92</td></tr>
+      <tr><th scope="row">RankCLIP</th><td>9.01</td><td>10.32</td><td>12.31</td><td>11.34</td></tr>
+    </tbody>
+  </table>
+</div>
 
-<img src="../FIG/FIG3.png" style="zoom:100%;" />
+ImageNetV2 改变测试图片的选择，ImageNet-R 还引入绘画等不同表达方式。在后者上，对 CLIP 的差距有 1.98 个百分点，换成 ALIP 只剩 0.42。较强对照能减少把所有改善都算给排名一致性的风险。
 
-##### 图4 RankCLIP数据效率提升分析
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="表 3 · 冻结编码器，线性分类准确率（%）↑，末列为原表十项均值">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2404.09387v3#page=5">表 3 · 冻结编码器，线性分类准确率（%）↑，末列为原表十项均值 ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">CIFAR-10</th><th scope="col">DTD</th><th scope="col">SST2</th><th scope="col">SVHN</th><th scope="col">十项均值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">CLIP</th><td>77.6</td><td>43.2</td><td>51.0</td><td>50.5</td><td>52.0</td></tr>
+      <tr><th scope="row">CyCLIP</th><td>76.8</td><td>45.8</td><td>51.5</td><td>41.3</td><td>51.2</td></tr>
+      <tr><th scope="row">ALIP</th><td>71.1</td><td>47.1</td><td>53.3</td><td>38.3</td><td>48.7</td></tr>
+      <tr><th scope="row">RankCLIP</th><td>78.4</td><td>42.4</td><td>53.4</td><td>47.7</td><td>52.3</td></tr>
+    </tbody>
+  </table>
+</div>
 
-- **实验目的**: 探究不同规模训练数据对CLIP与RankCLIP模型在ImageNet1K图像分类任务中Top1准确率的影响，重点验证RankCLIP是否具备更高的数据利用效率。
-- **实验结论**:RankCLIP在数据效率和分类性能上均优于传统CLIP，为大规模视觉-语言预训练提供了更优的轻量化训练方案。
-  - **数据效率优势**：RankCLIP在相同数据量下的Top1准确率显著高于标准CLIP（如15M数据时RankCLIP达约28%，CLIP仅约20%），且随数据量增长性能差距扩大，表明其在小样本场景下表现更优。
-  - **线性拟合对比**：右侧散点图中，RankCLIP数据点（如RankCLIP-15M）明显偏离“$$y=x$$”基准线并贴近拟合线，说明其准确率提升速率超越标准训练的线性增长预期，进一步验证了RankCLIP通过对比学习优化特征表示的有效性。
-  - **泛化能力增强**：RankCLIP的高效数据利用特性可能源于其引入的排序任务对语义关系的强化学习，使其在有限数据下仍能捕捉更细粒度的语义区分能力，从而提升跨数据集泛化表现。
+线性探测给下游分类头提供标签，检验冻结特征中是否有可以直接读出的信息。十项均分只高于 CLIP 0.3 个百分点，纹理 DTD 和数字 SVHN 还分别低 0.8 和 2.8 个百分点。分类词表与图像对齐得更好，并不保证任意下游分类器都能获益。
 
-<img src="../FIG/FIG4.png" style="zoom:100%;" />
+### 固定权重、扩大数据和更换视觉骨干
 
-##### 图6 CLIP与RankCLIP的文本图像特征分析
+{% include paper-figure.html id="rankclip-fig-3" %}
 
-- 实验目的: 对比CLIP和RankCLIP两种模型在文本 - 图像特征映射上的表现，通过可视化和密度分布分析来观察文本和图像特征在低维空间（UMAP 1和UMAP 2维度）中的分布差异及匹配情况。
-- 实验结论:
-  - 从图6 (a) 可以看出，CLIP模型中文本特征（蓝色点）和图像特征（橙色点）在UMAP低维空间中有一定的聚集趋势，但两者之间的连接线表明特征对齐并不十分紧密。从密度分布图来看，文本和图像特征的密度分布峰值位置有所不同，说明CLIP模型下文本和图像特征的整体分布存在差异。
-  - 对于RankCLIP模型（图6 (b)），文本特征和图像特征在UMAP低维空间中的分布相对更为分散，连接的线条显示特征对齐情况似乎比CLIP更差。在密度分布图中，文本和图像特征的密度分布形态和峰值位置也有所区别，且相比CLIP，其分布更为分散，表明RankCLIP模型在当前实验设置下，文本和图像特征的匹配效果可能不如CLIP模型理想 。总体而言，在该实验中CLIP在文本 - 图像特征匹配方面相对RankCLIP表现更优。
+图 3 检验增益能否在多组固定权重下出现。单独扫描一个权重可以看敏感性，却没有覆盖两者的所有组合。若想证明渐进调度本身有效，需要在相同计算量下与充分调过的固定权重比较。
 
-<img src="../FIG/FIG6.png" style="zoom:100%;" />
+{% include paper-figure.html id="rankclip-fig-4" %}
 
-##### 图7 基于CLIP的图像语义定位对比实验
+图 4 左边在相同数据量下比较两条曲线，更接近数据效率问题。500K 至 3M 从 CC3M 取样，15M 点来自 YFCC15M。最右一段同时改变了数据来源，不能解释成仅增加样本量的效果。
 
-- **实验目的**: 对比CLIP方法和论文所提出的方法（Ours）在不同图像场景下对图像中特定语义对象（如人物、交通工具、物品等）的定位准确性，通过可视化热力图展示两种方法对各语义对象的关注区域差异。
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="表 4 · 同骨干内配对，箭头为 CLIP → RankCLIP，单位为 % ↑">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2404.09387v3#page=6">表 4 · 同骨干内配对，箭头为 CLIP → RankCLIP，单位为 % ↑ ↗</a></caption>
+    <thead><tr><th scope="col">骨干</th><th scope="col">ImageNet Top-1</th><th scope="col">图搜文 R@1</th><th scope="col">文搜图 R@1</th><th scope="col">线性均分</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RN50</th><td>21.6 → 30.9</td><td>15.6 → 19.5</td><td>6.7 → 7.5</td><td>64.2 → 68.9</td></tr>
+      <tr><th scope="row">ViT-B/32</th><td>20.7 → 26.2</td><td>11.9 → 13.8</td><td>5.1 → 6.0</td><td>60.7 → 61.3</td></tr>
+    </tbody>
+  </table>
+</div>
 
-- **实验结论**: 从热力图可视化结果来看，论文所提出的方法（Ours）在多个图像场景中对指定语义对象的定位更为精准，其热力图的高亮区域更贴合实际的语义对象位置；相比之下，CLIP方法在部分场景下对语义对象的定位存在偏差，高亮区域不够准确或集中。这表明所提出的方法在图像语义定位任务上可能具有更好的性能表现。
+分类上两种骨干分别提高 9.3 和 5.5 个百分点，线性探测分别提高 4.7 和 0.6 个百分点。两种骨干上的改善方向一致，幅度相差很大。同为 ViT-B/32，表 1 和表 4 的 CLIP 起点已不同，应在各表内部配对。
 
-<img src="../FIG/FIG7.png" style="zoom:100%;" />
+### 从特征和热图能读到哪一步
 
-##### 表1 不同模型在图像检索任务表现对
+{% include paper-figure.html id="rankclip-fig-6" %}
 
-- 实验目的: 比较CLIP、CyCLIP、ALIP和RANKCLIP等模型在ImageNet1K图像分类以及MS - COCO图像 - 文本双向检索任务上的性能表现。
-- 实验结论: 所提出的RANKCLIP模型在ImageNet1K的top - 1、top - 3、top - 5分类准确率以及MS - COCO图像到文本和文本到图像检索的Recall指标上，均一致性地优于其他对比基准模型。所有模型均使用CC3M数据集进行训练，采用ViT - B/32骨干网络 。
+图 6 用降维投影和距离分布观察两种模态的间隙。若所有向量都挤在狭小区域，模态也会显得接近。第 6.2 节进一步考察配对对齐与表示均匀性，正是为了区分对齐和整体收缩。
 
-<img src="../FIG/TABLE1.png" style="zoom:100%;" />
+{% include paper-figure.html id="rankclip-fig-7" %}
 
-##### 表2 RANKCLIP在多数据集的分类性能对比
+图 7 中可以换一个名词，检查响应是否从人移到摩托车或帽子。要上升到定位质量，需要在同一批有框标注的图上比较目标覆盖率与背景响应。个别热图无法回答最初的问题，即未匹配的近邻到底排对了多少。
 
-- 实验目的: 比较不同视觉语言模型（如CLIP、CyCLIP、ALIP、RANKCLIP）在多个ImageNet衍生数据集（ImageNetV2-Matched、ImageNetV2-Threshold、ImageNetV2-Top、ImageNet-R）上的Top1、Top3、Top5分类准确率，评估各模型的性能表现。
-- 实验结论: 在所有测试数据集及评价指标（Top1、Top3、Top5）上，RANKCLIP均取得了最高分类准确率, 相比基线模型（CLIP、CyCLIP、ALIP），RANKCLIP在复杂数据分布下的鲁棒性和泛化能力更优，验证了其在视觉-语言匹配任务中的有效性。
+<div id="open-question" class="reading-point"></div>
 
-<img src="../FIG/TABLE2.png" style="zoom:100%;" />
-
-##### 表3 不同模型在多数据集性能对比
-
-- 实验目的: 比较CLIP、CyCLIP、ALIP和RANKCLIP等模型在CIFAR - 10、CIFAR - 100、DTD、FGVGAircraft等多个不同数据集上的性能表现。
-- 实验结论: 在各个数据集上，不同模型表现各有优劣。RANKCLIP在多个数据集（如CIFAR - 10、CIFAR - 100、Food101、SST2、SVHN等）上取得了相对较高的准确率，平均准确率为52.3%，在对比的模型中平均性能表现最优；CLIP平均准确率为52.0%；CyCLIP平均准确率为51.2% ；ALIP平均准确率为48.7% 。在个别数据集上，如CIFAR - 100上CyCLIP表现优于CLIP，DTD上ALIP表现优于CLIP和CyCLIP等，但综合来看RANKCLIP整体性能更突出。
-
-<img src="../FIG/TABLE3.png" style="zoom:100%;" />
-
-##### 表4 RANKCLIP与CLIP性能对比实验
-
-- 实验目的: 比较RANKCLIP和CLIP在不同视觉骨干网络（RN50、ViT - B/32）下，于ImageNet1K数据集的图像分类任务（Top - 1、Top - 3、Top - 5准确率），以及在MSCOCO数据集的图像 - 文本检索（R@1、R@5、R@10）和文本 - 图像检索（R@1、R@5、R@10）任务中的性能表现，并考察其在Linear Probing任务上的平均准确率。
-- 实验结论: 在ImageNet1K数据集上，采用相同视觉骨干网络时，RANKCLIP的Top - 1、Top - 3、Top - 5准确率均高于CLIP；在MSCOCO数据集的图像 - 文本和文本 - 图像检索任务中，RANKCLIP的R@1、R@5、R@10指标也普遍优于CLIP；在线性探测任务中，RANKCLIP的平均准确率同样高于CLIP，表明RANKCLIP在这些任务上相对CLIP具有更优的性能。
-
-<img src="../FIG/TABLE4.png" style="zoom:100%;" />
+<p class="test-idea"><strong>待验证的实验</strong>　在同一批量内逐步加入近义描述，同时保留外观相近但型号不同的困难负例。请标注者给出多重正例与相对次序，分开测首位命中、近邻排序相关性和错型号率。如果近义描述靠前的同时错型号率升高，排序损失可能过度平滑了边界。</p>
 
 ---
 
-##### 参考文献
-
-- RankCLIP论文地址(ICCV 2025): [[2404.09387\] RankCLIP: Ranking-Consistent Language-Image Pretraining](https://arxiv.org/abs/2404.09387)
-
+论文与图表来源见 [Zhang 等，RankCLIP，arXiv v3](https://arxiv.org/pdf/2404.09387v3)。

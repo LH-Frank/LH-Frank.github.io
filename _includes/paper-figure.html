@@ -1,0 +1,11 @@
+{%- assign original = site.data.paper_figures[include.id] -%}
+{%- assign legend = include.caption | default: original.caption -%}
+<figure class="paper-figure">
+  <a class="paper-image" href="{{ original.image | prepend: '/assets/figures/' | relative_url }}" aria-label="放大查看{{ original.source | escape }}">
+    <img src="{{ original.image | prepend: '/assets/figures/' | relative_url }}" alt="{{ legend | escape }}" width="{{ original.width }}" height="{{ original.height }}" loading="lazy" decoding="async">
+  </a>
+  <figcaption>
+    <a href="{{ original.url | escape }}">{{ original.source | escape }} ↗</a>
+    {{ legend | escape }}
+  </figcaption>
+</figure>

@@ -19,11 +19,17 @@ Kimi Team · [Kimi K2.5 报告 v2，第 4.2 节](https://arxiv.org/pdf/2602.0227
 
 假设要回答「鼠标先点了图例，还是先把曲线隐藏了」。隔四帧只留第一帧，可能把点击动作完全删掉。把每帧都交给语言模型，又要为连续不变的背景重复付出上下文空间。能否让视觉编码器先比较相邻帧，再决定交给语言模型多少位置？
 
+<div id="study" class="reading-point"></div>
+
 ## 研究动机
 
 [初代 MoonViT](/technical-reports/kimi-vl/)沿用 [NaViT 的打包思路](/blogs/vision-language/navit/)，让不同长宽比的图各自展平，用分段边界区分样本。投影前把每个 2 × 2 邻域搬到通道维。MoonViT-3D 延续空间重排，同时允许一组相邻帧在视觉塔内交互，图像走同一套权重，时间维长度为 1。
 
+<div id="mechanism" class="reading-point"></div>
+
 ## 方法分析
+
+{% include paper-figure.html id="kimi-vl-fig-3" caption="这是初代 Kimi-VL 的 MoonViT 到语言主干的连接。K2.5 在这一接口之前加入分组时空处理，下文按新版本实现计算位置数。" %}
 
 ### 第一步先数抽到的帧
 
@@ -51,10 +57,31 @@ Kimi Team · [Kimi K2.5 报告 v2，第 4.2 节](https://arxiv.org/pdf/2602.0227
 
 只增加第五帧，位置数就翻倍。再加三帧，这个数字保持不变。若各组分辨率不同，应把每组实际网格分别折算后相加。
 
+<div id="comparison" class="reading-point"></div>
+
 ## 实验分析
 
-报告第 5.1.2 节给出超过 2,000 帧条件下的长视频结果，LVBench 为 75.9，LongVideoBench 为 79.8。这能证明整套系统确实处理了很长的输入。报告没有在同一预算下逐项比较「只抽一帧」「四帧独立编码后平均」「四帧联合编码后平均」。不能把最终成绩都归给时间池化。
+接口变短之后，模型还能在长视频中跨段找到证据吗？第 5.1.2 节给出了超过 2,000 帧的整套系统结果。
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="K2.5 报告 §5.1.2，超过两千帧的长视频问答成绩 ↑">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v2#page=13">K2.5 报告 §5.1.2，超过两千帧的长视频问答成绩 ↑ ↗</a></caption>
+    <thead><tr><th scope="col">评测</th><th scope="col">系统得分</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">LVBench</th><td>75.9</td></tr>
+      <tr><th scope="row">LongVideoBench</th><td>79.8</td></tr>
+    </tbody>
+  </table>
+</div>
+
+LVBench 和 LongVideoBench 都用长视频问答检查能否找到并利用分散的线索。两个分数来自不同题集，差 3.9 分没有消融含义。按上文的网格，加入第五帧会把位置从 196 推到 392，第六帧却不再增加位置。
+
+若要把长视频成绩归因到时间池化，仍需在相同预算下比较只抽一帧、四帧独立编码后平均、四帧联合编码后平均。
 
 还要区分视觉计算和语言上下文。若每帧有 N 个图块，四帧独立全注意力有 4N² 个位置对，一起做全注意力则有 16N² 个。池化在后面才发生。这个数量只描述注意力矩阵的规模，无法预测实际显存峰值或耗时。[DEP 的训练调度](/blogs/pre-training/decoupled-encoder-process/)讨论了不同分辨率让卡间负载不均的问题。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　把同一个短事件依次移动到组内与两组交界，锁定采样帧。与逐帧输入比较事件识别率及先后顺序颠倒率。</p>
 
 本文用 NumPy 复算了重排和均值，未运行模型。要验证瞬时动作是否保留，可以把同一次点击平移到四个不同的采样位置，另加一组落在采样间隙的对照。先查采样索引，再看时间顺序问答，才能分清事件消失在哪一步。

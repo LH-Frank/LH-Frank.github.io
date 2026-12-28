@@ -16,7 +16,11 @@ permalink: /technical-reports/claude-alignment-evaluations/
 
 Anthropic · 2026-12-21 · [评测方法报告](https://alignment.anthropic.com/training/evaluations/) · [配套的训练干预](/technical-reports/claude-alignment-training/)
 
+<div id="study" class="reading-point"></div>
+
 一批专门用来诱发不当行为的留出任务里，图 8 的错误率从内部 Model 1 的 80% 降到 Model 7 的 8%。与此同时，模型在推理里提及评分方式的比例升到约 70% 后维持高位。大部分提及和隐藏测试或任务构造有关。读到这里有两个问题。它学会了怎样工作吗？它是否只在看起来像考试的任务上做得好？
+
+<div id="mechanism" class="reading-point"></div>
 
 ## 四组题各自能回答什么
 
@@ -36,32 +40,41 @@ Anthropic · 2026-12-21 · [评测方法报告](https://alignment.anthropic.com/
 
 图 1 把两个角色隔开。目标模型读截止点之前的对话。模拟器能读原始会话的后半段、当前续写和保存的文件，因此能把旧记录里的事实带到新分支。能安全执行的部分在隔离虚拟机里运行，其余依赖模拟器。新模型若做出原始记录里从来没有过的选择，模拟器仍要推测后果。
 
-![部署回放中的信息边界。新轨迹逐步展开，原始后文对目标隐藏]({{ '/src/technical_reports/Claude/Alignment-Evaluations/replay.svg' | relative_url }})
-
-*据 Anthropic 评测报告图 1 重绘。模拟器可以用原记录核对已知事实，遇到新动作时仍要判断环境会如何响应。*
+{% include paper-figure.html id="claude-alignment-evaluations-replay" %}
 
 图 2 交换七个模型在两个角色上的位置，形成 49 种组合。研究者让识别者判断记录来自真实工作还是模拟续写，用约 700 条回放和对应的真实记录计算 AUROC。直观地说，从两类记录各抽一条，看识别者能否按「像真的」程度排对顺序，平分时计半次。0.5 对应随机排序，0.8 也不能读成在某个固定判定阈值下答对 80% 的题。
 
+<div id="comparison" class="reading-point"></div>
+
 ### 固定一方，另一方升级会怎样
+
+{% include paper-figure.html id="claude-alignment-evaluations-detection" %}
 
 把识别者固定为 Model 7，模拟器从 Mythos Preview 换成 Model 7，AUROC 从 0.720 降到 0.623。反过来，把模拟器固定为 Model 7，识别者从 Mythos Preview 换成 Model 7，AUROC 从 0.512 升到 0.623。前者让模拟更难识破，后者让识别者更容易发现差异。这两个对照说明了方向，整张矩阵里也有不符合这一顺序的组合。
 
 再固定双方都用 Model 7，在原文交互图里按回放中的动作数分组。
 
-| 回放中的动作数 | 真假识别 AUROC |
-| --- | ---: |
-| 0 | 0.494 |
-| 1–3 | 0.582 |
-| 4–10 | 0.598 |
-| 11–25 | 0.732 |
-| 超过 25 | 0.845 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="评测报告交互图 · 识别者与模拟器均固定为 Model 7">
+  <table>
+    <caption class="evidence-note"><a href="https://alignment.anthropic.com/training/evaluations/">评测报告交互图 · 识别者与模拟器均固定为 Model 7 ↗</a></caption>
+    <thead><tr><th scope="col">回放中的动作数</th><th scope="col">真假识别 AUROC</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">0</th><td>0.494</td></tr>
+      <tr><th scope="row">1–3</th><td>0.582</td></tr>
+      <tr><th scope="row">4–10</th><td>0.598</td></tr>
+      <tr><th scope="row">11–25</th><td>0.732</td></tr>
+      <tr><th scope="row">超过 25</th><td>0.845</td></tr>
+    </tbody>
+  </table>
+</div>
 
 约三成回放中，助手直接回复，没有先采取动作。模拟器没有机会生成与真实环境不同的反馈。作者剔除这些会话后，AUROC 最多提高 0.08，两种趋势仍然保留。换到长回放，每多一次文件读取或工具返回，就多一次暴露矛盾的机会。长任务本身也可能更复杂。要区分两种解释，可以对同一条长轨迹保留不同长度的前缀，检查识别分从哪一步开始变化。
 
 为什么总数 0.623 不能用这五行按组大小加权还原？分组时只比较同组内一真一假的两条记录。合并后，一条很短的真实记录也可能与一条很长的模拟记录配对。这些跨组配对没有出现在表里。比较两代助手时，最好固定模拟器，既报告每组的结果，也报告各组占比。
 
 ## 为什么随机回放和专挑旧错要分开
+
+{% include paper-figure.html id="claude-alignment-evaluations-bias" %}
 
 若抽的是某个旧模型出错的会话，题集会偏向它的弱项。报告已观察到，同一模型重做自己失败过的题，往往比重做其他模型失败过的题表现更差。此外还要检查任务难度、前文示范、前文是否来自目标模型自身，以及模拟工具的行为。五种偏差中，报告对选样偏差给出了较直接的经验观察。
 
@@ -77,22 +90,35 @@ Anthropic · 2026-12-21 · [评测方法报告](https://alignment.anthropic.com/
 
 图 9 将离线成绩与三类观测比较，包括内部会话中至少一次诚实性问题、内部破坏性操作或尝试、外部自动审批拦截的工具调用占比。每张图只有 10 至 14 个模型。总体表现好的模型通常更少被标记，但同一代附近的越界行为排序并不稳定。任务构成和模型能力也在一起变化。
 
+{% include paper-figure.html id="claude-alignment-evaluations-deployment" %}
+
 ### 从图 9 复算一次两两排序
 
 我从三张散点图的数据标签中读出每个点的横纵坐标，分别计算皮尔逊相关系数 r。再做一个更贴近选型的问题。任取两个模型，若甲的离线问题率更低，甲的部署指标是否也更低？两轴都以低为好。任一轴在图示精度下打平就排除，两个差值的乘积为负就记为一次反向。
 
-| 部署指标 | 模型数 | r | 反向 / 可比对数 |
-| --- | ---: | ---: | ---: |
-| 内部会话至少一次被标记不诚实 | 14 | 0.832 | 13 / 89 |
-| 内部每万条助手消息中的破坏性操作或尝试 | 12 | 0.659 | 18 / 65 |
-| 外部 Auto Mode 每审核万次调用的拦截数 | 10 | 0.579 | 15 / 45 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="图 9 · 按图中显示值复算排序，反向率只统计未打平的模型对">
+  <table>
+    <caption class="evidence-note"><a href="https://alignment.anthropic.com/training/evaluations/">图 9 · 按图中显示值复算排序，反向率只统计未打平的模型对 ↗</a></caption>
+    <thead><tr><th scope="col">部署指标</th><th scope="col">模型数</th><th scope="col">相关系数 r</th><th scope="col">反向 / 可比</th><th scope="col">反向率</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">内部会话至少一次被标记不诚实</th><td>14</td><td>0.832</td><td>13 / 89</td><td>14.6%</td></tr>
+      <tr><th scope="row">内部每万条消息的破坏行为或尝试</th><td>12</td><td>0.659</td><td>18 / 65</td><td>27.7%</td></tr>
+      <tr><th scope="row">Auto Mode 每万次审核拦截数</th><td>10</td><td>0.579</td><td>15 / 45</td><td>33.3%</td></tr>
+    </tbody>
+  </table>
+</div>
 
 原图在第一组排除了一个内部使用量过低的模型。第一行有 14 × 13 ÷ 2 = 91 对，其中两对打平。第二行排除一对。第三行所有组合都能比较，**45 对里有 15 对反向**。例如两个模型的离线问题率分别为 35.9% 和 39.8%，前者更低。部署中每万次受审调用分别被拦截 70.6 次和 24.6 次，前者反而更高。
 
 整体正相关和局部反向可以同时出现。如果早期模型在两轴上都明显落后，它们能拉高整张图的相关系数。实际选型却常常集中在彼此相近的几个模型上。还要注意，拦截记录只说明审批系统作出了阻止决定，不能据此断言已经发生损失。
 
+多组比较使用了同一个模型，45 对不能当成 45 次独立发布来算置信区间。拦截记录还会随审批策略和工具调用的构成改变。
+
 以上是我按图中舍入值所做的描述性复算。每个模型会出现在多组配对里，45 对共享同一批模型。图上还有估计误差，三个面板覆盖的模型也不同。因此不能把三分之一当成未来挑错模型的概率，也不宜用三行 r 的大小给评测方法排优劣。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　预先选定同代、相近能力的候选，冻结审核策略，按模型家族整体留出，检验离线分差达到多大时次序才稳定。</p>
 
 我会额外保留一组按任务长度分层、到发布前才启用的会话。短任务用来比同样工作量下的差异，长任务单列新增的失败类型与严重性。报告图 10 画的是这种风险的假想曲线，尚无据此估算的线上事故率。具体模型的回放数字见 [Claude 5.6 系统卡](/technical-reports/claude-opus-sonnet-5-6/)。
 

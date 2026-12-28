@@ -32,6 +32,15 @@ GitHub Pages 从 main 分支根目录构建。本站本地使用 Jekyll 4.4.1，
 
 技术报告按 `src/technical_reports/<Model>/<报告名称>/` 归档，由 profile.yml 索引。论文博客按 `src/blogs/<模块>/<论文名称>/` 归档，使用 post 布局，由现有博客入口收录。两者均以 index.md 为正文，reference/ 只保存原始资料，构建时排除。首篇 [Qwen 4 技术解读](../src/technical_reports/Qwen/Qwen4-35B-A3B/index.md) 保留 `/technical-reports/qwen4-35b-a3b/`，关联文章使用 `/blogs/base-model/<slug>/`。
 
+## 论文原图与实验数据
+
+报告与博客共用一套正文组件。每个研究问题在正文里就近说明动机、模块和实验。图紧邻它解释的处理步骤，表放在使用该组结果的实验段落中。已报告的结果、按表复算的量和拟议实验分开标明。
+
+- 将论文或报告中的原图按原页边界截取到 [assets/figures/](../assets/figures/)，网页图表沿用发布方原图。用 [paper_figures.yml](../_data/paper_figures.yml) 记录文件、固有宽高、图注、原始版本和页码或网页地址。同一原图在不同文章中复用同一条记录。原文未公开架构时写明可核对的系统边界，说明使用的是流程、公式、评测图还是相关工作。
+- 在 Markdown 独立段落中调用 `{% include paper-figure.html id="agent-venus-fig-2" %}`，可用 `caption` 说明此处应关注的细节。[图表模板](../_includes/paper-figure.html) 把图注链接到原始来源。点击图片可[放大查看](../assets/js/paper-viewer.js)，禁用脚本时链接直达原图。
+- 简短数据用 Markdown 表格，宽表可放在 `class="evidence-scroll"` 的可聚焦区域中。表题写明原表编号、指标单位、方向与比较条件。正文交代基线、更改的变量和未控制的因素。保留原始得分精度，另列估读或换算。
+- 在正文对应段落前分别放置 `<div id="study" class="reading-point"></div>` 以及 `mechanism`、`comparison`、`open-question` 三个同类书签。页面布局据此加载[阅读样式](../assets/css/study.css)并生成四个跳转入口。现有文章地址和书签有效，导航不依赖脚本。
+
 ## 构建与部署
 
 在仓库根目录执行以下命令。依赖版本见 [Gemfile](../Gemfile) 和 [Gemfile.lock](../Gemfile.lock)，本地 Jekyll 版本为 4.4.1。

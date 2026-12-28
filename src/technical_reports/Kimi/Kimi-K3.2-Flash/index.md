@@ -16,6 +16,8 @@ permalink: /technical-reports/kimi-k3-2-flash/
 
 Moonshot AI · [2026-12-22 官方技术博客](https://www.kimi.com/en/blog/kimi-k3-2-flash) · [更新版成绩表与脚注](https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/83d3cb46-f214-4f02-9a2a-1e798fa53f31.webp) · [首次存档时的成绩表](https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/78da8baa-7297-4fb5-8e6d-21dfb575e774.webp) · [研究目录](https://www.kimi.com/blog/)
 
+<div id="study" class="reading-point"></div>
+
 同一份成绩表中，Kimi K3.2 Flash 在 Chartography 常规设置下领先 DeepSeek-V4.1-Flash-1214 **35.0 分**。换到标有 Python 的一行，领先只剩 **4.8 分**。如果你在为图表助手选模型，这两行分别适合回答什么问题？
 
 先看分差为什么变小。Kimi 自己提高了 28.8 分，DeepSeek 提高了 59.0 分。后者多提高的 30.2 分，恰好等于两次分差之差。**工具配置变动后，两个系统之间可观察到的差距大幅缩小。** 至于哪个模型更擅长从像素中提取数据，还需要把定位、读数和运算分开。
@@ -24,22 +26,39 @@ Moonshot AI · [2026-12-22 官方技术博客](https://www.kimi.com/en/blog/kimi
 
 12 月 23 日复核时，官方博客的发布日期已从首次存档的 12 月 21 日改为 22 日。[Kimi API 快速入门](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)给出了模型名和调用示例，页首仍标注平台暂未开放，需联系销售获取访问权限。本文没有验证账号权限，也未在官方模型目录找到 Flash 的独立权重。
 
+<div id="mechanism" class="reading-point"></div>
+
+## 读图、运算与核对分别会出什么错
+
+可以按任务需要把图表助手拆成三个可观察的环节。下面分析的是答题过程，发布资料没有给出 Flash 内部的网络结构。
+
+**定位与读数。** 先按图例选系列，再找横坐标和纵轴单位。如果选成相邻月份，后面的每一步运算都可能正确，答案却仍然错。让模型返回两个读数和各自的图中位置，才能检查这一步。
+
+**程序执行。** 题目问增长率时，Python 可以替读者计算新旧两期的比值。旧值选成分子、把百分数和百分点混用，程序也能顺利运行。需要把传入的数、单位和算式一起留下。
+
+**答案选择。** 五次尝试可能各有不同读数。挑一次正确结果所需要的核验信息，与平均一次尝试可以达到的成绩有区别。下面先固定工具比较模型，再固定模型比较五次作答的汇总方法。
+
+<div id="comparison" class="reading-point"></div>
+
 ## 先按工具设置比较，再看排名
 
 下表取官方成绩图中的 Chartography 和 Chartography w/ python 两行。两版图在这两行及下文的 ZeroBench 分数上一致。表注写明使用 Max 推理档，Flash 的温度为 1.0，top-p 为 0.95。常规行没有标注 Python，图中没有逐项列出这一行的工具权限。
 
-![两种工具设置下的图表问答。两款 Flash 的分差　35.0 → 4.8 分]({{ '/src/technical_reports/Kimi/Kimi-K3.2-Flash/chartography.svg' | relative_url }})
+{% include paper-figure.html id="kimi-k3-2-flash-chartography" %}
 
-*据 Kimi K3.2 Flash 发布成绩表整理。图中 DeepSeek 指 V4.1 Flash 1214，分差为本文复算。*
-
-| 模型 | 常规行 | 标注 Python | 差值 |
-| --- | ---: | ---: | ---: |
-| Kimi K3.2 Flash | 59.6 | 88.4 | +28.8 |
-| DeepSeek V4.1 Flash 1214 | 24.6 | 83.6 | +59.0 |
-| MiniMax M4 | 28.6 | 77.4 | +48.8 |
-| GPT 6.2 Sol | 74.6 | 89.2 | +14.6 |
-| Claude Opus 5.5 | 64.4 | 89.0 | +24.6 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="官方成绩图 · Chartography 两种设置，末列为差值">
+  <table>
+    <caption class="evidence-note"><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">官方成绩图 · Chartography 两种设置，末列为差值 ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">常规行</th><th scope="col">标注 Python</th><th scope="col">差值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Kimi K3.2 Flash</th><td>59.6</td><td>88.4</td><td>+28.8</td></tr>
+      <tr><th scope="row">DeepSeek V4.1 Flash 1214</th><td>24.6</td><td>83.6</td><td>+59.0</td></tr>
+      <tr><th scope="row">MiniMax M4</th><td>28.6</td><td>77.4</td><td>+48.8</td></tr>
+      <tr><th scope="row">GPT 6.2 Sol</th><td>74.6</td><td>89.2</td><td>+14.6</td></tr>
+      <tr><th scope="row">Claude Opus 5.5</th><td>64.4</td><td>89.0</td><td>+24.6</td></tr>
+    </tbody>
+  </table>
+</div>
 
 Kimi 在这五个模型中两行都排第三。它与该表最高分的距离却从 15.0 分缩到 0.8 分。一般读图、裁剪放大、提取数值和算术都可能影响答案。原表没有逐题工具轨迹或重复试验的区间，不能据此断言 Python 具体修复了哪个环节，也不能判断最后 0.8 分是否稳定。
 
@@ -57,21 +76,44 @@ Kimi 在这五个模型中两行都排第三。它与该表最高分的距离却
 
 ## 五次回答，挑最好和取平均相差多少
 
-ZeroBench_main 同时提供 avg@5 和 pass@5。K3.2 Flash 在常规行分别为 31.8 和 40.0，在 Python 行为 45.6 和 60.0。前一个指标增加 13.8 分，后一个增加 20.0 分。若产品只能交付一个答案，还需要知道它能否辨认五次里的正确答案。
+ZeroBench_main 的 avg@5 按五次作答取平均，pass@5 按题检查至少有一次成功。K3.2 Flash 从常规设置换到 Python 后，前者多 13.8 分，后者多 20.0 分。若产品只能交付一个答案，还需要知道它能否选出正确答案。
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="官方成绩图 · ZeroBench_main，开放 Python。末列为 pass@5 减 avg@5，百分点">
+  <table>
+    <caption class="evidence-note"><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">官方成绩图 · ZeroBench_main，开放 Python。末列为 pass@5 减 avg@5，百分点 ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">avg@5</th><th scope="col">pass@5</th><th scope="col">差值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">K3.2 Flash</th><td>45.6</td><td>60.0</td><td>14.4</td></tr>
+      <tr><th scope="row">GPT 6.2 Sol</th><td>58.2</td><td>63.0</td><td>4.8</td></tr>
+      <tr><th scope="row">Opus 5.5</th><td>55.8</td><td>65.0</td><td>9.2</td></tr>
+    </tbody>
+  </table>
+</div>
+
+ZeroBench 上，GPT 比 Opus 的平均成绩高 2.4 分，至少命中一次却低 2 分。Flash 两列相差 14.4 分，意味着选择器有较大改进空间。五次共享的系统性读图错误仍无法靠重选修复，差值也不是实际可兑现的收益。
 
 ### 从五次采样推回哪些题可能值得重试
 
 若 avg@5 表示每题五次中答对的比例再按题平均，pass@5 表示至少答对一次的题目占比，且二者来自同一批等权题、同五次二元判分，就能推回一个条件均值。把每题答对的总次数加起来，再除以至少答对一次的题数即可。
 
-| 设置 | 五次均分 | 至少一次答对 | 有成功记录的题平均答对次数 |
-| --- | ---: | ---: | ---: |
-| 常规 | 31.8% | 40.0% | 3.98 / 5 |
-| Python | 45.6% | 60.0% | 3.80 / 5 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="官方成绩图 · 按五次平均与至少一次命中率复算">
+  <table>
+    <caption class="evidence-note"><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">官方成绩图 · 按五次平均与至少一次命中率复算 ↗</a></caption>
+    <thead><tr><th scope="col">设置</th><th scope="col">五次均分</th><th scope="col">至少一次答对</th><th scope="col">有成功记录的题平均答对次数</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">常规</th><td>31.8%</td><td>40.0%</td><td>3.98 / 5</td></tr>
+      <tr><th scope="row">Python</th><td>45.6%</td><td>60.0%</td><td>3.80 / 5</td></tr>
+    </tbody>
+  </table>
+</div>
 
 常规设置下，5 × 31.8 ÷ 40.0 = 3.975。Python 设置下，5 × 45.6 ÷ 60.0 = 3.80。**能答对至少一次的题覆盖得更广，但这批题内部的平均成功次数略低。** 一种可能是工具让新的一批难题偶尔也能答对。两组被选中的题目不同，原表没有逐题记录，无法断言同一道题变得更不稳定。
 
 给用户交付一条答案时，还得有办法选中正确候选。若从五条里等概率随机抽一条，期望得分就是五次均分。若有完美的正确性判别器，才有机会达到 pass@5。Python 组两者相差 14.4 分。对只允许输出一次的系统，这个距离提示我们应单独测选择器。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　只允许选择器查看候选、原图与程序输出，比较多数票和独立核验的单答准确率，同时计入五次运行费用。</p>
 
 ## 一道图表题怎样定位错误
 

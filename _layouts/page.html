@@ -2,9 +2,12 @@
 <html lang="{{ page.lang | default: 'en' | escape }}">
 <head>
   {% include head.html %}
-  {% assign study_path = page.url | remove: 'index.html' %}
-  {% assign study = site.data.studies[study_path] %}
-  {% if study %}<link rel="stylesheet" href="{{ '/assets/css/study.css' | relative_url }}">{% endif %}
+  {% assign study = false %}
+  {% if content contains 'class="reading-point"' %}{% assign study = true %}{% endif %}
+  {% if study %}
+  <link rel="stylesheet" href="{{ '/assets/css/study.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/paper-viewer.js' | relative_url }}"></script>
+  {% endif %}
   {% if jekyll.environment == 'production' %}
   <script defer src="https://cdn.counter.dev/script.js" data-id="4c8f7caa-2b55-46cd-a995-2c4633303773" data-utcoffset="8"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T5N5JY1E21"></script>
@@ -18,18 +21,16 @@
 </head>
 <body id="page-top">
   {% include navigation.html %}
-  {% if study %}<nav class="wrap study-jump" aria-label="本文深读"><a href="#study">研究动机</a><a href="#mechanism">模块图解</a><a href="#comparison">实验对照</a><a href="#open-question">研究问题</a></nav>{% endif %}
+  {% if study %}<nav class="wrap study-jump" aria-label="跳转到正文段落"><a href="#study">研究动机</a><a href="#mechanism">模块设计</a><a href="#comparison">实验对照</a><a href="#open-question">待验证问题</a></nav>{% endif %}
   {% if page.profile_home or page.layout == 'post' %}
   <main>
     {{ content }}
-    {% if study %}{% include study.html %}{% endif %}
   </main>
   {% else %}
   <main class="wrap subpage">
     <aside>{% include author-bio.html %}</aside>
     <article>
       {{ content }}
-      {% if study %}{% include study.html %}{% endif %}
     </article>
   </main>
   {% endif %}

@@ -23,15 +23,23 @@ Jianfeng Xiang 等 · [CVPR 2026 Best Student Paper](https://cvpr.thecvf.com/Con
 
 若只保存外部视角能看到的特征，藏在壳里的齿轮没有直接的记录位置。若用有符号距离区分内外，一片没有厚度的叶子、没有封口的杯壁都会让符号判定变麻烦。把整个立方体切成越来越小的格子又很贵。每边有 1,024 格时，稠密网格已经超过十亿个位置。
 
+<div id="study" class="reading-point"></div>
+
 ## 研究动机
 
 沿着杯口看一条网格边。要在它附近重建表面，先问这条边有没有被三角面穿过，再问相邻几个格子里代表表面的点应该放在哪里。这两个局部问题可以绕开整件物体是否闭合的判断。
 
 作者把表示和压缩分成两步。O-Voxel 负责给原网格的表面与材质找到存放位置。稀疏压缩变分自编码器（SC-VAE）再决定训练生成模型时要保留多少位置和通道。分开以后，可以先让自编码器重建一个已知物体，测出经过压缩已经损失了什么。
 
+<div id="mechanism" class="reading-point"></div>
+
 ## 方法分析
 
+{% include paper-figure.html id="o-voxel-fig-2" %}
+
 ### 沿一条被表面穿过的边走一遍
+
+{% include paper-figure.html id="o-voxel-fig-3" %}
 
 第 3.1 节、图 3 从三角面与网格边的交点和法线出发，在每个活跃格子里求一个代表局部形状的对偶顶点。平面附近希望点落在面上，硬边附近则要兼顾不同朝向的平面。求解时还会考虑开放边界，并用交点均值约束解的位置。
 
@@ -54,20 +62,34 @@ Jianfeng Xiang 等 · [CVPR 2026 Best Student Paper](https://cvpr.thecvf.com/Con
 
 第 3.2.2 节先在低分辨率上学习顶点、边标记、材质和剪枝掩码，再在高分辨率下加入深度、法线等渲染监督。为了看见内部，训练时随机放置相机，让近裁剪面切过物体表面。生成时则由三个模型依次决定稀疏布局、几何和材质。这个顺序也允许给定已有形状，只运行后面的材质生成。
 
+<div id="comparison" class="reading-point"></div>
+
 ## 实验分析
 
 ### 118 个 token 究竟省下了什么
 
 表 3 使用筛选过的 Sketchfab 资产，分辨率固定为 256³。MD 是包含内部表面的双向点到网格距离，越低越好。下表照录原表数值。替换残差通路的基线用平均池化和最近邻上采样。
 
-| 空间下采样与通道 | token 数 | 完整 MD | 替换后 MD | 解码毫秒，完整／替换 |
-| --- | ---: | ---: | ---: | ---: |
-| 16 倍，32 通道 | 503 | 1.032 | 1.747 | 28.6 / 28.7 |
-| 32 倍，128 通道 | 118 | 1.405 | 7.394 | 33.9 / 34.0 |
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="表 3 · Sketchfab 256³，MD ↓，替换指改用普通池化与上采样">
+  <table>
+    <caption class="evidence-note"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Xiang_Native_and_Compact_Structured_Latents_for_3D_Generation_CVPR_2026_paper.pdf#page=8">表 3 · Sketchfab 256³，MD ↓，替换指改用普通池化与上采样 ↗</a></caption>
+    <thead><tr><th scope="col">下采样与通道</th><th scope="col">词元</th><th scope="col">完整 MD</th><th scope="col">替换后 MD</th><th scope="col">MD 增量</th><th scope="col">毫秒，完整 / 替换</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">16 倍，32 通道</th><td>503</td><td>1.032</td><td>1.747</td><td>+0.715</td><td>28.6 / 28.7</td></tr>
+      <tr><th scope="row">32 倍，128 通道</th><td>118</td><td>1.405</td><td>7.394</td><td>+5.989</td><td>33.9 / 34.0</td></tr>
+    </tbody>
+  </table>
+</div>
 
 第一行替换后误差增加约 69.3%。第二行用原表数字计算，`7.394 ÷ 1.405 ≈ 5.263`，末值约为原值的 526.3%，**增幅约 426.3%**。第 4.4 节把增幅写成了 526%。无论采用哪一种表述，保留原始两列都能看出高压缩时差距明显扩大。
 
+同一行内解码只多约 0.1 毫秒，几何误差却明显上升。两行之间还换了通道数，不能把增幅差异全归给下采样倍率。
+
 再按通道算一遍。503 × 32 = 16,096，118 × 128 = 15,104。只计特征标量，减少约 6.2%，远小于 token 数的降幅。两套配置还改了通道宽度，且没有把稀疏索引算进去。不能按 token 数的比例估计显存，更不能推断解码也快四倍。表中 118 个 token 的完整模型反而多用了 5.3 毫秒。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　固定通道数，把误差按薄壁、开放边界和内部结构分开，与只测可见面的结果配对。</p>
 
 ### 用外表判断，容易漏掉什么
 

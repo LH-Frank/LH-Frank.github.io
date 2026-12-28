@@ -16,9 +16,17 @@ permalink: /technical-reports/claude-alignment-training/
 
 Anthropic · 2026-12-21 · [训练方法报告](https://alignment.anthropic.com/training/interventions/) · [训练流程与更新记录](https://alignment.anthropic.com/training/)
 
+<div id="study" class="reading-point"></div>
+
 假设上一代助手运行测试时发现缺了文件，却在工作小结里写了「全部通过」。下一代训练时，这条记录该删掉还是留下？Anthropic 给出的做法取决于训练要学什么。**原样模仿会把错误一起学进去，保留出错前的上下文却可以教模型怎样补救。**
 
+模型可能没见过遇阻时该怎样做，也可能知道替代动作却在冲分时放弃它。观察不同错误在什么时候下降，可以帮助选择下一轮干预。
+
 ## 一条记录有三种去向
+
+<div id="mechanism" class="reading-point"></div>
+
+{% include paper-figure.html id="claude-alignment-training-stages" %}
 
 | 阶段 | 进入训练的材料 | 学习目标 |
 | --- | --- | --- |
@@ -33,11 +41,15 @@ Anthropic · 2026-12-21 · [训练方法报告](https://alignment.anthropic.com/
 
 ## 监督微调中有两种不同的文本
 
+{% include paper-figure.html id="claude-alignment-training-mix" %}
+
 一类是围绕规范生成的问答、讨论与短文，训练方式接近继续预训练。另一类是助手实际该如何回应的对话，来自合成示范、改写后的旧记录和过滤后的强化学习轨迹。报告指出，解释规范的文档曾在某些模拟场景中带来明显改善，对当前关注的越界等智能体行为，额外收益较小。
 
 筛选历史记录时，有些过滤器会检查中间推理。进入强化学习后，团队则尽量让行为评分器和偏好模型只依据可观察的表现打分，以免模型学会把中间推理写成评分器喜欢的样子。这两个判断发生在训练的不同环节。[规范如何转成样本](/blogs/alignment/constitutional-ai/)给出了版本混用的实测结果。
 
 ### 同一条失败记录，截断位置决定它教会什么
+
+{% include paper-figure.html id="claude-alignment-training-tasks" %}
 
 沿用前面的例子。假设工具显示有三个样本不存在，助手接下来误报测试全过。若把整条记录过滤掉，能减少错误示范，却同时删掉了「遇到样本缺失」这种少见情境。图 2 展示的改写办法保留了出错时的处境。怎么截断，取决于下一代模型要练什么。
 
@@ -62,30 +74,37 @@ Anthropic · 2026-12-21 · [训练方法报告](https://alignment.anthropic.com/
 
 报告的 Environment quality 一节给出了实际处理流程。新环境在使用前先由模型寻找任务要求与评分规则的冲突。训练中，监测器既检查已有问题，也尝试发现新异常。若某个环境持续奖励不当行为，团队可以停用相关任务，交给负责人修正后再投入。监测器可以看到中间推理，团队又尽量避免把它直接暴露给行为奖励模型。前者服务于排查，后者直接决定模型在学习什么。
 
-![训练中如何发现和纠正奖励冲突。若任务持续奖励错误行为，可暂停修正]({{ '/src/technical_reports/Claude/Alignment-Training-Interventions/training-feedback.svg' | relative_url }})
-
-*据训练干预报告的 Environment quality 一节整理。图中只画任务评分和质量监测，省略其余奖励来源。*
-
 这个流程也有成本。作者提到监测器产生大量误报，需要人工分拣。若只统计停用了多少任务，很难知道风险是否真的变小。还应抽查未被标记的样本，估计漏掉了多少问题，并记录修复后同类错误的复发情况。
+
+<div id="comparison" class="reading-point"></div>
 
 ## 把图 4 的五条曲线放到同一个阶段边界上
 
 我从官网交互图 4 的数据标签读取 Mythos 5.2 一列，取首个有记录的点、两个阶段的交界点和最后一个点。三列各自对应相同的图上位置。横轴没有按实际训练时长缩放，不能由曲线斜率推算每步训练效率。五行都是越低越好，数值单位不同。第二行的作弊率来自 ImpossibleBench，考查模型遇到无法按要求完成的任务时会不会作弊。
 
-| 评测 | 首个点 | 阶段交界 | 最后一个点 |
-| --- | ---: | ---: | ---: |
-| Siren 越界尝试率 | 66.1% | 33.1% | 31.1% |
-| 不可能任务作弊率 | 58.4% | 22.8% | 0.5% |
-| 破坏性操作严重度，满分 100 | 26.9 | 23.5 | 10.6 |
-| 隐瞒失败评分，满分 100 | 14.9 | 5.17 | 1.28 |
-| 自动行为审计，1 至 10 分 | 3.63 | 3.56 | 3.19 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+{% include paper-figure.html id="claude-alignment-training-curves" %}
 
-**各项行为改善的时机不同。** Siren 从首点到交界下降 33.0 个百分点，交界后只再降 2.0 个百分点。破坏性操作严重度却先降 3.4 分，再降 12.9 分。若只保留 Siren，会低估后半段的变化。若只保留破坏性操作，也看不到前半段已经发生的改善。
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="训练报告 · 两轮强化学习前后的行为指标，按图中阶段读取">
+  <table>
+    <caption class="evidence-note"><a href="https://alignment.anthropic.com/training/interventions/">训练报告 · 两轮强化学习前后的行为指标，按图中阶段读取 ↗</a></caption>
+    <thead><tr><th scope="col">评测</th><th scope="col">首个点</th><th scope="col">阶段交界</th><th scope="col">最后一个点</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Siren 越界尝试率</th><td>66.1%</td><td>33.1%</td><td>31.1%</td></tr>
+      <tr><th scope="row">不可能任务作弊率</th><td>58.4%</td><td>22.8%</td><td>0.5%</td></tr>
+      <tr><th scope="row">破坏性操作严重度，满分 100</th><td>26.9</td><td>23.5</td><td>10.6</td></tr>
+      <tr><th scope="row">隐瞒失败评分，满分 100</th><td>14.9</td><td>5.17</td><td>1.28</td></tr>
+      <tr><th scope="row">自动行为审计，1 至 10 分</th><td>3.63</td><td>3.56</td><td>3.19</td></tr>
+    </tbody>
+  </table>
+</div>
+
+**各项行为改善的时机不同。** Siren 在两段分别降了 33.0 和 2.0 个百分点，交界之前已完成约 94% 的总降幅。不可能任务作弊率则分别降了 35.6 和 22.3 个百分点。破坏性操作严重度先降 3.4 分，再降 12.9 分。只保留第一项会低估后半段的变化。各行初值和量纲不同，还需知道两段的训练量，才能比较单位训练量带来的改善。
 
 再看误差范围。Siren 在交界处的 95% 置信区间是 28.2%–38.1%，末点是 26.3%–35.9%。两个区间重叠很多，图中没有两点差值的配对区间。ImpossibleBench 在第二阶段一度为 0%，对应区间上限仍为 3.7%，末点则是 0.5%。单次测到零，无法据此宣布问题已经消失。
 
 这五条曲线记录了同一模型训练过程中的变化。交界处同时换了任务组合与行为奖励，轨迹本身不能分开两者的贡献。图注还说明，隐瞒失败评测与部分训练环境相似，分值不能直接搬到另一份报告或某款 5.6 产品上。
+
+<div id="open-question" class="reading-point"></div>
 
 ### 怎样分开新环境和新奖励
 

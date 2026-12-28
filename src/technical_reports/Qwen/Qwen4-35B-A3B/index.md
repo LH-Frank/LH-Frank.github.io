@@ -12,15 +12,23 @@ permalink: /technical-reports/qwen4-35b-a3b/
 
 2026 年 12 月 13 日 · 技术解读
 
+<div id="study" class="reading-point"></div>
+
 假设一份年报在第 8 页定义了「调整后收入」，第 80 页给出了季度柱状图，附录又列出一组未经调整的数据。问第二季度环比增长多少，模型即使读对每根柱子的高度，也可能因选错统计口径而算错。**百万 token 窗口解决了材料能否一起输入的问题，跨页问答还要看模型能否同时取回定义和数值。**
 
 本文聚焦开放权重的 Qwen4-35B-A3B。依据是 [Qwen 官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B) 和 [Hugging Face 架构解析](https://huggingface.co/blog/qwen4)。截至撰写日，未查到可核验的独立官方技术报告。下文的成本估算和实验设计是本文分析，结论仅适用于这个检查点。
+
+<div id="mechanism" class="reading-point"></div>
 
 ## 一次查询怎样回看历史
 
 40 层解码器重复十次相同的四层结构。前三层用 Gated DeltaNet 更新固定大小的状态，第四层用 Qwen Sparse Attention（QSA）回看具体位置。每层的注意力模块后都接一个混合专家模块。两条信息路径的区别在于，前者可以沿序列传递摘要，后者保留了直接读取早期细节的机会。
 
+{% include paper-figure.html id="qwen3-8-next-fig-2" caption="图取自模型卡引用的 Qwen3.8-Flash-Next 报告。用它看 Gated DeltaNet 内部的状态更新，Qwen4 的层数和参数按本代模型卡单独读取。" %}
+
 按 [Hugging Face 对索引器的说明](https://huggingface.co/blog/qwen4)，QSA 先把相邻的四个 token 分成一组，用平均键向量代表整组。每次查询最多选中 512 组，再对组内各个 token 做注意力计算。末尾尚未成组的最多三个 token 另计。
+
+{% include paper-figure.html id="qwen3-8-next-fig-3" caption="这是前代技术报告中 QSA 的索引与掩码示意。分组后的粗筛和组内读取有两种粒度，Qwen4 的具体预算以下文列出的四个一组、最多 512 组为准。" %}
 
 在完整的 1,048,576 token 窗口里，共有 262,144 组。一次查询最多选出其中的 1/512，精读 2,048 个位置，约占历史的 **0.195%**。这个比例描述单层单次查询。不同层可以选中不同位置，之前的计算也已经把部分信息写进了状态，因此不能用它推算整篇文档的信息保留率。
 
@@ -51,9 +59,28 @@ permalink: /technical-reports/qwen4-35b-a3b/
 
 查表适合表达局部组合，例如反复出现的短语。即便模型熟悉「调整后收入」的写法，也仍需根据当前文档确定调整项。要证明查表改善了跨页推理，还需要控制训练数据和计算预算的消融实验。
 
+<div id="comparison" class="reading-point"></div>
+
 ## 如何把找错证据和算错答案分开
 
 [官方评测说明](https://huggingface.co/Qwen/Qwen4-35B-A3B#benchmark-results)披露，ChartoGraphy 使用了 min_pixels = 4096 × 32 × 32，即 4,194,304 像素。比较图表成绩时，图像预处理会影响小字和刻度的可辨性。单个总分很难区分视觉识别、证据选择和算术各自的贡献。
+
+{% include paper-figure.html id="qwen4-35b-a3b-scores" %}
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="Qwen4 官方模型卡 · 图表与视频两项按原图标值摘录">
+  <table>
+    <caption class="evidence-note"><a href="https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png">Qwen4 官方模型卡 · 图表与视频两项按原图标值摘录 ↗</a></caption>
+    <thead><tr><th scope="col">任务</th><th scope="col">3.8 Flash-Next</th><th scope="col">3.8 27B</th><th scope="col">4 35B-A3B</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Chartography</th><td>24.6</td><td>27.8</td><td>27.8</td></tr>
+      <tr><th scope="row">VideoIndex</th><td>51.4</td><td>51.9</td><td>52.9</td></tr>
+    </tbody>
+  </table>
+</div>
+
+以同系 Flash-Next 和 27B 分别为基线。图表理解比前者高 3.2 分，与后者持平。视频索引则各多 1.5 和 1.0 分。三列是完整模型，无法凭差值归因于 QSA。图上不同纵轴的柱高也不能跨任务比较。
+
+<div id="open-question" class="reading-point"></div>
 
 以上述年报为例，构造一道可核验的题。调整后收入从 80 增至 100，未经调整收入从 100 增至 110。正确答案为 25%，若回答 10%，优先检查模型引用了哪张图。要求模型同时输出页码、系列名、两个原始值和增长率，避免只凭最终数字猜测错误原因。
 
@@ -67,6 +94,8 @@ permalink: /technical-reports/qwen4-35b-a3b/
 每组使用同一批问题，固定推理档位、生成上限与图像处理配置，按文档汇总配对差异，避免把同一张图衍生的多个问题当成独立样本。若拉远定义后证据命中率下降，而给定数值时计算仍然稳定，就有理由优先检查跨页证据选择。要进一步归因到 QSA，还需记录各层选中的位置，并测试强制纳入证据组能否恢复答案。
 
 这是一套待执行的实验。对于长文档图表问答，我会优先报告**两处证据同时命中率随距离变化的曲线**，再把它与相同长度下的延迟和显存曲线放在一起。这样才能判断，为一份年报保留更多上下文，究竟在什么范围内能换来更可靠的答案。
+
+固定视频时长与目标帧数，把唯一证据换成分散在多个镜头的线索。若差距只在多镜头出现，需进一步检查跨块读取。
 
 ## 架构论文导读
 

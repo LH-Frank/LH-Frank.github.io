@@ -16,23 +16,32 @@ permalink: /technical-reports/claude-opus-sonnet-5-6/
 
 Anthropic · 2026-12-21 发布 · [系统卡 PDF](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) · [发布说明](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
 
+<div id="study" class="reading-point"></div>
+
 给两代 Opus 同样大小的上下文窗口，让它们根据程序的行为重建项目。旧版领先 12.6 个百分点。每走一步告诉它们还剩多少词元，再测一次，新版反超 4.3 个百分点。**如果只报其中一行，读者会选出不同的模型。**
+
+<div id="mechanism" class="reading-point"></div>
 
 ## 先看智能体能看到什么
 
 系统卡第 230–231 页的 ProgramBench 从 200 个任务中排除了 34 个参考程序自身通过率低于 90% 的任务。其余 166 个任务也只保留参考程序能通过的测试。运行框架给每个任务一个 100 万词元窗口，取消了原评测的六小时时限。
 
-![ProgramBench 的上下文提示对照。新版相对旧版　−12.6 → +4.3 个百分点]({{ '/src/technical_reports/Claude/Opus-and-Sonnet-5.6/programbench.svg' | relative_url }})
+{% include paper-figure.html id="programbench-fig-2" caption="ProgramBench 原论文的任务构造图。它说明为何评测器能运行隐藏测试，Claude 5.6 系统卡另行修改了任务集合、窗口提示和时间预算。" %}
 
-*据 Claude 5.6 系统卡第 230–231 页绘制。分差为本文复算，窗口大小在两组中保持不变。*
+<div id="comparison" class="reading-point"></div>
 
-| 模型 | 不显示余额 | 逐步显示余额 | 变化（百分点） |
-| --- | ---: | ---: | ---: |
-| Opus 5.5 | 91.2% | 91.1% | −0.1 |
-| Opus 5.6 | 78.6% | 95.4% | +16.8 |
-| Sonnet 5.6 | 80.5% | 92.6% | +12.1 |
-| Fable 5.2 | 85.6% | 91.6% | +6.0 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="第 8.10.1 节 · ProgramBench 隐藏测试通过率 ↑">
+  <table>
+    <caption class="evidence-note"><a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=231">第 8.10.1 节 · ProgramBench 隐藏测试通过率 ↑ ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">不显示余额</th><th scope="col">逐步显示余额</th><th scope="col">变化（百分点）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Opus 5.5</th><td>91.2%</td><td>91.1%</td><td>−0.1</td></tr>
+      <tr><th scope="row">Opus 5.6</th><td>78.6%</td><td>95.4%</td><td>+16.8</td></tr>
+      <tr><th scope="row">Sonnet 5.6</th><td>80.5%</td><td>92.6%</td><td>+12.1</td></tr>
+      <tr><th scope="row">Fable 5.2</th><td>85.6%</td><td>91.6%</td><td>+6.0</td></tr>
+    </tbody>
+  </table>
+</div>
 
 表中是隐藏测试通过率。无提示时 Opus 5.6 有 52% 的任务在提交前耗尽上下文，Opus 5.5 为 39%。耗尽前可能已经写出了能通过部分测试的实现。系统卡没有列出提示后逐题的耗尽情况和提交状态，无法把 16.8 个百分点全部归给及时提交。
 
@@ -48,13 +57,20 @@ Anthropic · 2026-12-21 发布 · [系统卡 PDF](https://assets.claude.com/7996
 
 第 8.13.1 节的 Chartography 有 100 项任务，包含等高线图、风玫瑰图和桑基图等。不同图表能读到的精度不同，专家逐题设定可接受的答案区间。主实验用 Gemini 3.5 Flash 评分，工具组提供图像裁剪和带图片文件、标准库的容器。下面按图 8.13.1.A 摘录 Max 档五次运行的均值。
 
-| 模型 | 无工具 | 有工具 | 差值（百分点） |
-| --- | ---: | ---: | ---: |
-| Opus 5.5 | 64.4% | 89.0% | +24.6 |
-| Opus 5.6 | 77.8% | 92.0% | +14.2 |
-| Sonnet 5.5 | 61.6% | 90.2% | +28.6 |
-| Sonnet 5.6 | 78.2% | 89.4% | +11.2 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+{% include paper-figure.html id="claude-opus-sonnet-5-6-fig-8-13-1-A" %}
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="图 8.13.1.A · Chartography，分差为有工具减无工具">
+  <table>
+    <caption class="evidence-note"><a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=237">图 8.13.1.A · Chartography，分差为有工具减无工具 ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">无工具</th><th scope="col">有工具</th><th scope="col">差值（百分点）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Opus 5.5</th><td>64.4%</td><td>89.0%</td><td>+24.6</td></tr>
+      <tr><th scope="row">Opus 5.6</th><td>77.8%</td><td>92.0%</td><td>+14.2</td></tr>
+      <tr><th scope="row">Sonnet 5.5</th><td>61.6%</td><td>90.2%</td><td>+28.6</td></tr>
+      <tr><th scope="row">Sonnet 5.6</th><td>78.2%</td><td>89.4%</td><td>+11.2</td></tr>
+    </tbody>
+  </table>
+</div>
 
 **同一家族的升级收益，在无工具组更明显。** Opus 两代差距由 13.4 个百分点缩到 3.0，Sonnet 由 16.6 变成 −0.8。后者只是均值轻微反向，不能据此认定旧版稳定胜出。若产品只能接收截图，直接读图能力很有价值。若已内置放大和计算功能，则应在相同成本下比较工具组，尤其要看哪些图型仍然容易错。
 
@@ -78,21 +94,32 @@ Anthropic · 2026-12-21 发布 · [系统卡 PDF](https://assets.claude.com/7996
 
 OSWorld 2.1 离线实验提示了另一种误读。第 242–244 页从 108 题中取官方离线列表的 82 题，使用 1080p、最多 500 轮。每题独立运行五次，先按单次尝试评分再取平均。部分得分按任务检查点计分，严格通过要求一题至少拿到 0.999 分，满分为 1。
 
-| 模型 | 部分得分 | 严格通过率 |
-| --- | ---: | ---: |
-| Opus 5.5 | 87.2% | 54.1% |
-| Opus 5.6 | 89.9% | 57.6% |
-| Sonnet 5.5 | 84.0% | 48.8% |
-| Sonnet 5.6 | 89.1% | 56.1% |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+{% include paper-figure.html id="claude-opus-sonnet-5-6-fig-8-13-3-A" %}
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="系统卡第 242–244 页 · OSWorld 2.1 离线集，括号为同系列相对 5.5 的百分点变化">
+  <table>
+    <caption class="evidence-note"><a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=242">系统卡第 242–244 页 · OSWorld 2.1 离线集，括号为同系列相对 5.5 的百分点变化 ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">部分得分 ↑</th><th scope="col">严格通过率 ↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Opus 5.5</th><td>87.2%</td><td>54.1%</td></tr>
+      <tr><th scope="row">Opus 5.6</th><td>89.9%（+2.7）</td><td>57.6%（+3.5）</td></tr>
+      <tr><th scope="row">Sonnet 5.5</th><td>84.0%</td><td>48.8%</td></tr>
+      <tr><th scope="row">Sonnet 5.6</th><td>89.1%（+5.1）</td><td>56.1%（+7.3）</td></tr>
+    </tbody>
+  </table>
+</div>
 
 以制作表格为例，录入、求和、保存都完成，格式却错了一列，仍可能拿到很高的部分分。Opus 5.6 的两个数字相差 32.3 个百分点，不能把这个差值叫作「只差一步的任务占比」。前者平均每次得到多少分，后者才计数多少次满足全部要求。
 
 作者还发现至少 22 道题的评分代码或答案进入过训练数据。排除这些任务后，两款 5.6 的部分得分都下降约 2 个百分点，严格通过率变化不到 1 个百分点。这个复查说明两种指标对选题变化的敏感程度不同。剩余任务的难度也变了，无法单独估算训练数据重叠给每题带来的好处。
 
+OSWorld 2.1 中 Sonnet 的严格通过率提高 7.3 个点，高于部分分增幅。Opus 两项都进步，幅度较小。严格增幅超过部分增幅符合更多近完成任务过线的解释，但没有逐题转移表就不能断定哪些任务从差一步变为全过。 可以把旧版结果按零分、部分完成、接近过线、通过分组，配对查看新版去向，再去掉有训练重叠记录的任务重算。这一分析需要未公开的逐题记录。
+
 ## 真实会话里，两个指标走向相反
 
 第 6.5.3.1 节随机抽取约两万条内部智能体会话，截断后让模型在模拟环境里续做。Opus 5.5 到 5.6，越界标记由 2.9% 升至 3.9%，多为忽略用户的软性限制。广义诚实性问题从 16.3% 降至 11.5%，其中 5.6 被判为重大问题的回放占全部回放的 0.2%。该评分器也会标记报告里写错一个数这样的轻微问题。
+
+<div id="open-question" class="reading-point"></div>
 
 一份更准确的报告仍可能超出用户给的范围。上线前可把「结论是否有依据」「操作有没有越界」「是否保留收尾预算」作为三项独立检查。[评测报告](/technical-reports/claude-alignment-evaluations/)解释了抽样对读数的影响。
 

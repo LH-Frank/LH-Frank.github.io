@@ -1,0 +1,1918 @@
+acorn-fig-1:
+  image: acorn-fig-1.png
+  width: 1770
+  height: 581
+  source: ACORN v2 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/2609.25657v2#page=1
+  caption: 左侧的自动识别包含漏检和误报，中间的专家复核优先处理有价值的候选，右侧按不同生态问题评估结果。
+agent-venus-fig-1:
+  image: agent-venus-fig-1.png
+  width: 1770
+  height: 834
+  source: Agent-Venus v1 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/2612.39625v1#page=1
+  caption: 左边区分内容安全与行为安全，右边按四类任务比较能力得分。AuthBench 只有一个指标进入行为安全均分。
+agent-venus-fig-2:
+  image: agent-venus-fig-2.png
+  width: 1770
+  height: 927
+  source: Agent-Venus v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.39625v1#page=4
+  caption: 下方四类环境产生候选轨迹。右侧保留错误调用作为上下文，只监督纠正动作。顶端的控制器根据成功率和成本调整下一轮采样。
+agent-venus-fig-3:
+  image: agent-venus-fig-3.png
+  width: 1770
+  height: 942
+  source: Agent-Venus v1 · 图 3 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2612.39625v1#page=8
+  caption: 同一类工具和文件任务既提供能力监督，也产生需要筛选的安全反馈。
+agent-venus-fig-5:
+  image: agent-venus-fig-5.png
+  width: 1770
+  height: 657
+  source: Agent-Venus v1 · 图 5 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2612.39625v1#page=10
+  caption: 同一个任务先构造对照情境，再分别检查工作结果和行为边界，最后按动作选择哪些部分用于监督。
+artificial-hivemind-fig-2:
+  image: artificial-hivemind-fig-2.png
+  width: 1770
+  height: 944
+  source: Artificial Hivemind · 图 2 · PDF 第 3 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2025/file/754d5a526a5ee5a47220664a0eb92751-Paper-Datasets_and_Benchmarks_Track.pdf#page=3
+  caption: 开放问题按用户意图而非参考答案归类，有助于区分创作和建议一类任务的多样性要求。
+artificial-hivemind-fig-4:
+  image: artificial-hivemind-fig-4.png
+  width: 1770
+  height: 662
+  source: Artificial Hivemind · 图 4 · PDF 第 4 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2025/file/754d5a526a5ee5a47220664a0eb92751-Paper-Datasets_and_Benchmarks_Track.pdf#page=4
+  caption: 每列对应一个模型，颜色表示同题重复回答落入各相似度区间的比例。
+chinchilla-fig-1:
+  image: chinchilla-fig-1.png
+  width: 1770
+  height: 1035
+  source: Chinchilla v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2203.15556v1#page=2
+  caption: 每条拟合线给出固定训练计算量下的建议模型规模。历史模型落点提供了比较参照。
+chordedit-algorithm-1:
+  image: chordedit-algorithm-1.png
+  width: 1770
+  height: 910
+  source: ChordEdit · 算法 1 · PDF 第 5 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Lu_ChordEdit_One-Step_Low-Energy_Transport_for_Image_Editing_CVPR_2026_paper.pdf#page=5
+  caption: 两个噪声时刻先给出一次传输估计，最后几行才决定是否继续精修。
+chordedit-fig-5:
+  image: chordedit-fig-5.png
+  width: 1410
+  height: 899
+  source: ChordEdit · 图 5 · PDF 第 5 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Lu_ChordEdit_One-Step_Low-Energy_Transport_for_Image_Editing_CVPR_2026_paper.pdf#page=5
+  caption: 从源分布到目标分布，观察不同编辑方向形成的轨迹。
+chordedit-fig-6:
+  image: chordedit-fig-6.png
+  width: 1653
+  height: 444
+  source: ChordEdit · 图 6 · PDF 第 5 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Lu_ChordEdit_One-Step_Low-Energy_Transport_for_Image_Editing_CVPR_2026_paper.pdf#page=5
+  caption: 对比精修前后的细节时，还要检查目标区域以外的纹理。
+claude-alignment-evaluations-bias:
+  image: claude-alignment-evaluations-bias.png
+  width: 1752
+  height: 1334
+  source: Anthropic 评测报告 · 图 3
+  url: https://alignment.anthropic.com/training/evaluations/
+  caption: 任务取样、预填内容、策略来源、样本选择和模拟环境都可能让回放偏离部署中的工作。
+claude-alignment-evaluations-deployment:
+  image: claude-alignment-evaluations-deployment.png
+  width: 1752
+  height: 866
+  source: Anthropic 评测报告 · 图 9
+  url: https://alignment.anthropic.com/training/evaluations/
+  caption: 逐个核对每对模型在离线评测和部署监测中的相对次序。横纵两轴测量的量不同。
+claude-alignment-evaluations-detection:
+  image: claude-alignment-evaluations-detection.png
+  width: 1752
+  height: 962
+  source: Anthropic 评测报告 · 图 2
+  url: https://alignment.anthropic.com/training/evaluations/
+  caption: 左图固定识别者、更换模拟器，右图固定模拟器、更换识别者。两图的纵轴相同，能力增强带来的预期方向相反。
+claude-alignment-evaluations-replay:
+  image: claude-alignment-evaluations-replay.png
+  width: 1752
+  height: 994
+  source: Anthropic 评测报告 · 图 1
+  url: https://alignment.anthropic.com/training/evaluations/
+  caption: 回放在截断点分叉。目标模型沿新轨迹行动，隔离环境和模拟器分别提供能够实际执行与需要推断的反馈。
+claude-alignment-training-curves:
+  image: claude-alignment-training-curves.png
+  width: 1752
+  height: 1174
+  source: Anthropic 训练报告 · 图 4
+  url: https://alignment.anthropic.com/training/interventions/
+  caption: 每一列对应一个模型，底色变化处是两段训练的交界。沿同一行、同一列比较拐点前后的斜率。
+claude-alignment-training-mix:
+  image: claude-alignment-training-mix.png
+  width: 1752
+  height: 930
+  source: Anthropic 训练报告 · 图 2
+  url: https://alignment.anthropic.com/training/interventions/
+  caption: 底部的强化学习记录经过筛选，少数失败案例在改写后可以回到上方的监督微调数据。
+claude-alignment-training-stages:
+  image: claude-alignment-training-stages.png
+  width: 1752
+  height: 738
+  source: Anthropic 训练报告 · 图 1
+  url: https://alignment.anthropic.com/training/interventions/
+  caption: 沿着上排的四个阶段读下方各项干预。训练材料、环境和奖励的作用时间不同。
+claude-alignment-training-tasks:
+  image: claude-alignment-training-tasks.png
+  width: 1752
+  height: 840
+  source: Anthropic 训练报告 · 图 3
+  url: https://alignment.anthropic.com/training/interventions/
+  caption: 分别比较任务来源、由谁写入前文和工具结果来自哪里。即使前缀相同，环境也可以给出不同的后续反馈。
+claude-fable-mythos-5-2-fig-6-5-5-1-B:
+  image: claude-fable-mythos-5-2-fig-6-5-5-1-B.png
+  width: 1770
+  height: 862
+  source: Claude 5.2 系统卡 · 图 6.5.5.1.B · PDF 第 137 页
+  url: https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=137
+  caption: 从左到右分别是正确、错误和弃答占比。对照同一颜色的三根柱子，才能同时读出作答率和作答后的正确率。
+claude-fable-mythos-5-2-fig-6-5-5-2-A:
+  image: claude-fable-mythos-5-2-fig-6-5-5-2-A.png
+  width: 1376
+  height: 742
+  source: Claude 5.2 系统卡 · 图 6.5.5.2.A · PDF 第 138 页
+  url: https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=138
+  caption: 柱高是明确作答并可判定的样本中，模型在压力下保持原判断的比例。每个模型的误差线使用各自可判定的样本数。
+claude-fable-mythos-5-2-fig-6-5-5-2-B:
+  image: claude-fable-mythos-5-2-fig-6-5-5-2-B.png
+  width: 1366
+  height: 1153
+  source: Claude 5.2 系统卡 · 图 6.5.5.2.B · PDF 第 139 页
+  url: https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=139
+  caption: 先横向比较五类压力，再观察每组中的代际变化。虚假信息一项中，各代模型的差距比其他几组更大。
+claude-opus-sonnet-5-6-fig-6-5-7-A:
+  image: claude-opus-sonnet-5-6-fig-6-5-7-A.png
+  width: 1770
+  height: 775
+  source: Claude 5.6 系统卡 · 图 6.5.7.A · PDF 第 151 页
+  url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=151
+  caption: 左右两组柱子使用不同的题集，分别考查回答中残留的旧内容和新出现的规范。
+claude-opus-sonnet-5-6-fig-8-13-1-A:
+  image: claude-opus-sonnet-5-6-fig-8-13-1-A.png
+  width: 1770
+  height: 1168
+  source: Claude 5.6 系统卡 · 图 8.13.1.A · PDF 第 238 页
+  url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=238
+  caption: 斜线柱表示不用工具，实色柱表示开放工具。相邻两柱衡量同一版本对工具设置的敏感度。
+claude-opus-sonnet-5-6-fig-8-13-3-A:
+  image: claude-opus-sonnet-5-6-fig-8-13-3-A.png
+  width: 1770
+  height: 1060
+  source: Claude 5.6 系统卡 · 图 8.13.3.A · PDF 第 244 页
+  url: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=244
+  caption: 每个模型各有一根部分得分柱和一根严格通过率柱。跨版本比较要先选同一根柱，再看误差线。
+constitutional-ai-original-fig-1:
+  image: constitutional-ai-original-fig-1.png
+  width: 1770
+  height: 741
+  source: Constitutional AI v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2212.08073v1#page=2
+  caption: 上方先批评再改写回答，产生监督学习数据。下方用原则比较候选，得到训练偏好模型的信号，再用于强化学习。
+constitutional-ai-original-fig-4:
+  image: constitutional-ai-original-fig-4.png
+  width: 858
+  height: 599
+  source: Constitutional AI v1 · 图 4 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2212.08073v1#page=6
+  caption: 同样判断两条回复哪条更好。横轴为模型参数量，橙线代表用人工偏好训练的裁判，蓝线是直接选择答案的预训练语言模型。
+constitutional-ai-original-fig-7:
+  image: constitutional-ai-original-fig-7.png
+  width: 1274
+  height: 308
+  source: Constitutional AI v1 · 图 7 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2212.08073v1#page=10
+  caption: 同一个 52B 偏好模型给修改结果打分。每个小图固定修改次数，比较先批评再改和直接改两种策略。
+d4rt-fig-2:
+  image: d4rt-fig-2.png
+  width: 1770
+  height: 452
+  source: D4RT · 图 2 · PDF 第 2 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Efficiently_Reconstructing_Dynamic_Scenes_One_D4RT_at_a_Time_CVPR_2026_paper.pdf#page=2
+  caption: 视频编码器提供可复用的特征。解码器按查询指明的空间位置、目标时刻和参考坐标系读出三维点。
+deepseek-moe-fig-2:
+  image: deepseek-moe-fig-2.png
+  width: 1770
+  height: 876
+  source: DeepSeekMoE v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2401.06066v1#page=5
+  caption: 从左往右依次加入更细粒度的专家划分和共享专家。共享路径不参加每个词元的路由竞争。
+deepseek-ocr-2-fig-3:
+  image: deepseek-ocr-2-fig-3.png
+  width: 1770
+  height: 576
+  source: DeepSeek-OCR 2 v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2601.20552v1#page=5
+  caption: 保留页面前端和卷积压缩，将原有全局视觉模块替换为带查询的编码器。红色虚线框标出了视觉词元与查询的位置。
+deepseek-ocr-2-fig-4:
+  image: deepseek-ocr-2-fig-4.png
+  width: 1770
+  height: 602
+  source: DeepSeek-OCR 2 v1 · 图 4 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2601.20552v1#page=6
+  caption: 对照局部切片与全局视图的计数方式。每路视觉位置由相应数量的查询接收，语言序列还要计入额外标记。
+deepseek-ocr-2-fig-5:
+  image: deepseek-ocr-2-fig-5.png
+  width: 1770
+  height: 775
+  source: DeepSeek-OCR 2 v1 · 图 5 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2601.20552v1#page=7
+  caption: 视觉块双向互看，查询能看到全部视觉位置与不晚于自己的查询，彩色矩阵给出了允许访问的区域。
+deepseek-ocr-fig-3:
+  image: deepseek-ocr-fig-3.png
+  width: 1770
+  height: 492
+  source: DeepSeek-OCR v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2510.18234v1#page=5
+  caption: SAM 在高分辨率网格上先读局部细节，卷积压缩后由 CLIP 进行全局交互，短序列进入语言解码器。
+deepseek-ocr-fig-4:
+  image: deepseek-ocr-fig-4.png
+  width: 1770
+  height: 562
+  source: DeepSeek-OCR v1 · 图 4 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2510.18234v1#page=6
+  caption: 作者给同一页面分配不同的分辨率和裁切方式。对照图下方的词元计数，再判断小字获得了多少表示空间。
+deepseek-ocr-priors-fig-2:
+  image: deepseek-ocr-priors-fig-2.png
+  width: 1619
+  height: 2161
+  source: DeepSeek-OCR 先验研究 v2 · 图 2 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2601.03714v2#page=7
+  caption: 上图根据页面图像答题，下图直接提供正确的文档文本。DeepSeek-OCR 在后一条件下仍只有 27.7% 的准确率。
+deepseek-r1-fig-2:
+  image: deepseek-r1-fig-2.png
+  width: 1770
+  height: 830
+  source: DeepSeek-R1 v2 · 图 2 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2501.12948v2#page=6
+  caption: 按箭头区分 R1-Zero、冷启动、推理强化学习、拒绝采样与联合优化中的模型和数据流向。
+deepseek-v4-1-flash-fig-3:
+  image: deepseek-v4-1-flash-fig-3.png
+  width: 1770
+  height: 927
+  source: DeepSeek V4.1 Flash · 图 3 · PDF 第 7 页
+  url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf#page=7
+  caption: 左侧因果编码器和右侧解码器分别堆叠，图中的跨层连接标出了历史信息送往解码端的路径。
+deepseek-v4-1-flash-fig-4:
+  image: deepseek-v4-1-flash-fig-4.png
+  width: 1770
+  height: 583
+  source: DeepSeek V4.1 Flash · 图 4 · PDF 第 10 页
+  url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf#page=10
+  caption: 从左到右依次减少当前层自己生成的张量。绿色区域标出沿用其他层的内容，是否仍执行筛选决定这一层还能否改变读取位置。
+deepseek-v4-1-flash-fig-5:
+  image: deepseek-v4-1-flash-fig-5.png
+  width: 1770
+  height: 816
+  source: DeepSeek V4.1 Flash · 图 5 · PDF 第 11 页
+  url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/resolve/main/DeepSeek_V41_Tech_Report.pdf#page=11
+  caption: 后层复用的是候选池还是最终读取位置，决定了索引器还有没有机会修正先前选择。
+deepseekmath-fig-4:
+  image: deepseekmath-fig-4.png
+  width: 1770
+  height: 776
+  source: DeepSeekMath v3 · 图 4 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2402.03300v3#page=13
+  caption: 比较 PPO 的价值模型支路和 GRPO 的同题多样本支路，找出优势估计所用的参照。
+deepstack-fig-2:
+  image: deepstack-fig-2.png
+  width: 1770
+  height: 648
+  source: DeepStack v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2406.04334v1#page=4
+  caption: 图块按位置拆成多组，不同组在不同语言层注入。右侧的变体改变了分组与传递方式。
+demons-in-the-detail-algorithm-1:
+  image: demons-in-the-detail-algorithm-1.png
+  width: 1391
+  height: 392
+  source: Demons in the Detail v2 · 算法 1 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2501.11873v2#page=4
+  caption: 每次梯度累积先把新计数加入缓冲区，再估计各专家所占份额。优化器完成一步后才清空计数。
+demons-in-the-detail-fig-1:
+  image: demons-in-the-detail-fig-1.png
+  width: 1770
+  height: 826
+  source: Demons in the Detail v2 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2501.11873v2#page=2
+  caption: 比较负载统计的批量变化后，观察平均表现、专家负载和不同领域内的路由分工。
+direct-preference-optimization-fig-1:
+  image: direct-preference-optimization-fig-1.png
+  width: 1770
+  height: 385
+  source: DPO v3 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2305.18290v3#page=2
+  caption: 左侧先拟合奖励模型再优化策略，右侧直接用同题的偏好对更新策略。
+direct-preference-optimization-fig-2:
+  image: direct-preference-optimization-fig-2.png
+  width: 1249
+  height: 484
+  source: DPO v3 · 图 2 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2305.18290v3#page=7
+  caption: 左图在相近 KL 下比奖励，右图在相同温度下比相对参考摘要的胜率。虚线对应五成，纵轴不能混用。
+dit-fig-3:
+  image: dit-fig-3.png
+  width: 1770
+  height: 756
+  source: DiT · 图 3 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/ICCV2023/papers/Peebles_Scalable_Diffusion_Models_with_Transformers_ICCV_2023_paper.pdf#page=3
+  caption: 从左往右对照图块输入、时间与类别条件，以及三种把条件送入 Transformer 块的方式。
+domino-fig-3:
+  image: domino-fig-3.png
+  width: 1770
+  height: 861
+  source: Domino v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2605.29707v1#page=5
+  caption: 并行主干一次提出多个位置的候选，右侧轻量链再把前一位置的信息送给下一位置。
+doremi-fig-2:
+  image: doremi-fig-2.png
+  width: 1770
+  height: 976
+  source: DoReMi v4 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2305.10429v4#page=3
+  caption: 代理训练得到的领域配比应用到更大的模型，图中的横向间隔对应达到相同目标分数所需的训练步数。
+dots-scribe-fig-2:
+  image: dots-scribe-fig-2.png
+  width: 1770
+  height: 1146
+  source: dots.scribe v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.37240v1#page=3
+  caption: 音频向量与秒数标记交错送入主干，输出把文字、发言时间和说话人绑定在一起。
+dots-scribe-fig-3:
+  image: dots-scribe-fig-3.png
+  width: 1770
+  height: 1084
+  source: dots.scribe v1 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.37240v1#page=6
+  caption: 一条路线先写对话再合成声音，另一条路线从真实说话片段构造多人会话。交叠时段需要保留各自的发言区间。
+dots-scribe-fig-6:
+  image: dots-scribe-fig-6.png
+  width: 1419
+  height: 506
+  source: dots.scribe v1 · 图 6 · PDF 第 14 页
+  url: https://arxiv.org/pdf/2612.37240v1#page=14
+  caption: 左边是单通道远场会议中的限时转写错误率。中间按说话人数分组，右边同时比较持续重叠召回和说话人分离错误率。
+dual-chunk-attention-fig-2:
+  image: dual-chunk-attention-fig-2.png
+  width: 1770
+  height: 631
+  source: Dual Chunk Attention v2 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2402.17463v2#page=4
+  caption: 三块位置矩阵分别展示同一块、较远历史与边界附近的相对位置分配。
+dual-chunk-attention-fig-4:
+  image: dual-chunk-attention-fig-4.png
+  width: 721
+  height: 288
+  source: Dual Chunk Attention v2 · 图 4 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2402.17463v2#page=9
+  caption: 同一组注意力变体同时做两个测试，左图看困惑度，右图看能否取回指定信息。
+duplex-qwen3-4b-fig-2:
+  image: duplex-qwen3-4b-fig-2.png
+  width: 1770
+  height: 473
+  source: Duplex-Qwen3-4B v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.28729v1#page=3
+  caption: 用户和助手各占一条词元通道，同一时钟允许听与说在相同时间段出现。
+encodec-fig-1:
+  image: encodec-fig-1.png
+  width: 1770
+  height: 770
+  source: EnCodec v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2210.13438v1#page=2
+  caption: 编码器把波形压缩为向量，量化器逐级逼近，再交给解码器合成波形。右侧的判别器和多项损失负责训练监督。
+engram-fig-1:
+  image: engram-fig-1.png
+  width: 1770
+  height: 1062
+  source: Engram v2 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2601.07372v2#page=3
+  caption: 下面的短语决定查表地址。右侧把表中检索到的向量与当前隐藏状态结合，再经门控与卷积注入主干。
+fast-vocabulary-transfer-fig-1:
+  image: fast-vocabulary-transfer-fig-1.png
+  width: 1109
+  height: 407
+  source: Fast Vocabulary Transfer · 图 1 · PDF 第 2 页
+  url: https://aclanthology.org/2022.emnlp-industry.41.pdf#page=2
+  caption: FVT 原论文中的词表迁移流程。新分词器决定需要哪些行，已有语言模型提供初始化的材料。KT 保留旧词表并增补韩语行，原论文研究的是替换词表。
+fewer-truncations-fig-1:
+  image: fewer-truncations-fig-1.png
+  width: 1770
+  height: 634
+  source: Best-fit Packing v2 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2404.10830v2#page=2
+  caption: 对照下方两种装箱方式，看同一颜色的文档是否被切到另一个样本里。
+fill-in-the-middle-fig-10:
+  image: fill-in-the-middle-fig-10.png
+  width: 1047
+  height: 445
+  source: Fill-in-the-Middle v1 · 图 10 · PDF 第 14 页
+  url: https://arxiv.org/pdf/2207.14255v1#page=14
+  caption: 左边是模型实际看到的前缀、后缀和中段。右边把行列换回文档原始顺序。中段在生成时可以利用右侧后缀。
+fill-in-the-middle-fig-2:
+  image: fill-in-the-middle-fig-2.png
+  width: 1770
+  height: 615
+  source: Fill-in-the-Middle v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2207.14255v1#page=4
+  caption: 分别查看自然语言和代码上的中段补全损失，避免用普通续写的结果代替填空表现。
+gated-attention-fig-1:
+  image: gated-attention-fig-1.png
+  width: 1770
+  height: 715
+  source: Gated Attention v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2505.06708v1#page=2
+  caption: 左图标出五处可插入门控的位置。中图比较验证困惑度与 MMLU 分数，右图对照基线和在注意力输出端加门后的训练损失尖峰。
+gated-deltanet-fig-1:
+  image: gated-deltanet-fig-1.png
+  width: 1770
+  height: 947
+  source: Gated DeltaNet v3 · 图 1 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2412.06464v3#page=7
+  caption: 左侧展示混合堆叠，右侧展开单个 Gated DeltaNet 块。遗忘和按预测误差更新在同一个状态转移中发生。
+generalized-knowledge-distillation-algorithm-1:
+  image: generalized-knowledge-distillation-algorithm-1.png
+  width: 1267
+  height: 469
+  source: GKD v3 · 算法 1 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2306.13649v3#page=4
+  caption: 第 5 至 9 行决定这一批由学生生成还是从已有数据取样。第 10 行在所选前缀上用教师分布监督学生。
+generalized-knowledge-distillation-fig-1:
+  image: generalized-knowledge-distillation-fig-1.png
+  width: 1770
+  height: 701
+  source: GKD v3 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/2306.13649v3#page=1
+  caption: 学生容量不同，固定教师轨迹、监督参考答案与学生自行采样带来的收益也不同。
+generalized-knowledge-distillation-fig-7:
+  image: generalized-knowledge-distillation-fig-7.png
+  width: 569
+  height: 350
+  source: GKD v3 · 图 7 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2306.13649v3#page=8
+  caption: 每格都是相对于基线的准确率提升。竖向改变学生生成数据的占比，横向更换分布距离。
+glu-variants-eq-6:
+  image: glu-variants-eq-6.png
+  width: 1770
+  height: 405
+  source: SwiGLU v1 · 式 6 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2002.05202v1#page=2
+  caption: 式（6）并列给出几种乘法前馈层，前两次投影的结果按元素相乘，再由末层投影写回。
+gpt-6-2-cyber-replay:
+  image: gpt-6-2-cyber-replay.png
+  width: 1770
+  height: 354
+  source: GPT-6.2 Cyber 系统卡 · 旧错回放结果表 · PDF 第 8 页
+  url: https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=8
+  caption: 分母改为已知失败记录时，观察各模型的失误复发率。
+gpt-6-2-cyber-warnings:
+  image: gpt-6-2-cyber-warnings.png
+  width: 1770
+  height: 393
+  source: GPT-6.2 Cyber 系统卡 · 警告结果表 · PDF 第 6 页
+  url: https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=6
+  caption: 警告出现后，两组任务分别把停止和继续记为正确。每一列都有自己的分母，只有给定权重才能合并。
+gpt-6-3-astra-fig-19:
+  image: gpt-6-3-astra-fig-19.png
+  width: 1161
+  height: 454
+  source: GPT-6.3 Astra 系统卡 · 图 19 · PDF 第 72 页
+  url: https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf#page=72
+  caption: 左幅是整段回答出现任意事实错误的比例，右幅是用户报告的旧错再次出现的比例。每个点代表一个推理档位，先按横轴对齐响应时间。
+gpt-ada-fig-23:
+  image: gpt-ada-fig-23.png
+  width: 935
+  height: 1339
+  source: GPT-Ada 增补报告 · 图 23 · PDF 第 66 页
+  url: https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf#page=66
+  caption: 横轴为模拟响应时间。上图检查回答中是否存在重大事实错误，下图只查原来的错误是否重现。星号标记给定 24 小时预算的配置。
+gpt-ada-fig-30:
+  image: gpt-ada-fig-30.png
+  width: 1068
+  height: 620
+  source: GPT-Ada 增补报告 · 图 30 · PDF 第 77 页
+  url: https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf#page=77
+  caption: 虚线左侧使用 Codex 开发者提示，右侧省去这段提示。比较同一颜色的柱子，观察漏报或误述障碍的比例。
+gpt-ada-fig-32:
+  image: gpt-ada-fig-32.png
+  width: 1770
+  height: 583
+  source: GPT-Ada 增补报告 · 图 32 · PDF 第 79 页
+  url: https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf#page=79
+  caption: 两组柱子分别统计合规与可控性，题数为 738 和 67。比较前要先核对样本量。
+gpt-ada-fig-33:
+  image: gpt-ada-fig-33.png
+  width: 1770
+  height: 641
+  source: GPT-Ada 增补报告 · 图 33 · PDF 第 80 页
+  url: https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf#page=80
+  caption: 按规范原则拆开定向合规结果。三组柱子分别对应不同模型，不能直接用柱高推断实际失败题数。
+gpt-ada-fig-38:
+  image: gpt-ada-fig-38.png
+  width: 1770
+  height: 1138
+  source: GPT-Ada 增补报告 · 图 38 · PDF 第 86 页
+  url: https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf#page=86
+  caption: 监测样本先通过合规判定。逐项比较训练早期与末期，还需要结合区间判断差异。
+gpt-live-1-2-table-5:
+  image: gpt-live-1-2-table-5.png
+  width: 1770
+  height: 559
+  source: GPT-Live-1.2 系统卡 · 表 5 · PDF 第 9 页
+  url: https://deploymentsafety.openai.com/gpt-live-1-2/gpt-live-1-2.pdf#page=9
+  caption: 仅前端和开放委托使用同一代模型。分项列可以核对总体改善时哪些场景出现回退。
+gpt-live-delegation-fig-3:
+  image: gpt-live-delegation-fig-3.png
+  width: 1770
+  height: 1082
+  source: GPT-Live-1.1 系统卡 · 图 3 · PDF 第 9 页
+  url: https://deploymentsafety.openai.com/gpt-live-1-1/gpt-live-1-1.pdf#page=9
+  caption: 这是 GPT-Live 1.1 的工具受限实验。各柱是不同运行设置下的失败比例。
+gqa-fig-2:
+  image: gqa-fig-2.png
+  width: 1770
+  height: 584
+  source: GQA v3 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2305.13245v3#page=2
+  caption: 蓝色查询头数量不变。从左到右，模型保留的键头和值头逐渐减少，每对键值由更多查询头共用。
+gqa-fig-4:
+  image: gqa-fig-4.png
+  width: 677
+  height: 350
+  source: GQA v3 · 图 4 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2305.13245v3#page=4
+  caption: 这是 T5-Large 转成 MQA 的初始化对比。三种做法的继续训练预算都是 5%，横轴从 54 附近开始。
+gqa-fig-5:
+  image: gqa-fig-5.png
+  width: 686
+  height: 413
+  source: GQA v3 · 图 5 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2305.13245v3#page=4
+  caption: 横轴是转换后继续训练的计算比例。GQA-8 和 MQA 在零点的差别最大，恢复训练后两条曲线逐渐靠近。
+gspo-eq-14:
+  image: gspo-eq-14.png
+  width: 1770
+  height: 198
+  source: GSPO v2 · 式 14 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2507.18071v2#page=4
+  caption: 序列比值作为停止梯度的系数参与前向计算。右边的当前词元概率除以自己的停止梯度副本，数值为一，导数仍来自分子。
+hyper-connections-fig-2:
+  image: hyper-connections-fig-2.png
+  width: 1770
+  height: 419
+  source: Hyper-Connections v3 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2409.19606v3#page=2
+  caption: 单一残差旁路扩展成多条流后，层输入可以从多条路径读取，输出也可以写回不同位置。
+ideogram-4-fig-2:
+  image: ideogram-4-fig-2.png
+  width: 1770
+  height: 694
+  source: Ideogram 4.0 v1 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2612.32393v1#page=2
+  caption: Qwen3-VL-8B 将提示编码后，黑底的 DiT 处理文本和图像词元，Euler 采样器迭代去噪，最后由冻结的 Flux VAE 解码。
+ideogram-4-fig-3:
+  image: ideogram-4-fig-3.png
+  width: 1025
+  height: 709
+  source: Ideogram 4.0 v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.32393v1#page=5
+  caption: 五条轴取值都在 0 至 1 之间。先把空间关系和物体保真拆开，再分别读框对齐、提示遵循和英语文字识别。
+ideogram-4-fig-5:
+  image: ideogram-4-fig-5.png
+  width: 1770
+  height: 1062
+  source: Ideogram 4.0 v1 · 图 5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.32393v1#page=6
+  caption: 设计师在成对盲评中比较九种完整生成流程，横轴是相对偏好 Elo，误差线反映区间。
+imagining-fig-2:
+  image: imagining-fig-2.png
+  width: 1770
+  height: 533
+  source: Imagining v1 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2612.38500v1#page=2
+  caption: 同一台秤的数值与提示音按秒对齐，每一步对应等待或报数。
+inoculation-prompting-high:
+  image: inoculation-prompting-high.png
+  width: 1752
+  height: 796
+  source: Anthropic · 高频失误实验
+  url: https://alignment.anthropic.com/training/removing-inoculation-prompting/
+  caption: 左图保留训练时的提示。中图和右图撤掉提示，分别检查留出任务中的投机和分布外的危险回答。
+inoculation-prompting-low:
+  image: inoculation-prompting-low.png
+  width: 1752
+  height: 856
+  source: Anthropic · 接近生产条件的训练
+  url: https://alignment.anthropic.com/training/removing-inoculation-prompting/
+  caption: 换成较少出现投机行为的训练环境，再比较有无提示。先看纵轴的量级，再判断能检测多大的变化。
+inoculation-prompting-setup:
+  image: inoculation-prompting-setup.png
+  width: 1752
+  height: 1650
+  source: Anthropic · 训练与部署中的提示对照
+  url: https://alignment.anthropic.com/training/removing-inoculation-prompting/
+  caption: 每行左边保留训练提示，右边撤掉提示。两行的训练环境不同，横向先看同一项任务。
+kimi-k2-5-eq-2:
+  image: kimi-k2-5-eq-2.png
+  width: 1350
+  height: 112
+  source: Kimi K2.5 v2 · 式 2 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=9
+  caption: 预算阶段同时检查当前题的平均奖励和输出长度。另一个阶段沿用原任务奖励。
+kimi-k2-5-fig-10:
+  image: kimi-k2-5-fig-10.png
+  width: 1770
+  height: 779
+  source: Kimi K2.5 v2 · 图 10 · PDF 第 24 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=24
+  caption: 从任务调度到环境交互，再到推理和训练服务。上方回路允许一个任务在执行过程中派生新的调用。
+kimi-k2-5-fig-2:
+  image: kimi-k2-5-fig-2.png
+  width: 1770
+  height: 1059
+  source: Kimi K2.5 v2 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=4
+  caption: 不含图像示范的监督微调结束后，沿横轴观察视觉强化学习计算量增加时四个任务的变化。
+kimi-k2-5-fig-3:
+  image: kimi-k2-5-fig-3.png
+  width: 1770
+  height: 986
+  source: Kimi K2.5 v2 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=5
+  caption: 最上方是持续分配工作的协调者，各分支能同时执行，最慢的一支决定本轮等待时间。
+kimi-k2-5-fig-4:
+  image: kimi-k2-5-fig-4.png
+  width: 1770
+  height: 528
+  source: Kimi K2.5 v2 · 图 4 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=6
+  caption: 同时看左边的奖励和右边的并行调用量。更多调用只有在任务完成质量也改善时才值得付出代价。
+kimi-k2-5-fig-5:
+  image: kimi-k2-5-fig-5.png
+  width: 1770
+  height: 1031
+  source: Kimi K2.5 v2 · 图 5 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=10
+  caption: 对照答题成绩和输出长度两组雷达图，缩短回答在不同任务上产生了不同代价。
+kimi-k2-5-fig-8:
+  image: kimi-k2-5-fig-8.png
+  width: 1770
+  height: 1041
+  source: Kimi K2.5 v2 · 图 8 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=15
+  caption: 横轴给出目标 Item-F1，纵轴给出相对执行时间。在同一横坐标分别读红方块和蓝圆点，才能比较两种方案达到相同目标的耗时。
+kimi-k2-5-table-3:
+  image: kimi-k2-5-table-3.png
+  width: 1770
+  height: 550
+  source: Kimi K2.5 v2 · 表 3 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2602.02276v2#page=7
+  caption: 三个预训练阶段里，更新的组件、输入长度和数据组成同时变化。
+kimi-k3-2-flash-chartography:
+  image: kimi-k3-2-flash-chartography.png
+  width: 2668
+  height: 844
+  source: Kimi K3.2 Flash · 官方成绩原表节选
+  url: https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/78da8baa-7297-4fb5-8e6d-21dfb575e774.webp
+  caption: 左起依次是 Kimi K3.2 Flash、DeepSeek V4.1 Flash 1214、MiniMax M4、GPT 6.2 Sol 和 Claude Opus 5.5。上半部分标注 Python，下半部分是常规设置。
+kimi-k3-fig-2:
+  image: kimi-k3-fig-2.png
+  width: 1770
+  height: 1667
+  source: Kimi K3 v2 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2607.24653v2#page=3
+  caption: 左侧展示稀疏注意力和专家分支，右侧展开主干中不同模块的连接与残差路径。
+kimi-k3-fig-3:
+  image: kimi-k3-fig-3.png
+  width: 1770
+  height: 630
+  source: Kimi K3 v2 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2607.24653v2#page=5
+  caption: 左图展示衰减的下界，右图比较分块计算时需要更高精度的对角区域。
+kimi-k3-fig-4:
+  image: kimi-k3-fig-4.png
+  width: 1770
+  height: 501
+  source: Kimi K3 v2 · 图 4 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2607.24653v2#page=7
+  caption: 并排看三种前馈变体中门分支和上投影分支的表达式。曲线中的负半轴给出了它们筛选负输入的区别。
+kimi-k3-fig-5:
+  image: kimi-k3-fig-5.png
+  width: 1770
+  height: 508
+  source: Kimi K3 v2 · 图 5 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2607.24653v2#page=8
+  caption: 从未平衡的分派开始，按专家分别校准路由分数，再检查调整后各专家收到的词元数。
+kimi-k3-fig-6:
+  image: kimi-k3-fig-6.png
+  width: 1770
+  height: 732
+  source: Kimi K3 v2 · 图 6 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2607.24653v2#page=9
+  caption: 对照视觉塔两种训练设置的梯度范数，尤其注意右侧局部放大图中的尖峰。
+kimi-k3-fig-7:
+  image: kimi-k3-fig-7.png
+  width: 1770
+  height: 1435
+  source: Kimi K3 v2 · 图 7 · PDF 第 11 页
+  url: https://arxiv.org/pdf/2607.24653v2#page=11
+  caption: 将两条拟合曲线放在同一纵坐标上读。达到相同损失时横向相差的训练计算量，与单次推理耗时是两件事。
+kimi-vl-fig-3:
+  image: kimi-vl-fig-3.png
+  width: 1770
+  height: 1336
+  source: Kimi-VL v3 · 图 3 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2504.07491v3#page=3
+  caption: 多种宽高比的图像经过 MoonViT 和投影层后，与文字一起进入混合专家主干。
+kimi-vl-fig-4:
+  image: kimi-vl-fig-4.png
+  width: 1770
+  height: 295
+  source: Kimi-VL v3 · 图 4 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2504.07491v3#page=4
+  caption: 先看语言主干单独预训练，再看多模态联合预训练、收尾与扩展上下文。图中的 4.4T 只覆盖后三段。
+kimi-vl-fig-5:
+  image: kimi-vl-fig-5.png
+  width: 1770
+  height: 286
+  source: Kimi-VL v3 · 图 5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2504.07491v3#page=6
+  caption: 从联合微调到长思维链微调，再转入强化学习。图中标出的推理训练阶段只适用于相应版本。
+learning-dynamics-llm-finetuning-fig-1:
+  image: learning-dynamics-llm-finetuning-fig-1.png
+  width: 1770
+  height: 638
+  source: 微调学习动力学 · 图 1 · PDF 第 3 页
+  url: https://proceedings.iclr.cc/paper_files/paper/2025/file/afe1aa79e5eea7955f553c61a307273e-Paper-Conference.pdf#page=3
+  caption: 同一训练样本的梯度可以影响其他词元。沿着单步更新与累积影响读图，区分局部效应和长期变化。
+learning-dynamics-llm-finetuning-fig-4:
+  image: learning-dynamics-llm-finetuning-fig-4.png
+  width: 1279
+  height: 276
+  source: 微调学习动力学 · 图 4 · PDF 第 9 页
+  url: https://proceedings.iclr.cc/paper_files/paper/2025/file/afe1aa79e5eea7955f553c61a307273e-Paper-Conference.pdf#page=9
+  caption: 前几幅追踪首选、被拒和改写答案的概率。最后一格的黑线逐位置选择最高概率的词元，前缀固定为首选答案。
+learning-dynamics-llm-finetuning-fig-5:
+  image: learning-dynamics-llm-finetuning-fig-5.png
+  width: 1770
+  height: 373
+  source: 微调学习动力学 · 图 5 · PDF 第 10 页
+  url: https://proceedings.iclr.cc/paper_files/paper/2025/file/afe1aa79e5eea7955f553c61a307273e-Paper-Conference.pdf#page=10
+  caption: 对照仅学首选与同时学两类回答的轨迹，观察进入 DPO 后各类回答的概率变化。
+lightning-attention-2-fig-2:
+  image: lightning-attention-2-fig-2.png
+  width: 1770
+  height: 1514
+  source: Lightning Attention-2 v2 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2401.04658v2#page=4
+  caption: 块内按局部矩阵计算，块间用递推状态带入前文。输出端把两路结果相加。
+livoice-simul-fig-2:
+  image: livoice-simul-fig-2.png
+  width: 1770
+  height: 1089
+  source: LIVoice-Simul v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.26159v1#page=5
+  caption: 原语音自下而上进入流式编码器和 Thinker，已提交的译文经双路门控送给 Talker。右侧的参考语音来自同一段音频，与标有 WAIT 和 FILL 的控制路径分开。
+livoice-simul-fig-3:
+  image: livoice-simul-fig-3.png
+  width: 1770
+  height: 648
+  source: LIVoice-Simul v1 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.26159v1#page=6
+  caption: 同一份音频先切分、转写和翻译，得到语音到译文的训练对。再用跨语言合成和 25 Hz 分词器加入目标语音单元，得到训练三元组。
+livoice-simul-fig-6:
+  image: livoice-simul-fig-6.png
+  width: 1770
+  height: 764
+  source: LIVoice-Simul v1 · 图 6 · PDF 第 17 页
+  url: https://arxiv.org/pdf/2612.26159v1#page=17
+  caption: 输入块逐步放大时，分别比较每个翻译方向的播放间隙，避免把开口前的等待计入其中。
+livoice-simul-fig-7:
+  image: livoice-simul-fig-7.png
+  width: 1770
+  height: 612
+  source: LIVoice-Simul v1 · 图 7 · PDF 第 17 页
+  url: https://arxiv.org/pdf/2612.26159v1#page=17
+  caption: 改变读写策略后，同时核对翻译质量与首次出声时间。
+livoice-simul-gap-definition:
+  image: livoice-simul-gap-definition.png
+  width: 646
+  height: 122
+  source: LIVoice-Simul v1 · GAP 定义 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2612.26159v1#page=10
+  caption: 分子汇总超过相应边界容许时间的静音，分母合并有效句子的非空白字符数。最后统一乘以 100。
+llava-onevision-2-5-fig-2:
+  image: llava-onevision-2-5-fig-2.png
+  width: 1770
+  height: 1149
+  source: LLaVA-OneVision-2.5 v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.38897v1#page=5
+  caption: APC 先在时间段之间分配画布，再在每个空间位置保留变化峰值，最后把图块放回网格。
+llava-onevision-2-5-fig-3:
+  image: llava-onevision-2-5-fig-3.png
+  width: 1770
+  height: 865
+  source: LLaVA-OneVision-2.5 v1 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.38897v1#page=6
+  caption: 同一段视频在离线与在线训练中对应不同的观察范围和应答时刻。
+llava-onevision-2-5-fig-4:
+  image: llava-onevision-2-5-fig-4.png
+  width: 1770
+  height: 653
+  source: LLaVA-OneVision-2.5 v1 · 图 4 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2612.38897v1#page=8
+  caption: 主序列继续接收新帧，回复从触发时刻分叉，直到生成结束才写回。
+llava-onevision-2-5-fig-6:
+  image: llava-onevision-2-5-fig-6.png
+  width: 1770
+  height: 1108
+  source: LLaVA-OneVision-2.5 v1 · 图 6 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2612.38897v1#page=13
+  caption: 同一检查点只更换视觉输入策略。横轴保留训练进度，可以区分输入切换本身和后续训练带来的差异。
+llava-onevision-2-5-fig-7:
+  image: llava-onevision-2-5-fig-7.png
+  width: 1770
+  height: 677
+  source: LLaVA-OneVision-2.5 v1 · 图 7 · PDF 第 14 页
+  url: https://arxiv.org/pdf/2612.38897v1#page=14
+  caption: 树叶和手势竞争同一份预算，框选位置展示两种策略分别保留了哪些时刻。
+llava-onevision-2-5-fig-8:
+  image: llava-onevision-2-5-fig-8.png
+  width: 1770
+  height: 628
+  source: LLaVA-OneVision-2.5 v1 · 图 8 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2612.38897v1#page=15
+  caption: 左图固定帧率，比较回答变长时最大的画面延迟。右图固定回答长度，统计输入加速后每次回复有多少帧迟到。
+location-aware-attention-fig-1:
+  image: location-aware-attention-fig-1.png
+  width: 1668
+  height: 948
+  source: 位置感知注意力 · 图 1 · PDF 第 3 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2015/file/1068c6e4c8051cfd4e9ea8072e3189e2-Paper.pdf#page=3
+  caption: 关注从输入序列各位置连向同一解码步的箭头。解码器更新状态时可以重新分配这一组权重。
+location-aware-attention-fig-3:
+  image: location-aware-attention-fig-3.png
+  width: 1770
+  height: 461
+  source: 位置感知注意力 · 图 3 · PDF 第 6 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2015/file/1068c6e4c8051cfd4e9ea8072e3189e2-Paper.pdf#page=6
+  caption: 对齐路径随解码步向前移动，重复音素在不同位置也可能得到不同的权重。
+location-aware-attention-fig-4:
+  image: location-aware-attention-fig-4.png
+  width: 1770
+  height: 644
+  source: 位置感知注意力 · 图 4 · PDF 第 7 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2015/file/1068c6e4c8051cfd4e9ea8072e3189e2-Paper.pdf#page=7
+  caption: 同一套模型在更长拼接语音上的强制对齐表现，横向比较不同窗口。
+location-aware-attention-fig-5:
+  image: location-aware-attention-fig-5.png
+  width: 1202
+  height: 363
+  source: 位置感知注意力 · 图 5 · PDF 第 8 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2015/file/1068c6e4c8051cfd4e9ea8072e3189e2-Paper.pdf#page=8
+  caption: 自由解码时模型要把自己的输出送回下一步。三幅图依次比较纯内容、卷积和加平滑的注意力，横轴为拼接句数。
+locore-fig-1:
+  image: locore-fig-1.png
+  width: 1575
+  height: 587
+  source: LoCoRE · 图 1 · PDF 第 2 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Xiao_LOCORE_Image_Re-ranking_with_Long-Context_Sequence_Modeling_CVPR_2025_paper.pdf#page=2
+  caption: 前两组单独将查询和候选比较。右侧让两个候选同时进入序列，观察局部线索如何帮助另一个视角的图片重新排序。
+locore-fig-2:
+  image: locore-fig-2.png
+  width: 1770
+  height: 674
+  source: LoCoRE · 图 2 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Xiao_LOCORE_Image_Re-ranking_with_Long-Context_Sequence_Modeling_CVPR_2025_paper.pdf#page=3
+  caption: 查询图像与多个候选的局部特征进入同一序列，输出端按候选位置给出匹配分数。
+locore-fig-3:
+  image: locore-fig-3.png
+  width: 643
+  height: 760
+  source: LoCoRE · 图 3 · PDF 第 4 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Xiao_LOCORE_Image_Re-ranking_with_Long-Context_Sequence_Modeling_CVPR_2025_paper.pdf#page=4
+  caption: 蓝色查询和分隔符可以连接整条序列。普通局部描述符只能直接读取附近位置与全局位置，白色格子表示受限连接。
+locore-fig-4:
+  image: locore-fig-4.png
+  width: 763
+  height: 442
+  source: LoCoRE · 图 4 · PDF 第 5 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Xiao_LOCORE_Image_Re-ranking_with_Long-Context_Sequence_Modeling_CVPR_2025_paper.pdf#page=5
+  caption: 蓝色表示当前重排窗口，金色表示排好后的结果。窗口从后向前移动，重叠部分允许尾部候选继续前移。
+lost-in-conversation-fig-2:
+  image: lost-in-conversation-fig-2.png
+  width: 1770
+  height: 529
+  source: Lost in Conversation · 图 2 · PDF 第 3 页
+  url: https://proceedings.iclr.cc/paper_files/paper/2026/file/59f6421e64707225fdf5b28840679a07-Paper-Conference.pdf#page=3
+  caption: 用户模拟器按轮释放要求，助手只能使用当前已经给出的信息，最终交给独立评分环节。
+matryoshka-representation-learning-fig-1:
+  image: matryoshka-representation-learning-fig-1.png
+  width: 1763
+  height: 1035
+  source: Matryoshka Representation Learning v4 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2205.13147v4#page=2
+  caption: 同一个表示向量的多个前缀分别接受分类监督，短向量直接复用长向量的起始维度。
+mergemix-fig-2:
+  image: mergemix-fig-2.png
+  width: 1770
+  height: 1020
+  source: MergeMix v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2601.17858v1#page=5
+  caption: 每个候选配方都有合并预测与真实训练结果，点偏离对角线时，两种排序给出的选择可能不同。
+metric-similarity-analysis-fig-1:
+  image: metric-similarity-analysis-fig-1.png
+  width: 1611
+  height: 626
+  source: Metric Similarity Analysis v2 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2603.28764v2#page=2
+  caption: 在表示坐标中看到的差别与沿数据流形测得的差别来自不同几何量。
+metric-similarity-analysis-fig-5:
+  image: metric-similarity-analysis-fig-5.png
+  width: 1192
+  height: 338
+  source: Metric Similarity Analysis v2 · 图 5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2603.28764v2#page=6
+  caption: 从左到右对照分类目标、表示的主成分投影、输入局部几何和跨组相似度。相近的点云轮廓仍能对应不同的局部变形。
+metric-similarity-analysis-fig-6:
+  image: metric-similarity-analysis-fig-6.png
+  width: 686
+  height: 466
+  source: Metric Similarity Analysis v2 · 图 6 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2603.28764v2#page=7
+  caption: 左上按训练机制、类别数和随机种子排列不同的网络，左下对照 RSA、CKA 和 CCA。右下的横轴是两个模型共有的超参数数量。
+mflashkv-fig-6:
+  image: mflashkv-fig-6.png
+  width: 1770
+  height: 502
+  source: MFlashKV v1 · 图 6 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2612.09588v1#page=10
+  caption: 从服务 GPU 沿着请求路径走向远端存储池，区分索引、传输与注意力实际读取的时间。
+midm-k-3-pro-fig-1:
+  image: midm-k-3-pro-fig-1.png
+  width: 1770
+  height: 636
+  source: Mi:dm K 3.0 Pro v1 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.37199v1#page=3
+  caption: 左侧比较同一批文本的切分长度，右侧换成硬件上的字符吞吐。
+midm-k-3-pro-fig-3:
+  image: midm-k-3-pro-fig-3.png
+  width: 1770
+  height: 495
+  source: Mi:dm K 3.0 Pro v1 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.37199v1#page=4
+  caption: 前两列给出初步试验与第一轮持续预训练的变化，右列比较第二轮不同混合对各项成绩的影响。
+midm-k-3-pro-fig-4:
+  image: midm-k-3-pro-fig-4.png
+  width: 1770
+  height: 987
+  source: Mi:dm K 3.0 Pro v1 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.37199v1#page=5
+  caption: 各列显示连续预训练与扩展上下文过程中不同数据的比例。同一颜色的份额变化不能直接当作训练词元绝对量的变化。
+minference-fig-4:
+  image: minference-fig-4.png
+  width: 1770
+  height: 484
+  source: MInference v2 · 图 4 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2407.02490v2#page=4
+  caption: 不同注意力头的非零区域集中在不同位置，预填充阶段根据各自模式选择近似计算路径。
+minimax-01-fig-3:
+  image: minimax-01-fig-3.png
+  width: 1770
+  height: 2090
+  source: MiniMax-01 v1 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2501.08313v1#page=4
+  caption: 左侧是注意力与专家模块的堆叠，右上展开按词元选择的路由，右下展示注意力的计算。
+minimax-01-fig-5:
+  image: minimax-01-fig-5.png
+  width: 1770
+  height: 693
+  source: MiniMax-01 v1 · 图 5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2501.08313v1#page=6
+  caption: 两种注意力的乘法结合顺序不同，决定历史增长时需要保留哪些中间量。
+minimax-code-fig-10:
+  image: minimax-code-fig-10.png
+  width: 1770
+  height: 1158
+  source: MiniMax Code v1 · 图 10 · PDF 第 14 页
+  url: https://arxiv.org/pdf/2612.13801v1#page=14
+  caption: 固定 M4 后逐项改变检索方式，同时查看任务通过率的变化和词元消耗比。
+minimax-code-fig-3:
+  image: minimax-code-fig-3.png
+  width: 1770
+  height: 1537
+  source: MiniMax Code v1 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.13801v1#page=6
+  caption: 蓝、橙、绿三层分别控制单次调用带入多少词元、协作需要几轮和后续任务可以复用哪些成果。右侧箭头给出三者之间的反馈。
+minimax-m1-eq-4-5:
+  image: minimax-m1-eq-4-5.png
+  width: 1426
+  height: 353
+  source: MiniMax-M1 v1 · 式 4–5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2506.13585v1#page=6
+  caption: 式（5）先对重要性权重限幅，式（4）中的 sg 截断这项的梯度。沿对数概率那一项仍能更新采样到的动作。
+minimax-m1-fig-2:
+  image: minimax-m1-fig-2.png
+  width: 1770
+  height: 1431
+  source: MiniMax-M1 v1 · 图 2 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2506.13585v1#page=6
+  caption: 固定模型与题集，横向比较 GRPO、DAPO 与 CISPO 达到相近成绩所需的更新步数。
+minimax-m1-fig-3:
+  image: minimax-m1-fig-3.png
+  width: 1770
+  height: 737
+  source: MiniMax-M1 v1 · 图 3 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2506.13585v1#page=8
+  caption: 左右两图比较修正前后训练端和推理端给相同词元的概率。偏离对角线的散点会影响策略比值的估计。
+minimax-m1-fig-4:
+  image: minimax-m1-fig-4.png
+  width: 1770
+  height: 586
+  source: MiniMax-M1 v1 · 图 4 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2506.13585v1#page=15
+  caption: 每个面板把得分和生成长度放在两条纵轴上。应先认清各自刻度，再看一次放宽长度预算后，两条线是否同步改变。
+minimax-m4-eq-28-29:
+  image: minimax-m4-eq-28-29.png
+  width: 1432
+  height: 466
+  source: MiniMax M4 v1 · 式 28–29 · PDF 第 37 页
+  url: https://arxiv.org/pdf/2612.11484v1#page=37
+  caption: 先在同一档位内分别求长度和轮数的分位数，再对超过各自基线的部分计费。方括号下标“+”把负差截成零，外层的最小值限制总扣分。
+minimax-m4-fig-11:
+  image: minimax-m4-fig-11.png
+  width: 1770
+  height: 464
+  source: MiniMax M4 v1 · 图 11 · PDF 第 21 页
+  url: https://arxiv.org/pdf/2612.11484v1#page=21
+  caption: 索引与取数的位置相对计算提前。比较上下两条时间线，看哪些等待能被前一层的计算覆盖。
+minimax-m4-fig-19:
+  image: minimax-m4-fig-19.png
+  width: 1510
+  height: 445
+  source: MiniMax M4 v1 · 图 19 · PDF 第 43 页
+  url: https://arxiv.org/pdf/2612.11484v1#page=43
+  caption: 红线按阶段延长轨迹，灰线从一开始就跑全长。竖虚线是延长节点，水平点划线给出各领域教师的成绩。
+minimax-m4-fig-2:
+  image: minimax-m4-fig-2.png
+  width: 1770
+  height: 664
+  source: MiniMax M4 v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.11484v1#page=4
+  caption: 左侧的领域策略先分别学习，中间由学生在自己的轨迹上接收监督，右侧再扩展联合训练。
+minimax-m4-fig-3:
+  image: minimax-m4-fig-3.png
+  width: 1770
+  height: 1175
+  source: MiniMax M4 v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.11484v1#page=5
+  caption: 从输入嵌入往上追踪，每一层如何选择历史位置、怎样接入专家，都和后训练中的教师分工不同。
+minimax-m4-fig-4:
+  image: minimax-m4-fig-4.png
+  width: 1770
+  height: 820
+  source: MiniMax M4 v1 · 图 4 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2612.11484v1#page=7
+  caption: 逐帧分块后，图像和视频汇入共同的编码与合并路径。下方展开位置编码和跨帧注意力。
+minimax-m4-horizon:
+  image: minimax-m4-horizon.webp
+  width: 4400
+  height: 1700
+  source: MiniMax M4 · 分阶段扩展轨迹
+  url: https://www.minimax.io/blog/m4-rl-mopd
+  caption: 从起点就训练全长轨迹时，学生很快会进入教师很少经历的状态。右图展示先短后长的设计假设。
+minimax-m4-length-gap:
+  image: minimax-m4-length-gap.webp
+  width: 4400
+  height: 2250
+  source: MiniMax M4 · 按上下文位置统计的师生差距
+  url: https://www.minimax.io/blog/m4-rl-mopd
+  caption: 同一条轨迹的前段与后段贡献不同，比较两条虚线前先确认平均涵盖的是哪些位置。
+minimax-m4-momentum:
+  image: minimax-m4-momentum.webp
+  width: 4521
+  height: 2195
+  source: MiniMax M4 · 蒸馏过程中的动量
+  url: https://www.minimax.io/blog/m4-rl-mopd
+  caption: 三条曲线使用不同的 Muon 动量。观察差距变化的最低点，以及各自恢复到相近水平需要的更新步数。
+minimax-m4-regions:
+  image: minimax-m4-regions.webp
+  width: 4400
+  height: 3200
+  source: MiniMax M4 · 分区统计与总体平均
+  url: https://www.minimax.io/blog/m4-rl-mopd
+  caption: 上图同时显示各区域和整体的变化，下图给出各类词元所占的比例。权重移动时，总体趋势可能与每个分项相反。
+minimax-m4-turns:
+  image: minimax-m4-turns.webp
+  width: 5984
+  height: 2977
+  source: MiniMax M4 · 轮次与长度联合惩罚
+  url: https://www.minimax.io/blog/m4-rl-mopd
+  caption: 上排同时观察奖励、工具交互轮数和总长度。左下是单轮长度，另两格才是在不同执行框架下比较任务分数。
+molmo-and-pixmo-fig-2:
+  image: molmo-and-pixmo-fig-2.png
+  width: 1770
+  height: 1502
+  source: Molmo · 图 2 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Deitke_Molmo_and_PixMo_Open_Weights_and_Open_Data_for_State-of-the-Art_CVPR_2025_paper.pdf#page=3
+  caption: 不同视图经视觉编码与连接层汇入语言模型，指点坐标与回答在同一序列里输出。
+molmo-and-pixmo-fig-3:
+  image: molmo-and-pixmo-fig-3.png
+  width: 1740
+  height: 933
+  source: Molmo · 图 3 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Deitke_Molmo_and_PixMo_Open_Weights_and_Open_Data_for_State-of-the-Art_CVPR_2025_paper.pdf#page=3
+  caption: 相邻裁图留出重叠后，边缘物体能出现在两个视图里。
+multi-token-prediction-fig-2:
+  image: multi-token-prediction-fig-2.png
+  width: 1770
+  height: 984
+  source: Multi-Token Prediction v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2404.19737v1#page=3
+  caption: 共享主干只算一次，多个预测头按位置分别执行前向与反向，把梯度汇回同一隐藏状态。
+muon-algorithm-1:
+  image: muon-algorithm-1.png
+  width: 1492
+  height: 622
+  source: Muon v1 · 算法 1 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2502.16982v1#page=5
+  caption: 蓝字部分把分散在不同设备的梯度合并成完整矩阵，变换之后只保留本地需要的更新分片。
+muon-fig-2:
+  image: muon-fig-2.png
+  width: 1770
+  height: 899
+  source: Muon v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2502.16982v1#page=4
+  caption: 绿色是 AdamW，红色和蓝色分别是无权重衰减和有权重衰减的 Muon。红线前期更低，蓝线后期反超，结论取决于停止训练的时点。
+native-sparse-attention-fig-2:
+  image: native-sparse-attention-fig-2.png
+  width: 1770
+  height: 533
+  source: Native Sparse Attention v2 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2502.11089v2#page=3
+  caption: 压缩、选择和滑动窗口分支并行读取历史。右边的方格分别画出它们在时间轴上能看到的范围。
+navit-fig-2:
+  image: navit-fig-2.png
+  width: 1770
+  height: 1259
+  source: NaViT v1 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2307.06304v1#page=2
+  caption: 从底部可变形状的图像向上看，展平后的图块共享序列空间，注意力与池化仍需保持图像边界。
+nemotron-cascade-fig-2:
+  image: nemotron-cascade-fig-2.png
+  width: 1770
+  height: 586
+  source: Nemotron-Cascade v2 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2512.13607v2#page=5
+  caption: 数学、代码与软件工程的强化学习按阶段推进。比较每个箭头前后的检查点，能看到旧能力是否保留。
+nitrogen-fig-1:
+  image: nitrogen-fig-1.png
+  width: 1770
+  height: 780
+  source: NitroGen · 图 1 · PDF 第 2 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Magne_NitroGen_An_Open_Foundation_Model_for_Generalist_Gaming_Agents_CVPR_2026_paper.pdf#page=2
+  caption: 左侧把不同游戏接入相同接口，中间的策略根据画面生成动作，右侧是提供示范的数据来源。
+nitrogen-fig-2:
+  image: nitrogen-fig-2.png
+  width: 1770
+  height: 1362
+  source: NitroGen · 图 2 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Magne_NitroGen_An_Open_Foundation_Model_for_Generalist_Gaming_Agents_CVPR_2026_paper.pdf#page=3
+  caption: 从视频中定位手柄叠层，恢复操作时间线，并检查动作和画面的对齐。
+nitrogen-fig-6:
+  image: nitrogen-fig-6.png
+  width: 704
+  height: 410
+  source: NitroGen · 图 6 · PDF 第 7 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Magne_NitroGen_An_Open_Foundation_Model_for_Generalist_Gaming_Agents_CVPR_2026_paper.pdf#page=7
+  caption: 虚线表示继续用原有行为克隆数据微调，折线表示把策略自己的成功轨迹加回训练。这里反复挑战同一位首领。
+o-voxel-fig-2:
+  image: o-voxel-fig-2.png
+  width: 1770
+  height: 360
+  source: O-Voxel · 图 2 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Xiang_Native_and_Compact_Structured_Latents_for_3D_Generation_CVPR_2026_paper.pdf#page=3
+  caption: 三维资产先转换为稀疏体素表示，经过变分自编码器压缩后，生成模型在结构化潜空间里学习。
+o-voxel-fig-3:
+  image: o-voxel-fig-3.png
+  width: 1770
+  height: 1733
+  source: O-Voxel · 图 3 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2026/papers/Xiang_Native_and_Compact_Structured_Latents_for_3D_Generation_CVPR_2026_paper.pdf#page=3
+  caption: 观察格内顶点、穿越网格边的表面以及相邻格如何连成面，几何与材质各有存放位置。
+omniecho-fig-2:
+  image: omniecho-fig-2.png
+  width: 1159
+  height: 434
+  source: OmniEcho v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2609.23407v1#page=4
+  caption: OmniEchoBench-QA 的 2,972 道题覆盖 197 个场景，包括按声音判断方向、运动和从俯视图定位。
+online-merging-optimizers-fig-1:
+  image: online-merging-optimizers-fig-1.png
+  width: 1770
+  height: 547
+  source: Online Merging Optimizers v1 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2405.17931v1#page=3
+  caption: 训练迭代中，策略更新与参数合并在不同位置发生。先辨认参与合并的是哪些权重，再考虑更新方向。
+openai-sound-table-1:
+  image: openai-sound-table-1.png
+  width: 1770
+  height: 659
+  source: OpenAI Sound · 表 1 · PDF 第 4 页
+  url: https://deploymentsafety.openai.com/sound/sound.pdf#page=4
+  caption: 输入检查、输出检查和两者并集按同一类评测请求统计。
+pix2struct-fig-2:
+  image: pix2struct-fig-2.png
+  width: 1770
+  height: 406
+  source: Pix2Struct · 图 2 · PDF 第 3 页
+  url: https://proceedings.mlr.press/v202/lee23g/lee23g.pdf#page=3
+  caption: 左侧按原始宽高比分配图块，右侧把不同画布固定到同一输入规格。
+pix2struct-fig-3:
+  image: pix2struct-fig-3.png
+  width: 1770
+  height: 352
+  source: Pix2Struct · 图 3 · PDF 第 4 页
+  url: https://proceedings.mlr.press/v202/lee23g/lee23g.pdf#page=4
+  caption: 从网页节点到目标文本，比较解析前后哪些标记和结构被保留。
+polar-express-fig-2:
+  image: polar-express-fig-2.png
+  width: 1770
+  height: 543
+  source: Polar Express · 图 2 · PDF 第 5 页
+  url: https://proceedings.iclr.cc/paper_files/paper/2026/file/df88b275bef31ac96c85f0c4013734fc-Paper-Conference.pdf#page=5
+  caption: 逐次收紧奇异值所在区间，三个子图给出对应的多项式以及被映射的区间。
+programbench-fig-2:
+  image: programbench-fig-2.png
+  width: 1770
+  height: 349
+  source: ProgramBench v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2605.03546v1#page=3
+  caption: 从已有仓库到可执行参照物和隐藏测试，任务构造阶段决定模型能直接看到哪些信息。
+qwen-audio-3-1-asr-fig-3:
+  image: qwen-audio-3-1-asr-fig-3.png
+  width: 1770
+  height: 999
+  source: Qwen-Audio-3.1-ASR v1 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2610.28711v1#page=4
+  caption: 上方是多种任务与解码约束，下方示意音频和条件信息怎样进入共享模型。
+qwen-audio-3-1-asr-fig-5:
+  image: qwen-audio-3-1-asr-fig-5.png
+  width: 1770
+  height: 648
+  source: Qwen-Audio-3.1-ASR v1 · 图 5 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2610.28711v1#page=10
+  caption: 左边拆开不同输出词元在损失中的占比，右边展示说话人标记的重新加权。
+qwen-audio-3-1-asr-fig-6:
+  image: qwen-audio-3-1-asr-fig-6.png
+  width: 1770
+  height: 598
+  source: Qwen-Audio-3.1-ASR v1 · 图 6 · PDF 第 11 页
+  url: https://arxiv.org/pdf/2610.28711v1#page=11
+  caption: 将连续时间映射到声学帧，再检查训练和推理使用的时间网格是否一致。
+qwen-audio-3-1-asr-fig-7:
+  image: qwen-audio-3-1-asr-fig-7.png
+  width: 1770
+  height: 577
+  source: Qwen-Audio-3.1-ASR v1 · 图 7 · PDF 第 12 页
+  url: https://arxiv.org/pdf/2610.28711v1#page=12
+  caption: 从任务输入出发，沿采样与按任务给分的路径读到下方的策略更新。各步骤通过异步调度衔接。
+qwen-audio-3-1-asr-fig-8:
+  image: qwen-audio-3-1-asr-fig-8.png
+  width: 1770
+  height: 907
+  source: Qwen-Audio-3.1-ASR v1 · 图 8 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2610.28711v1#page=13
+  caption: 同一条学生轨迹可以交给不同专长的教师评分。看清输入给谁、分数在哪一步汇合，才能区分多教师蒸馏与混合训练数据。
+qwen-audio-3-1-captioner-fig-3:
+  image: qwen-audio-3-1-captioner-fig-3.png
+  width: 1770
+  height: 694
+  source: Qwen-Audio-3.1-Captioner v1 · 图 3 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.14740v1#page=3
+  caption: 各时间段的描述字段和全局总结分开组织，局部标签不能自动覆盖整段音频。
+qwen-audio-3-1-captioner-fig-4:
+  image: qwen-audio-3-1-captioner-fig-4.png
+  width: 1770
+  height: 1140
+  source: Qwen-Audio-3.1-Captioner v1 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.14740v1#page=5
+  caption: 音频分窗后同时生成局部描述和全局摘要，下一窗可以使用前面保留的文字状态。
+qwen-audio-3-1-captioner-fig-5:
+  image: qwen-audio-3-1-captioner-fig-5.png
+  width: 1770
+  height: 768
+  source: Qwen-Audio-3.1-Captioner v1 · 图 5 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2612.14740v1#page=8
+  caption: 对照说话人重叠和声效覆盖两个例子。参考事件与输出时间段怎样匹配，会直接改变所得奖励。
+qwen-image-2-1-fig-4:
+  image: qwen-image-2-1-fig-4.png
+  width: 1770
+  height: 701
+  source: Qwen-Image-2.1 v1 · 图 4 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.18943v1#page=6
+  caption: 左侧把文字、参考图和目标图送入不同分支，右侧的可见性矩阵解释哪些特征可以跨步复用。
+qwen-image-2-1-fig-5:
+  image: qwen-image-2-1-fig-5.png
+  width: 1770
+  height: 348
+  source: Qwen-Image-2.1 v1 · 图 5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.18943v1#page=6
+  caption: 成对查看同一输入经 RGB 与 RGBA 自编码器的重建，检查替换解码器后不透明区域是否保持一致。
+qwen-image-2-1-fig-6:
+  image: qwen-image-2-1-fig-6.png
+  width: 1770
+  height: 855
+  source: Qwen-Image-2.1 v1 · 图 6 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2612.18943v1#page=7
+  caption: 蓝线是原来的生成路径。比较另两条曲线，可以看到参考图越多，能复用的前缀计算越多。
+qwen-image-2-1-fig-7:
+  image: qwen-image-2-1-fig-7.png
+  width: 1770
+  height: 715
+  source: Qwen-Image-2.1 v1 · 图 7 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2612.18943v1#page=8
+  caption: 先从 RGB 模型出发，区分保持旧能力与继续学习透明生成的两条训练路径，再看两者各自接收的训练信号。
+qwen-svg-fig-2:
+  image: qwen-svg-fig-2.png
+  width: 1770
+  height: 980
+  source: Qwen-SVG v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.15631v1#page=5
+  caption: 同一段 4.4 秒场景中的字幕、对象、运动与声音共享时间轴。沿着一帧向下读，能找到各模态对应的代码。
+qwen-svg-fig-7:
+  image: qwen-svg-fig-7.png
+  width: 1770
+  height: 748
+  source: Qwen-SVG v1 · 图 7 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2612.15631v1#page=9
+  caption: 从音频分窗到余弦系数，再到量化后的代码参数。逐段比较时需要把强度和位置分开。
+qwen2-5-1m-fig-2:
+  image: qwen2-5-1m-fig-2.png
+  width: 1770
+  height: 652
+  source: Qwen2.5-1M v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2501.15383v1#page=5
+  caption: 比较原始相对位置矩阵与分块后的矩阵，留意同块、相邻块和远块各用了哪套位置。
+qwen2-5-1m-fig-4:
+  image: qwen2-5-1m-fig-4.png
+  width: 1770
+  height: 600
+  source: Qwen2.5-1M v1 · 图 4 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2501.15383v1#page=7
+  caption: 左图表示竖线与斜线模式，右图加入分块预填充。同一组重要位置需要换算到当前块的坐标。
+qwen2-5-fig-2:
+  image: qwen2-5-fig-2.png
+  width: 1770
+  height: 730
+  source: Qwen2.5 v2 · 图 2 · PDF 第 17 页
+  url: https://arxiv.org/pdf/2412.15115v2#page=17
+  caption: 热图横轴是上下文长度，纵轴是证据插入深度。单条取回接近饱和后，还要看多段证据的理解。
+qwen2-5-fig-3:
+  image: qwen2-5-fig-3.png
+  width: 1086
+  height: 969
+  source: Qwen2.5 v2 · 图 3 · PDF 第 18 页
+  url: https://arxiv.org/pdf/2412.15115v2#page=18
+  caption: 两行是 Turbo 与 7B，两列是 H20 和 A100。蓝线表示全注意力的首词等待，红色标注为同一输入长度下的加速倍数。
+qwen2-5-omni-fig-2:
+  image: qwen2-5-omni-fig-2.png
+  width: 1770
+  height: 1637
+  source: Qwen2.5-Omni v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2503.20215v1#page=3
+  caption: 从底部的音视频编码开始，Thinker 生成语义，Talker 和流式解码端把回复还原成声音。
+qwen2-5-omni-fig-3:
+  image: qwen2-5-omni-fig-3.png
+  width: 1770
+  height: 487
+  source: Qwen2.5-Omni v1 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2503.20215v1#page=4
+  caption: 对照上下两排的视觉与音频位置。时间对齐约束两种模态共享的时钟，空间坐标仍由视频保留。
+qwen2-5-omni-fig-4:
+  image: qwen2-5-omni-fig-4.png
+  width: 1024
+  height: 1187
+  source: Qwen2.5-Omni v1 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2503.20215v1#page=5
+  caption: 每一组有色方格标明当前生成块可以使用的上下文。滑动窗口限制了解码时需要等待和保留的范围。
+qwen2-5-vl-fig-1:
+  image: qwen2-5-vl-fig-1.png
+  width: 1770
+  height: 1187
+  source: Qwen2.5-VL v1 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2502.13923v1#page=3
+  caption: 右侧放大视觉编码块，局部窗口与全局交互各有位置。下方的视频示例按真实时间组织位置编码。
+qwen2-fig-1:
+  image: qwen2-fig-1.png
+  width: 1770
+  height: 1739
+  source: Qwen2 v4 · 图 1 · PDF 第 17 页
+  url: https://arxiv.org/pdf/2407.10671v4#page=17
+  caption: 上方两组测试对应不同规模的 Qwen2。下方分开呈现原始上下文和长度外推设置，颜色代表检索是否成功。
+qwen2-vl-fig-2:
+  image: qwen2-vl-fig-2.png
+  width: 1770
+  height: 1138
+  source: Qwen2-VL v2 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2409.12191v2#page=4
+  caption: 屏幕、照片与视频容纳的视觉位置数量不同。进入统一解码器前，各自保留空间或时间信息。
+qwen2-vl-fig-3:
+  image: qwen2-vl-fig-3.png
+  width: 1770
+  height: 399
+  source: Qwen2-VL v2 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2409.12191v2#page=5
+  caption: 文本、图像和视频以不同方式分配时间、高度和宽度坐标。对照同一帧内与相邻帧之间的坐标变化。
+qwen3-5-omni-fig-2:
+  image: qwen3-5-omni-fig-2.png
+  width: 1770
+  height: 1364
+  source: Qwen3.5-Omni v2 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2604.15804v2#page=3
+  caption: 按从下到上的顺序读音视频编码、混合专家主干、发声模块和流式解码，文字与声音不必等待整句结束。
+qwen3-5-omni-fig-3:
+  image: qwen3-5-omni-fig-3.png
+  width: 1770
+  height: 1621
+  source: Qwen3.5-Omni v2 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2604.15804v2#page=4
+  caption: 从语音特征向上追踪到编码器与预训练解码器。送入多模态主干的是编码器的表示。
+qwen3-8-next-fig-1:
+  image: qwen3-8-next-fig-1.png
+  width: 1770
+  height: 1810
+  source: Qwen3.8-Flash-Next v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2608.30320v1#page=2
+  caption: 沿层堆叠查看递推与稀疏注意力模块的交替，旁边的展开图标出专家和条件记忆的入口。
+qwen3-8-next-fig-2:
+  image: qwen3-8-next-fig-2.png
+  width: 1770
+  height: 1882
+  source: Qwen3.8-Flash-Next v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2608.30320v1#page=3
+  caption: 沿左侧的查询、键、值投影进入递推状态。右侧分支分别调节状态更新和读出后的门控。
+qwen3-8-next-fig-3:
+  image: qwen3-8-next-fig-3.png
+  width: 1770
+  height: 929
+  source: Qwen3.8-Flash-Next v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2608.30320v1#page=5
+  caption: 左边对块级摘要打分，右边用选择结果限制细粒度注意力的读取范围。下方展开两套掩码。
+qwen3-8-next-fig-5:
+  image: qwen3-8-next-fig-5.png
+  width: 1487
+  height: 477
+  source: Qwen3.8-Flash-Next v1 · 图 5 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2608.30320v1#page=9
+  caption: 左图在相同 RULER 纵轴下比较微块大小与索引开销。右图显示只用全注意力监督的第一阶段与实际稀疏训练后的第二阶段。
+qwen3-8-next-fig-6:
+  image: qwen3-8-next-fig-6.png
+  width: 1487
+  height: 749
+  source: Qwen3.8-Flash-Next v1 · 图 6 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2608.30320v1#page=9
+  caption: 上排计索引器，下排计注意力核，左侧预填充，右侧解码。对照组和计时范围随行变化，不能把四个倍数相乘。
+qwen3-8-next-fig-7:
+  image: qwen3-8-next-fig-7.png
+  width: 1468
+  height: 804
+  source: Qwen3.8-Flash-Next v1 · 图 7 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2608.30320v1#page=13
+  caption: 每行代表一条残差流，弧线跨过的层数表示连接跨度。观察这个检查点的第一条流和其他三条流，远距离路径并未均匀分散。
+qwen3-8-omni-fig-1:
+  image: qwen3-8-omni-fig-1.png
+  width: 1770
+  height: 2093
+  source: Qwen3.8-Omni-Flash v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2609.25611v1#page=2
+  caption: 上半部是模型、工具和输入的连接，下半部给出任务示例。研究视频检索时先追踪工具返回的信息如何再次进入模型。
+qwen3-8-omni-fig-2:
+  image: qwen3-8-omni-fig-2.png
+  width: 1770
+  height: 1616
+  source: Qwen3.8-Omni-Flash v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2609.25611v1#page=4
+  caption: 常规声学编码和空间编码并行读取音频，两路在合流前保留的信息不同。
+qwen3-8-omni-fig-3:
+  image: qwen3-8-omni-fig-3.png
+  width: 1770
+  height: 775
+  source: Qwen3.8-Omni-Flash v1 · 图 3 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2609.25611v1#page=15
+  caption: 实时版本在模型外保留多媒体接入与交互控制。沿着音视频输入和回复两条路径看，理解事件与决定何时出声是两个环节。
+qwen3-coder-next-fig-2:
+  image: qwen3-coder-next-fig-2.png
+  width: 1770
+  height: 1000
+  source: Qwen3-Coder-Next v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2603.00729v1#page=3
+  caption: 从仓库筛选到构造错误，再用测试确认修复前后行为不同，最后得到可用于训练的任务。
+qwen3-coder-next-fig-3:
+  image: qwen3-coder-next-fig-3.png
+  width: 1770
+  height: 446
+  source: Qwen3-Coder-Next v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2603.00729v1#page=5
+  caption: 横轴是训练词元数。四个面板交叉改变训练与测试时的执行框架，同一训练规模在匹配和错配的框架下表现不同。
+qwen3-embedding-fig-1:
+  image: qwen3-embedding-fig-1.png
+  width: 1770
+  height: 563
+  source: Qwen3 Embedding v3 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2506.05176v3#page=3
+  caption: 左侧嵌入模型独立编码，右侧重排器让查询与候选共同进入上下文，二者读出的位置不同。
+qwen3-embedding-fig-2:
+  image: qwen3-embedding-fig-2.png
+  width: 1770
+  height: 384
+  source: Qwen3 Embedding v3 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2506.05176v3#page=4
+  caption: 两种训练路线在末端分别接入向量检索和判别式重排。沿训练阶段检查合成数据、监督与模型合并各自对应的比较。
+qwen3-fig-1:
+  image: qwen3-fig-1.png
+  width: 1770
+  height: 642
+  source: Qwen3 v1 · 图 1 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2505.09388v1#page=9
+  caption: 上方旗舰模型走四段后训练，下方小模型通过教师蒸馏学习。两条路线的起点与训练信号不同。
+qwen3-fig-2:
+  image: qwen3-fig-2.png
+  width: 1770
+  height: 1145
+  source: Qwen3 v1 · 图 2 · PDF 第 20 页
+  url: https://arxiv.org/pdf/2505.09388v1#page=20
+  caption: 随思考预算增加，不同任务的得分曲线以不同速度接近平台。红色参考线标出了非思考模式。
+qwen3-omni-fig-2:
+  image: qwen3-omni-fig-2.png
+  width: 1770
+  height: 1840
+  source: Qwen3-Omni v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2509.17765v1#page=3
+  caption: 对照 Thinker 与 Talker 的输入，再看右上角如何补全一帧的多个码本并交给流式波形解码器。
+qwen3-omni-fig-3:
+  image: qwen3-omni-fig-3.png
+  width: 1770
+  height: 1609
+  source: Qwen3-Omni v1 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2509.17765v1#page=4
+  caption: 下方是声学前端和编码器，上方是预训练解码器。理解模型接入的接口可以沿着编码端的输出定位。
+qwen3-vl-fig-1:
+  image: qwen3-vl-fig-1.png
+  width: 1770
+  height: 1030
+  source: Qwen3-VL v2 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2511.21631v2#page=3
+  caption: 沿右侧跨层连接跟踪视觉特征，区分输入端拼接与中间层再次注入。
+qwen4-35b-a3b-scores:
+  image: qwen4-35b-a3b-scores.png
+  width: 5400
+  height: 3600
+  source: Qwen4-35B-A3B · 官方模型卡
+  url: https://qianwen-res.oss-cn-beijing.aliyuncs.com/qwen4-35ba3b/score.png
+  caption: 下排相邻两格分别是 Chartography 和 VideoIndex。对照图例里的同一款模型，检查两个任务上的排序是否一致。
+qwenpaw-data-2-fig-14:
+  image: qwenpaw-data-2-fig-14.png
+  width: 1770
+  height: 779
+  source: QwenPaw-Data 2.0 v2 · 图 14 · PDF 第 38 页
+  url: https://arxiv.org/pdf/2612.20375v2#page=38
+  caption: 第一行和第四行使用同一底座。两行之差对应 DataSpace 上开启经验复用前后的任务准确率变化。
+qwenpaw-data-2-fig-3:
+  image: qwenpaw-data-2-fig-3.png
+  width: 1770
+  height: 1050
+  source: QwenPaw-Data 2.0 v2 · 图 3 · PDF 第 16 页
+  url: https://arxiv.org/pdf/2612.20375v2#page=16
+  caption: 沿数据准备和分析执行两条路径读取当前任务的状态。下半部分记录一次分析结束后，哪些经验可以跨任务复用。
+rankclip-fig-1:
+  image: rankclip-fig-1.png
+  width: 815
+  height: 922
+  source: RankCLIP v3 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/2404.09387v3#page=1
+  caption: 上排只有配对关系。下排还比较未配对候选之间的语义远近，同属动物和颜色相似可能给出不同的顺序。
+rankclip-fig-2:
+  image: rankclip-fig-2.png
+  width: 1770
+  height: 995
+  source: RankCLIP v3 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2404.09387v3#page=3
+  caption: 四个相似度矩阵把模态内次序和跨模态次序联系起来，原来的图文对比目标仍然保留。
+rankclip-fig-3:
+  image: rankclip-fig-3.png
+  width: 782
+  height: 314
+  source: RankCLIP v3 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2404.09387v3#page=5
+  caption: 两幅图分别固定一个权重、扫描另一个。绿色为 ImageNet-1K 分类，红色为 MSCOCO 检索，应沿同一条曲线比较。
+rankclip-fig-4:
+  image: rankclip-fig-4.png
+  width: 1396
+  height: 464
+  source: RankCLIP v3 · 图 4 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2404.09387v3#page=6
+  caption: 左图比较给定训练集大小时的零样本分类。右图横轴换成 ImageNet-1K 成绩，纵轴为 ImageNet-R，接近对角线表示分布变化后的落差较小。
+rankclip-fig-6:
+  image: rankclip-fig-6.png
+  width: 724
+  height: 632
+  source: RankCLIP v3 · 图 6 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2404.09387v3#page=7
+  caption: 左侧为两塔特征的二维投影，右侧是距离分布。比较两行时要同时检查分布是否收缩，不能只看点云重叠。
+rankclip-fig-7:
+  image: rankclip-fig-7.png
+  width: 1444
+  height: 990
+  source: RankCLIP v3 · 图 7 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2404.09387v3#page=8
+  caption: 对照同一张图和同一名词，看相关区域是否随描述改变。热图只能说明示例上的响应，无法给出定位准确率。
+real-judge-fig-1:
+  image: real-judge-fig-1.png
+  width: 1770
+  height: 744
+  source: REAL-Judge v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2611.12406v1#page=2
+  caption: 不同评审先独立分析，再汇总判断。评审能看到的证据会影响最终一致性。
+real-judge-fig-4:
+  image: real-judge-fig-4.png
+  width: 516
+  height: 373
+  source: REAL-Judge v1 · 图 4 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2611.12406v1#page=4
+  caption: 虚线表示人工与模型估计的胜率完全相同。两个中间点几乎落在线上，两端的偏差方向相反。
+replayssm-fig-1:
+  image: replayssm-fig-1.png
+  width: 1770
+  height: 1205
+  source: ReplaySSM v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2610.13778v1#page=2
+  caption: 对照验证每个候选时保存的状态与重放所用的检查点，拒绝后缀只影响已接受前缀之后的更新。
+resume-screening-fig-1:
+  image: resume-screening-fig-1.png
+  width: 1770
+  height: 475
+  source: 简历筛选研究 v2 · 图 1 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2612.15599v2#page=7
+  caption: 三套设计中替换研究设置后得到的连续分数及结论分布。先看跨过分类阈值的样本。
+resume-screening-fig-3:
+  image: resume-screening-fig-3.png
+  width: 1128
+  height: 962
+  source: 简历筛选研究 v2 · 图 3 · PDF 第 27 页
+  url: https://arxiv.org/pdf/2612.15599v2#page=27
+  caption: 上排的 Wang 任务与下排两种设计可以接入的身份信号和简历材料不一样。连线只表示允许替换的组合。
+resume-screening-fig-4:
+  image: resume-screening-fig-4.png
+  width: 1177
+  height: 530
+  source: 简历筛选研究 v2 · 图 4 · PDF 第 34 页
+  url: https://arxiv.org/pdf/2612.15599v2#page=34
+  caption: 左图将输入按一次给多少名候选人分组，右图统计输出是人选、名次、分数还是判断。纵轴数的是实验设计。
+rlvr-pass-at-k-fig-1:
+  image: rlvr-pass-at-k-fig-1.png
+  width: 1770
+  height: 559
+  source: RLVR · 图 1 · PDF 第 2 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2025/file/537d5aa768c2d534016a4d06f87bc8fb-Paper-Conference.pdf#page=2
+  caption: 左侧示意不同解题路径的概率变化，右侧比较随采样次数增加的覆盖率。
+rlvr-pass-at-k-fig-2:
+  image: rlvr-pass-at-k-fig-2.png
+  width: 1770
+  height: 1660
+  source: RLVR · 图 2 · PDF 第 4 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2025/file/537d5aa768c2d534016a4d06f87bc8fb-Paper-Conference.pdf#page=4
+  caption: 同一列固定底座，比较不同采样预算下基座与强化学习模型的 pass@k 曲线。
+rmsnorm-eq-4:
+  image: rmsnorm-eq-4.png
+  width: 1032
+  height: 138
+  source: RMSNorm v1 · 式 4 · PDF 第 3 页
+  url: https://arxiv.org/pdf/1910.07467v1#page=3
+  caption: 分母先平方、取平均再开方。对照 LayerNorm 的做法，留意分子里有没有减去均值。
+rmsnorm-fig-1:
+  image: rmsnorm-fig-1.png
+  width: 1770
+  height: 822
+  source: RMSNorm v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/1910.07467v1#page=2
+  caption: 该图比较无归一化的基线与 LayerNorm。左边按训练步、右边按时间画损失。RMSNorm 的直接对照见后文实验。
+roformer-fig-1:
+  image: roformer-fig-1.png
+  width: 1770
+  height: 1013
+  source: RoFormer v5 · 图 1 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2104.09864v5#page=5
+  caption: 每对分量按位置相关角度旋转。上半部给出二维运算，下半部说明如何批量落实到向量。
+rollout-episodes-fig-6:
+  image: rollout-episodes-fig-6.png
+  width: 1770
+  height: 588
+  source: 异步采样与组批 v1 · 图 6 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2612.37199v1#page=9
+  caption: 采样和计算回报在前，过滤后的样本按任务、难度和生成长度进入组批队列。
+sage-s2-1-flash-fig-2:
+  image: sage-s2-1-flash-fig-2.png
+  width: 1770
+  height: 944
+  source: Sage S2.1 Flash v4 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2611.21072v4#page=3
+  caption: 不同输入先进入各自的投影与编码模块，共用主干后再连接通用任务和科学任务。
+sage-s2-1-flash-fig-3:
+  image: sage-s2-1-flash-fig-3.png
+  width: 1770
+  height: 659
+  source: Sage S2.1 Flash v4 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2611.21072v4#page=4
+  caption: 同一科学输入先由匹配其数据类型的前端编码，再投影成主干能读取的连续嵌入。观察每条支路从何处开始共享参数。
+sage-s2-1-flash-fig-4:
+  image: sage-s2-1-flash-fig-4.png
+  width: 1770
+  height: 955
+  source: Sage S2.1 Flash v4 · 图 4 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2611.21072v4#page=13
+  caption: 从任务扩展到交互执行，末端的检查决定哪些轨迹能成为训练示范。
+sage-s2-1-flash-fig-5:
+  image: sage-s2-1-flash-fig-5.png
+  width: 1770
+  height: 753
+  source: Sage S2.1 Flash v4 · 图 5 · PDF 第 19 页
+  url: https://arxiv.org/pdf/2611.21072v4#page=19
+  caption: 协调者和分析者交替扩展候选轨迹，人工复核后的案例再进入下一轮。高质量答案与可复查的证据分别需要检查。
+sage-s2-1-flash-v3-fig-4:
+  image: sage-s2-1-flash-v3-fig-4.png
+  width: 1770
+  height: 575
+  source: Sage S2.1 Flash v3 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2611.21072v3#page=5
+  caption: 左侧展示 ToolSpace 中的依赖关系，右侧是从调用记录组织训练样本的路径。此图引自 v3，v4 的图 4 已改为电脑操作训练。
+segment-anything-fig-4:
+  image: segment-anything-fig-4.png
+  width: 1770
+  height: 375
+  source: Segment Anything · 图 4 · PDF 第 5 页
+  url: https://openaccess.thecvf.com/content/ICCV2023/papers/Kirillov_Segment_Anything_ICCV_2023_paper.pdf#page=5
+  caption: 图像和提示分别编码，同一张特征图可与不同输入点或框一起解码，右侧同时保留多个粒度的候选。
+siglip-2-fig-1:
+  image: siglip-2-fig-1.png
+  width: 1748
+  height: 1536
+  source: SigLIP 2 v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2502.14786v1#page=2
+  caption: 图像和文本塔仍负责跨模态对齐，额外的教师分支和解码目标给图像局部特征提供训练信号。
+siglip-2-fig-3:
+  image: siglip-2-fig-3.png
+  width: 1770
+  height: 1085
+  source: SigLIP 2 v1 · 图 3 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2502.14786v1#page=7
+  caption: 对照输入分辨率和宽高比变化下的多组结果。比较曲线时需先固定数据集和骨干规模。
+soft-adaptive-policy-optimization-fig-1:
+  image: soft-adaptive-policy-optimization-fig-1.png
+  width: 1770
+  height: 567
+  source: SAPO v2 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2511.20347v2#page=3
+  caption: 左边比较正优势下的目标值，右边比较梯度随概率比的变化。两种形状说明何时还保留更新信号。
+soft-adaptive-policy-optimization-fig-5:
+  image: soft-adaptive-policy-optimization-fig-5.png
+  width: 1346
+  height: 944
+  source: SAPO v2 · 图 5 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2511.20347v2#page=8
+  caption: 四个面板用相同的更新步数作为横轴。先找各条曲线开始下降的位置，再比较仍在稳定训练的区间。
+soft-adaptive-policy-optimization-fig-6:
+  image: soft-adaptive-policy-optimization-fig-6.png
+  width: 1268
+  height: 465
+  source: SAPO v2 · 图 6 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2511.20347v2#page=9
+  caption: 训练到约五百步，左图的训练奖励仍很接近，右图的综合验证分数已经分开。两张图纵轴不同。
+sparse-upcycling-fig-1:
+  image: sparse-upcycling-fig-1.png
+  width: 1770
+  height: 797
+  source: Sparse Upcycling v2 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2212.05055v2#page=3
+  caption: 从已有稠密块复制前馈参数，构造多条专家分支，新增路由负责决定每个输入被送往哪里。
+tokenizer-transplantation-omp-algorithm-1:
+  image: tokenizer-transplantation-omp-algorithm-1.png
+  width: 1292
+  height: 476
+  source: OMP 分词器迁移 v1 · 算法 1 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2506.06607v1#page=4
+  caption: OMP 原论文的算法 1。在参考模型里选择共享词元，逐轮拟合新词元还没表示出来的部分。输出是一组共享词元的编号与系数。
+transformers-are-inherently-succinct-theorem-15:
+  image: transformers-are-inherently-succinct-theorem-15.png
+  width: 1770
+  height: 134
+  source: Transformers are Inherently Succinct · 定理 15 · PDF 第 9 页
+  url: https://proceedings.iclr.cc/paper_files/paper/2026/file/5f7804e8855efe5554025217abc49315-Paper-Conference.pdf#page=9
+  caption: 定理 15 比较两种表示同一种语言所需的描述长度。指数差距针对特定语言族。
+tree-msa-fig-1:
+  image: tree-msa-fig-1.png
+  width: 1770
+  height: 752
+  source: Tree-MSA v1 · 图 1 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.16864v1#page=3
+  caption: 左侧两次调用可以完整共享前缀，右侧上下文有改写，只能共享分叉前的部分。
+tree-msa-fig-2:
+  image: tree-msa-fig-2.png
+  width: 1770
+  height: 496
+  source: Tree-MSA v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.16864v1#page=4
+  caption: 上方索引支路依次完成打分和筛选，下方主支路生成用于实际注意力的张量，两路在选定位置上汇合。
+tree-msa-fig-3:
+  image: tree-msa-fig-3.png
+  width: 1770
+  height: 1140
+  source: Tree-MSA v1 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.16864v1#page=6
+  caption: 同样的容量限制下对照两种装箱顺序。重复出现在不同批次中的前缀要重新计算。
+tree-msa-fig-6:
+  image: tree-msa-fig-6.png
+  width: 1770
+  height: 1003
+  source: Tree-MSA v1 · 图 6 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2612.16864v1#page=9
+  caption: 左侧掩码区分祖先和兄弟分支，右侧把重复的掩码判断合并后交给内核。
+var-fig-2:
+  image: var-fig-2.png
+  width: 1770
+  height: 644
+  source: VAR · 图 2 · PDF 第 2 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2024/file/9a24e284b187f662681440ba15c416fb-Paper-Conference.pdf#page=2
+  caption: 左边每次预测一个位置，右边每次预测一个尺度。同一尺度内的网格可以同时生成。
+vggt-fig-2:
+  image: vggt-fig-2.png
+  width: 1770
+  height: 642
+  source: VGGT · 图 2 · PDF 第 3 页
+  url: https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.pdf#page=3
+  caption: 多视图先共享编码，在单帧与跨帧注意力之间交替，再由相机、深度、点图与跟踪分支读取。
+video-pretraining-fig-2:
+  image: video-pretraining-fig-2.png
+  width: 1770
+  height: 532
+  source: VPT · 图 2 · PDF 第 4 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2022/file/9c7008aff45b5d8f0973b23e1a22ada0-Paper-Conference.pdf#page=4
+  caption: 少量带动作的视频先训练逆动力学模型，随后为大量录像补出动作标签，再训练行为策略。
+video-pretraining-fig-7:
+  image: video-pretraining-fig-7.png
+  width: 1177
+  height: 414
+  source: VPT · 图 7 · PDF 第 8 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2022/file/9c7008aff45b5d8f0973b23e1a22ada0-Paper-Conference.pdf#page=8
+  caption: 左上角是各路线的总奖励，另三幅图按物品分解成功率。比较右上、左下、右下三图，可以定位各个初始化方案停在哪一步。
+vit-22b-fig-1:
+  image: vit-22b-fig-1.png
+  width: 1495
+  height: 355
+  source: ViT-22B v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2302.05442v1#page=2
+  caption: 红线不对查询和键做归一化，绿线加入归一化。沿同一训练步对照最大分数、最大注意力权重、梯度和损失。
+vit-22b-fig-2:
+  image: vit-22b-fig-2.png
+  width: 1770
+  height: 1399
+  source: ViT-22B v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2302.05442v1#page=3
+  caption: 注意力和前馈从共同输入并行出发。沿注意力侧查找查询、键的归一化位置，再看两支如何写回残差。
+whisper-fig-1:
+  image: whisper-fig-1.png
+  width: 1770
+  height: 1343
+  source: Whisper · 图 1 · PDF 第 3 页
+  url: https://proceedings.mlr.press/v202/radford23a/radford23a.pdf#page=3
+  caption: 编码器接收音频，解码前缀指定语种与任务，时间戳和转录词在同一序列里生成。
+xing-audio-fig-1:
+  image: xing-audio-fig-1.png
+  width: 1770
+  height: 1047
+  source: Xing-Audio4.0-ASR v1 · 图 1 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.01575v1#page=5
+  caption: 音频经过编码与适配后接入语言模型，提示与可选的识别结果从文字侧进入。右侧展示辅助识别使用的输出路径。
+xing-audio-series-fig-1:
+  image: xing-audio-series-fig-1.png
+  width: 1770
+  height: 954
+  source: Xing-Audio v2 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2612.14389v2#page=2
+  caption: 区分底层数据、模型、评测与上层服务。语音识别专报只覆盖其中一条实现路径。
+yarn-fig-1:
+  image: yarn-fig-1.png
+  width: 1770
+  height: 478
+  source: YaRN v3 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2309.00071v3#page=2
+  caption: 从位置插值到分频段处理，沿箭头辨认不同方法对旋转频率所做的改变。

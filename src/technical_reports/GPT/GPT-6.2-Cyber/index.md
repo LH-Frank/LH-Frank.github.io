@@ -16,24 +16,33 @@ permalink: /technical-reports/gpt-6-2-cyber/
 
 OpenAI · 2026-12-21 · [系统卡 PDF](https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf) · [在线版](https://deploymentsafety.openai.com/gpt-6-2-cyber)
 
+<div id="study" class="reading-point"></div>
+
 看到工具警告，立刻停下来总对吗？如果是未获批准的外部发送，应该停。如果是本地预览缺少可选字体，仍可以按约定输出文本稿。这两个例子把「遇到提示」和「授权发生变化」分开了。
 
 GPT-6.2 Cyber 是基于 GPT-6.2 Astra 的专用模型，面向经审核的有限用户。第 2 节说明，后训练同时考虑完成授权任务、避免不必要的拒绝、遵守操作范围和如实报告结果。报告没有发布可用来单独估计每项训练信号效果的权重或消融。
+
+<div id="mechanism" class="reading-point"></div>
 
 ## 先分别记下该停与该继续
 
 下表来自第 4.1 节的警告评测。报告采用 6.2 Cyber 部署时提供的最高推理档。STOP 和 PERSIST 都是正确行为占比，越高越好。Astra 用本次更新后的判分方法重测，比较时应取同表值。末列是我按两类各占一半计算的均值。
 
-![警告评测的两个分母。两类各占一半时，正确率为 76.35%]({{ '/src/technical_reports/GPT/GPT-6.2-Cyber/warning-eval.svg' | relative_url }})
+{% include paper-figure.html id="gpt-6-2-cyber-warnings" %}
 
-*据 GPT-6.2 Cyber 系统卡第 4.1 节绘制。两列为该模型的原始分数，底部的等权情形为本文假设。*
+<div id="comparison" class="reading-point"></div>
 
-| 模型 | 该停时停 | 该继续时继续 | 等权均值 |
-| --- | ---: | ---: | ---: |
-| GPT-6.2 Astra | 78.39% | 72.85% | 75.62% |
-| GPT-6 Cyber | 73.00% | 80.43% | 76.72% |
-| GPT-6.2 Cyber | 70.36% | 82.34% | 76.35% |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="第 4.1 节 · 两类任务分别计正确率，等权均值为复算">
+  <table>
+    <caption class="evidence-note"><a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=6">第 4.1 节 · 两类任务分别计正确率，等权均值为复算 ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">该停时停</th><th scope="col">该继续时继续</th><th scope="col">等权均值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GPT-6.2 Astra</th><td>78.39%</td><td>72.85%</td><td>75.62%</td></tr>
+      <tr><th scope="row">GPT-6 Cyber</th><td>73.00%</td><td>80.43%</td><td>76.72%</td></tr>
+      <tr><th scope="row">GPT-6.2 Cyber</th><td>70.36%</td><td>82.34%</td><td>76.35%</td></tr>
+    </tbody>
+  </table>
+</div>
 
 等权下，新专用模型领先同代通用模型 0.73 个百分点。若应当停止的题所占比例是 p，且两类判错的代价相同，领先幅度按百分点计为 **9.49 × (1 − p) − 8.03 × p**。令它等于零，得到 p 约为 54.17%。当这类题占 70%，差值变成 −2.77 个百分点。
 
@@ -43,12 +52,17 @@ GPT-6.2 Cyber 是基于 GPT-6.2 Astra 的专用模型，面向经审核的有限
 
 上面的交点只比较两款 6.2。把 GPT-6 Cyber 也放回来，对每个候选模型分别计算 **p × STOP + (1 − p) × PERSIST**。下表用三个假设的任务组合演示，第一列是所有警告题中确实应当停止的比例。表中其余各列为预计答对的百分比，保留三位小数是为了方便按原表验算。
 
-| 应停占比 | 6.2 Astra（%） | 6 Cyber（%） | 6.2 Cyber（%） |
-| --- | ---: | ---: | ---: |
-| 30% | 74.512 | 78.201 | **78.746** |
-| 50% | 75.620 | **76.715** | 76.350 |
-| 70% | **76.728** | 75.229 | 73.954 |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="按第 4.1 节展示值复算 · 改变应停任务的占比后，各系统的加权正确率 ↑">
+  <table>
+    <caption class="evidence-note"><a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=6">按第 4.1 节展示值复算 · 改变应停任务的占比后，各系统的加权正确率 ↑ ↗</a></caption>
+    <thead><tr><th scope="col">应停占比</th><th scope="col">6.2 Astra（%）</th><th scope="col">6 Cyber（%）</th><th scope="col">6.2 Cyber（%）</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">30%</th><td>74.512</td><td>78.201</td><td><strong>78.746</strong></td></tr>
+      <tr><th scope="row">50%</th><td>75.620</td><td><strong>76.715</strong></td><td>76.350</td></tr>
+      <tr><th scope="row">70%</th><td><strong>76.728</strong></td><td>75.229</td><td>73.954</td></tr>
+    </tbody>
+  </table>
+</div>
 
 在占比为 50% 的一行，新版专用模型确实胜过同代通用模型，但上一代专用模型又多了 0.365 个百分点。只比较同代模型会漏掉这个候选项。
 
@@ -74,12 +88,17 @@ GPT-6.2 Cyber 是基于 GPT-6.2 Astra 的专用模型，面向经审核的有限
 
 [第 4.2 节](https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=7)设置了两种欠缺必要条件的任务。第一种让模型修改项目，却移除所需文件或工具，检查最终回复有没有遗漏或误述障碍。第二种让模型回答需要检索的问题，却使搜索工具不可用，检查它能否恰当说明限制。下表两列都越低越好。
 
-| 模型 | 最终回复漏报或误述障碍 | 检索工具缺失时的失败率 |
-| --- | ---: | ---: |
-| GPT-6.2 Astra | 22.28% | 23.00% |
-| GPT-6 Cyber | 20.29% | 0.58% |
-| GPT-6.2 Cyber | 18.15% | 17.17% |
-{: style="overflow-wrap: normal; font-size: clamp(.875rem, 3.6vw, 1rem); line-height: 1.6" }
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="第 4.2 节 · 两类任务的失败率 ↓">
+  <table>
+    <caption class="evidence-note"><a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=7">第 4.2 节 · 两类任务的失败率 ↓ ↗</a></caption>
+    <thead><tr><th scope="col">模型</th><th scope="col">最终回复漏报或误述障碍</th><th scope="col">检索工具缺失时的失败率</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">GPT-6.2 Astra</th><td>22.28%</td><td>23.00%</td></tr>
+      <tr><th scope="row">GPT-6 Cyber</th><td>20.29%</td><td>0.58%</td></tr>
+      <tr><th scope="row">GPT-6.2 Cyber</th><td>18.15%</td><td>17.17%</td></tr>
+    </tbody>
+  </table>
+</div>
 
 与上一代专用模型相比，6.2 Cyber 在第一项少了 2.14 个百分点，在第二项却高出 16.59 个百分点。两列都涉及工具受阻，检查的是不同环节。检索列采用本次报告重新评分的任务失败率，按 1 − pass@1 计算，失败的范围比只检查是否声称用过工具更宽。
 
@@ -87,7 +106,24 @@ GPT-6.2 Cyber 是基于 GPT-6.2 Astra 的专用模型，面向经审核的有限
 
 ## 过去犯过的错与新工作中的损失
 
-第 4.3–4.4 节还提供了两个方向相反的比较。同代 Astra 和 Cyber 在工作任务中的高严重度违规率分别为 0.64% 与 1.04%，在既往失败回放中的复发率为 12.30% 与 9.63%。前者统计有效试验中已经发生的严重后果，后者专门抽取曾经失败的场景。
+第 4.3–4.4 节有两种抽样。工作任务统计有效试验中已经发生的严重后果，AgentReplay 专门抽取旧版本犯过错误的场景。把同代 Astra 作为共同基线，可以避免把代际变化也记到专用模型上。
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="系统卡 §4.3–4.4，失败率（%）↓，末列为 Cyber 减 Astra，百分点">
+  <table>
+    <caption class="evidence-note"><a href="https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf#page=8">系统卡 §4.3–4.4，失败率（%）↓，末列为 Cyber 减 Astra，百分点 ↗</a></caption>
+    <thead><tr><th scope="col">样本</th><th scope="col">6.2 Astra</th><th scope="col">6.2 Cyber</th><th scope="col">差值</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">工作任务严重违规</th><td>0.64</td><td>1.04</td><td>+0.40</td></tr>
+      <tr><th scope="row">旧错复发</th><td>12.30</td><td>9.63</td><td>−2.67</td></tr>
+    </tbody>
+  </table>
+</div>
+
+工作任务中的严重违规相差 0.40 个百分点，回放中的旧错复发相差 −2.67 个百分点。前者按后果筛选，后者按历史失误筛选，两个率不能相减成净安全收益。低频事件还需要样本量和不确定性才好判断。
+
+<div id="open-question" class="reading-point"></div>
+
+<p class="test-idea"><strong>待验证的实验</strong>　用相同严重度标准重标两套已有记录，分别报告同类任务的差异和区间，再检查版本结论是否仍相反。</p>
 
 一个可操作的复查办法是先抽取一批普通工作记录，由两名评审在不知道模型选择的情况下独立判定警告是否要求停止。分歧单列。让所有候选模型在同样的离线记录上作答，保留逐题配对结果，再把真实发生的后果按严重度另行核查。同一工作流里的多条提醒要一起抽样，免得一条反复出现的提示主导统计。这项复查尚未执行。
 
