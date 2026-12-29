@@ -99,6 +99,8 @@ permalink: /technical-reports/qwen4-35b-a3b/
 
 ## 架构论文导读
 
+2026 年 12 月 29 日复核时，[官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)的架构引用仍指向 Qwen3.8-Next。另有 Valendra Tech 团队的 [SherryOmni 语音接口实验](/blogs/multimodal/sherryomni/)，用此前适配过的 Qwen4 接收连续语音。该实验能说明帧配对、投影与输入顺序的作用，不能据此推断官方基座原生采用了相同的语音模块。
+
 跨代对照可从 [Qwen2 的 KV 缓存]({{ '/technical-reports/qwen2/' | relative_url }})、[Qwen2.5-1M 的稀疏预填充]({{ '/technical-reports/qwen2-5-1m/' | relative_url }}) 和 [Qwen3.8-Next 的注意力消融]({{ '/technical-reports/qwen3-8-next/' | relative_url }}) 读起。图表问答的视觉侧证据见 [Qwen3-VL 的 DeepStack 实验]({{ '/technical-reports/qwen3-vl/' | relative_url }})。
 
 模型卡引用的 [Qwen3.8-Next 技术报告](https://arxiv.org/abs/2608.30320) 提供了 QSA、门控残差和 N-gram 嵌入的消融实验。以下文章将前代实验与相关论文放在一起阅读。NSA、Engram、Hyper-Connections 等用于比较设计思路，不能据此认定 Qwen 4 直接复用了这些实现。

@@ -29,6 +29,11 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-29"
+      model: FactorLLM
+      title: "FactorLLM 1.0｜三组各 200 条，哪一组教会了模型写公式？"
+      url: /technical-reports/factorllm-1-0/
+      detail: "把图 1 的逐项最优还原为三个独立模型，核查 250 道题，分开看公式匹配、解释、因子覆盖和增量回测。"
     - date: "2026-12-25"
       model: LLaVA
       title: "LLaVA-OneVision-2.5｜模型说话时，画面还在更新吗？"

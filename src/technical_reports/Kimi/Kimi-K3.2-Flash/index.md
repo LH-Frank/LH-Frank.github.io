@@ -24,7 +24,9 @@ Moonshot AI · [2026-12-22 官方技术博客](https://www.kimi.com/en/blog/kimi
 
 本页依据发布博客和配套原表。发布时公告把 API 和开放权重列为后续计划，未附独立架构报告。此前 [Kimi K3 的参数和训练设计](/technical-reports/kimi-k3/)不能直接套到 Flash 上。
 
-12 月 23 日复核时，官方博客的发布日期已从首次存档的 12 月 21 日改为 22 日。[Kimi API 快速入门](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)给出了模型名和调用示例，页首仍标注平台暂未开放，需联系销售获取访问权限。本文没有验证账号权限，也未在官方模型目录找到 Flash 的独立权重。
+12 月 23 日复核时，官方博客的发布日期已从首次存档的 12 月 21 日改为 22 日。当日存档的 [Kimi API 快速入门](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)给出了模型名和调用示例，当时仍需联系销售获取权限。
+
+**12 月 29 日复核。** 上述英文快速入门的访问条件已改为账户需有可用余额，示例使用 `kimi-k3.2-flash`。文档说明思考始终开启，`reasoning_effort` 默认取 `max`，还可选 `low`、`medium`、`high` 和 `xhigh`。测量图表问答的延迟时应显式记录这一项，避免把不同推理预算的差异归入视觉能力。本文未用付费账号试调，在 [Moonshot AI 的公开模型目录](https://huggingface.co/moonshotai)也未找到 Flash 的独立权重。
 
 <div id="mechanism" class="reading-point"></div>
 

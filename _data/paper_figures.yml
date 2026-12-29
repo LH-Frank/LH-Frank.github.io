@@ -1923,3 +1923,59 @@ yarn-fig-1:
   source: YaRN v3 · 图 1 · PDF 第 2 页
   url: https://arxiv.org/pdf/2309.00071v3#page=2
   caption: 从位置插值到分频段处理，沿箭头辨认不同方法对旋转频率所做的改变。
+factorllm-fig-2:
+  image: factorllm-fig-2.png
+  width: 1690
+  height: 820
+  source: FactorLLM 1.0 v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.41077v1#page=3
+  caption: 从三类来源得到七种监督信号，底部依次做目标改写和监督微调。图展示完整流程，主实验每次只从一个来源抽取 200 条。
+factorllm-fig-1:
+  image: factorllm-fig-1.png
+  width: 1690
+  height: 745
+  source: FactorLLM 1.0 v1 · 图 1 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2612.41077v1#page=2
+  caption: 斜纹柱按指标分别选取三个微调版本中的最佳值。左两列相关系数乘了 100，最大回撤越低越好，最后两列统计改善的比例。
+sherryomni-fig-2:
+  image: sherryomni-fig-2.png
+  width: 1610
+  height: 400
+  source: SherryOmni v1 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2612.40932v1#page=3
+  caption: 从左上角沿箭头读到左下角。语音帧成对进入投影层，语言模型生成的可见文本再驱动语音合成。打字绕过声学输入，问答判分止于文本。
+sherryomni-fig-3:
+  image: sherryomni-fig-3.png
+  width: 1564
+  height: 1160
+  source: SherryOmni v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.40932v1#page=5
+  caption: 上排比较两种帧率的转写训练与验证损失。下排比较投影层训练时的分布差异和转写损失，虚线处重启优化器，右下图纵轴从 0.122 起。
+lora-fig-1:
+  image: lora-fig-1.png
+  width: 816
+  height: 728
+  source: LoRA v2 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/2106.09685v2#page=1
+  caption: 沿左侧冻结矩阵计算原输出，右侧先用 A 降维，再由初值为零的 B 映回输出空间。两条路径在顶端相加。
+qlora-fig-1:
+  image: qlora-fig-1.png
+  width: 1655
+  height: 700
+  source: QLoRA 会议版 · 图 1 · PDF 第 3 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf#page=3
+  caption: 从左到右依次是全量微调、LoRA 和 QLoRA。蓝箭头代表参数更新，绿箭头代表梯度传播。最右侧还画出了优化器状态与主存之间的分页。
+qlora-fig-7:
+  image: qlora-fig-7.png
+  width: 1596
+  height: 966
+  source: QLoRA 会议版 · 图 7 · PDF 第 27 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf#page=27
+  caption: 用正态分布分位点构造非均匀的量化值，在正负两组之间插入零，再把最大绝对值归一到 1。图下方列出构造步骤。
+qlora-fig-8:
+  image: qlora-fig-8.png
+  width: 1416
+  height: 1062
+  source: QLoRA 会议版 · 图 8 · PDF 第 28 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf#page=28
+  caption: 每根柱子的高度都归一到 100%，实际容量标在横轴。作者只估算部分输入梯度，序列长度为 512，批量为 1。
