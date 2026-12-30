@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "技术报告 dots|dots.scribe Technical Report"
-description: "对读 160 场远场会议、长短录音对照和新增 Mini 成绩，复算同一句插话的时间覆盖。"
+description: "按 v2 补全 Mini 的人数正确率，比较 160 场远场会议、六组长短录音和 12 场超长测试。"
 model: dots
 lang: zh-CN
 date: 2026-12-24 00:00:00 +0800
@@ -14,7 +14,7 @@ permalink: /technical-reports/dots-scribe/
 
 # {{ page.title | escape }}
 
-dots.scribe Team · [arXiv:2612.37240v1](https://arxiv.org/abs/2612.37240v1) · 2026-12-22 提交 · [原文 PDF](https://arxiv.org/pdf/2612.37240v1) · [12 月 23 日 Mini 补充，作者仓库 04e89be](https://github.com/studio-dots-ai/dots.scribe/tree/04e89bea7327040fbbe848d9211a088f6c117b7f)
+dots.scribe Team · [arXiv:2612.37240v1](https://arxiv.org/abs/2612.37240v1) · [12 月 26 日修订版 v2](https://arxiv.org/abs/2612.37240v2) · [修订版 PDF](https://arxiv.org/pdf/2612.37240v2) · [12 月 23 日 Mini 补充，作者仓库 04e89be](https://github.com/studio-dots-ai/dots.scribe/tree/04e89bea7327040fbbe848d9211a088f6c117b7f)
 
 <div id="study" class="reading-point"></div>
 
@@ -50,7 +50,7 @@ dots.scribe Team · [arXiv:2612.37240v1](https://arxiv.org/abs/2612.37240v1) · 
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 7 · AMI，短录音 602 段，长会议 56 场，错误率 % ↓">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v1#page=17">表 7 · AMI，短录音 602 段，长会议 56 场，错误率 % ↓ ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v2#page=19">表 7 · AMI，短录音 602 段，长会议 56 场，错误率 % ↓ ↗</a></caption>
     <thead><tr><th scope="col">输入</th><th scope="col">短 cpWER</th><th scope="col">短 DER</th><th scope="col">长 cpWER</th><th scope="col">长 DER</th></tr></thead>
     <tbody>
       <tr><th scope="row">无标记</th><td>21.85</td><td>19.64</td><td>35.11</td><td>29.72</td></tr>
@@ -68,7 +68,7 @@ dots.scribe Team · [arXiv:2612.37240v1](https://arxiv.org/abs/2612.37240v1) · 
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 2 · 三个语料等权，分列为监督微调 → 完整系统，单位为 %">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v1#page=12">表 2 · 三个语料等权，分列为监督微调 → 完整系统，单位为 % ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v2#page=13">表 2 · 三个语料等权，分列为监督微调 → 完整系统，单位为 % ↗</a></caption>
     <thead><tr><th scope="col">指标</th><th scope="col">短片段</th><th scope="col">长会议</th></tr></thead>
     <tbody>
       <tr><th scope="row">逐人转写错误率 ↓</th><td>17.69 → 14.93</td><td>18.90 → 13.68</td></tr>
@@ -84,16 +84,16 @@ dots.scribe Team · [arXiv:2612.37240v1](https://arxiv.org/abs/2612.37240v1) · 
 
 ## 盲测中的三个选择
 
-表 3 使用 160 场会议，含 9,482 个持续至少 0.6 秒的重叠事件。下表单位均为百分比。tcpWER 和 DER 越低越好，SOR 和人数完全正确率越高越好。Mini 数据取自作者仓库，原论文表 3 只收录了其中的前两行模型。
+表 3 使用 160 场会议，含 9,482 个持续至少 0.6 秒的重叠事件。下表单位均为百分比。tcpWER 和 DER 越低越好，SOR 和人数完全正确率越高越好。12 月 26 日的 v2 把 Mini 纳入正式比较，补齐了初版未列的人数正确率。本文表 2、3、6、7 采用修订版页码，原架构图与数据合成图仍可对照初版。
 
-<div class="evidence-scroll" role="region" tabindex="0" aria-label="表 3 与作者仓库的 Mini 补充 · CHiME-8 NOTSOFAR-1 单通道盲测，各列单位为 %">
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="v2 表 3 · CHiME-8 NOTSOFAR-1 单通道盲测，各列单位为 %">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v1#page=14">表 3 与作者仓库的 Mini 补充 · CHiME-8 NOTSOFAR-1 单通道盲测，各列单位为 % ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v2#page=15">v2 表 3 · CHiME-8 NOTSOFAR-1 单通道盲测，各列单位为 % ↗</a></caption>
     <thead><tr><th scope="col">模型</th><th scope="col">tcpWER ↓</th><th scope="col">DER ↓</th><th scope="col">SOR ↑</th><th scope="col">人数正确率 ↑</th></tr></thead>
     <tbody>
       <tr><th scope="row">GPT-6.3 Astra</th><td>22.76</td><td>12.25</td><td>29.57</td><td>96.25</td></tr>
       <tr><th scope="row">dots.scribe 30B</th><td>23.25</td><td>5.43</td><td>91.90</td><td>83.12</td></tr>
-      <tr><th scope="row">Mini</th><td>25.56</td><td>6.26</td><td>93.02</td><td>—</td></tr>
+      <tr><th scope="row">Mini</th><td>25.56</td><td>6.26</td><td>93.02</td><td>68.75</td></tr>
     </tbody>
   </table>
 </div>
@@ -102,9 +102,32 @@ dots.scribe Team · [arXiv:2612.37240v1](https://arxiv.org/abs/2612.37240v1) · 
 
 NOTSOFAR-1 单通道盲测中，30B 比 Astra 少 6.82 个点的说话人分离错误，人数识别正确率却低 13.13 个点。少量时长很短的额外说话人足以改变整场人数，按时间计的代价却很小。这个解释还需要逐场验证。
 
-{% include paper-figure.html id="dots-scribe-fig-6" %}
+{% include paper-figure.html id="dots-scribe-v2-fig-6" %}
 
-Mini 以 Qwen3-ASR-1.7B 为基础，经 30B 蒸馏和强化学习，成绩来自 BF16、XGrammar 和 AntiRep 的组合。盲测上它比 30B 多找回 1.12 个百分点的持续重叠事件，限时词错率高 2.31 个百分点。在上述六个长短划分的平均值上，Mini 的重叠召回又低了 3.15 个百分点。仓库说 Mini 可以尝试单次 40 分钟，同时说明这一长度评测还未完成，推荐按 20 分钟处理。
+### Mini 学到了什么
+
+Mini 从 Qwen3-ASR-1.7B 初始化，1.7B 指语言主干，加上语音编码器合计约 2.35B。作者先让它向 30B 学习发言人归属与重叠处理，再用 GSPO-token 训练。稠密主干无需回放专家路由。盲测时同时启用 BF16、XGrammar 格式约束和 AntiRep 重复抑制，论文没有单独关掉每项的消融。
+
+按表 3，Mini 的持续重叠召回高 1.12 个百分点，限时词错率也高 2.31 个百分点。人数正确率从 83.12% 降到 68.75%。[第 16 页](https://arxiv.org/pdf/2612.37240v2#page=16)按人数拆开后，七人会只有 16 场，30B 与 Mini 的 DER 分别为 10.22% 和 14.40%。若要自动分派纪要中的责任人，这个差距比多找回几次插话更值得核对。
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="v2 表 2 · AMI、AliMeeting、AISHELL-4 等权宏平均，单位 %，长短划分共享源录音">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v2#page=13">v2 表 2 · AMI、AliMeeting、AISHELL-4 等权宏平均，单位 %，长短划分共享源录音 ↗</a></caption>
+    <thead><tr><th scope="col">长度与模型</th><th scope="col">限时词或字错率 ↓</th><th scope="col">DER ↓</th><th scope="col">重叠 F1 ↑</th><th scope="col">SOR ↑</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">短 · 30B</th><td>15.13</td><td>6.53</td><td>76.08</td><td>84.39</td></tr>
+      <tr><th scope="row">短 · Mini</th><td>15.62</td><td>6.30</td><td>77.41</td><td>84.10</td></tr>
+      <tr><th scope="row">长 · 30B</th><td>14.12</td><td>6.03</td><td>75.92</td><td>84.74</td></tr>
+      <tr><th scope="row">长 · Mini</th><td>14.80</td><td>6.22</td><td>76.79</td><td>78.75</td></tr>
+      <tr><th scope="row">六组 · 30B</th><td>14.62</td><td>6.28</td><td>76.00</td><td>84.57</td></tr>
+      <tr><th scope="row">六组 · Mini</th><td>15.21</td><td>6.26</td><td>77.10</td><td>81.43</td></tr>
+    </tbody>
+  </table>
+</div>
+
+换到三种语料的六个划分，按印刷值相减，Mini 的 SOR 低 3.14 个百分点。短片只差 0.29 个点，约十分钟的长会差 5.99 个点。两个时长下 Mini 的重叠 F1 都略高，说明按时长比较和按事件计数会改变结论。
+
+[第 2.6 节](https://arxiv.org/pdf/2612.37240v2#page=8)另测了 12 场 31–40 分钟会议。BF16 下全部生成完毕，11 场报对人数。这里只查截断和人数，缺少同批转写错误率，作者仍建议按 20 分钟分段。详见 [Mini 的蒸馏、解码约束与时长测试](/blogs/multimodal/dots-scribe-mini/)。
 
 ## 一个说话人会被拆成几个人
 
@@ -112,7 +135,7 @@ Mini 以 Qwen3-ASR-1.7B 为基础，经 30B 蒸馏和强化学习，成绩来自
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 6 · 共 17,735 条，前两列分数为英文 WER 或中文 CER，均为 % ↓">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v1#page=17">表 6 · 共 17,735 条，前两列分数为英文 WER 或中文 CER，均为 % ↓ ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2612.37240v2#page=18">表 6 · 共 17,735 条，前两列分数为英文 WER 或中文 CER，均为 % ↓ ↗</a></caption>
     <thead><tr><th scope="col">单人测试集</th><th scope="col">纯转写</th><th scope="col">JSON 转写</th><th scope="col">错分为多人 %</th></tr></thead>
     <tbody>
       <tr><th scope="row">LibriSpeech clean</th><td>1.54</td><td>1.56</td><td>0.61</td></tr>
@@ -127,7 +150,7 @@ Mini 以 Qwen3-ASR-1.7B 为基础，经 30B 蒸馏和强化学习，成绩来自
 
 ## 最容易漏掉的一次核验
 
-附录表 9 给出一段录音，人工标注有 1.52 秒重叠，30B 模型报了 1.60 秒。逐段求交，只有 **0.95 秒**落在相同位置。[按原始区间重算](/blogs/evaluation/overlap-recall/)还会看到，恰好被 0.6 秒门槛选中的那次长插话，只被覆盖了约 46%。挑选会议工具时，我会先查看这类片段，再决定能否接受自动生成的发言顺序。本文未运行模型或重测音频。
+[附录表 9](https://arxiv.org/pdf/2612.37240v2#page=27) 给出一段录音，人工标注有 1.52 秒重叠，30B 模型报了 1.60 秒。逐段求交，只有 **0.95 秒**落在相同位置。[按原始区间重算](/blogs/evaluation/overlap-recall/)还会看到，恰好被 0.6 秒门槛选中的那次长插话，只被覆盖了约 46%。挑选会议工具时，我会先查看这类片段，再决定能否接受自动生成的发言顺序。本文未运行模型或重测音频。
 
 <div id="open-question" class="reading-point"></div>
 

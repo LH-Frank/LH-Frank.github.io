@@ -99,7 +99,11 @@ permalink: /technical-reports/qwen4-35b-a3b/
 
 ## 架构论文导读
 
-2026 年 12 月 29 日复核时，[官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)的架构引用仍指向 Qwen3.8-Next。另有 Valendra Tech 团队的 [SherryOmni 语音接口实验](/blogs/multimodal/sherryomni/)，用此前适配过的 Qwen4 接收连续语音。该实验能说明帧配对、投影与输入顺序的作用，不能据此推断官方基座原生采用了相同的语音模块。
+2026 年 12 月 30 日核对了[模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)和 [Qwen4 仓库内的技术报告原件](https://github.com/QwenLM/Qwen4/blob/4f58f4ddd855bedaf7eadcd53bbbb1b3362cecff/tech_report.pdf)。文件名是 `tech_report.pdf`，首页日期为 2026 年 8 月 26 日，题名为 *On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability*。它给出的消融属于前代。本次仍未查到独立的 Qwen4-35B-A3B 技术报告。
+
+关于这个检查点怎样使用视觉示例，NAVER 在 [HyperCLOVA X Omni 报告表 18](https://arxiv.org/pdf/2612.43893v1#page=57)中把同样两例的 VL-ICL 输入从一条消息改为多轮问答，Qwen4 得分从 45.1 到 69.2。运行图表问答对照时，除了固定图片，还要[固定示例如何分轮](/blogs/pre-training/in-context-bundles/)。这是外部评测，无法据此推断 Qwen4 的训练配方。
+
+另有 Valendra Tech 团队的 [SherryOmni 语音接口实验](/blogs/multimodal/sherryomni/)，用此前适配过的 Qwen4 接收连续语音。该实验能说明帧配对、投影与输入顺序的作用，不能据此推断官方基座原生采用了相同的语音模块。
 
 跨代对照可从 [Qwen2 的 KV 缓存]({{ '/technical-reports/qwen2/' | relative_url }})、[Qwen2.5-1M 的稀疏预填充]({{ '/technical-reports/qwen2-5-1m/' | relative_url }}) 和 [Qwen3.8-Next 的注意力消融]({{ '/technical-reports/qwen3-8-next/' | relative_url }}) 读起。图表问答的视觉侧证据见 [Qwen3-VL 的 DeepStack 实验]({{ '/technical-reports/qwen3-vl/' | relative_url }})。
 

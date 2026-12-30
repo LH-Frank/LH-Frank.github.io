@@ -1979,3 +1979,108 @@ qlora-fig-8:
   source: QLoRA 会议版 · 图 8 · PDF 第 28 页
   url: https://proceedings.neurips.cc/paper_files/paper/2023/file/1feb87871436031bdc0f2beaa62a049b-Paper-Conference.pdf#page=28
   caption: 每根柱子的高度都归一到 100%，实际容量标在横轴。作者只估算部分输入梯度，序列长度为 512，批量为 1。
+hyperclova-omni-fig-1:
+  image: hyperclova-omni-fig-1.png
+  width: 1840
+  height: 796
+  source: HyperCLOVA X Omni v1 · 图 1 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=4
+  caption: 视频分成画面和音轨。模型把工具调用写成结构化文本，工具在外部执行，右侧的回线把结果送回下一轮。
+hyperclova-omni-fig-2:
+  image: hyperclova-omni-fig-2.png
+  width: 1804
+  height: 480
+  source: HyperCLOVA X Omni v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=5
+  caption: 从左到右看视觉塔接过的三种监督。中间的小语言模型只参与看图描述和文字识别，最后由主干接手。
+hyperclova-omni-fig-3:
+  image: hyperclova-omni-fig-3.png
+  width: 1840
+  height: 384
+  source: HyperCLOVA X Omni v1 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=6
+  caption: 虚线是训练语音编码器时使用的 CTC 头。部署时读上面的实线，投影后再对相邻两帧取平均。
+hyperclova-omni-fig-4:
+  image: hyperclova-omni-fig-4.png
+  width: 1872
+  height: 328
+  source: HyperCLOVA X Omni v1 · 图 4 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=7
+  caption: 上路压缩语言主干，下路压缩视觉塔。两路汇合训练出 Edge，再从 Edge 裁剪并训练出只返回决策的 Decisions。
+hyperclova-omni-fig-5:
+  image: hyperclova-omni-fig-5.png
+  width: 1824
+  height: 600
+  source: HyperCLOVA X Omni v1 · 图 5 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=10
+  caption: 横向看主干的五个阶段，上下两路分别带来三位文本教师和三位多模态教师。末尾的权重合并与两次定向修改见报告第 3.7 节。
+hyperclova-omni-fig-7:
+  image: hyperclova-omni-fig-7.png
+  width: 1900
+  height: 1144
+  source: HyperCLOVA X Omni v1 · 图 7 · PDF 第 22 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=22
+  caption: 四轮选择把 888 秒缩到 279–283 秒。示例来自 Sintel（2010，© Blender Foundation，CC BY 3.0），不在测试集内。原图保留影片署名。
+hyperclova-omni-fig-8:
+  image: hyperclova-omni-fig-8.png
+  width: 1888
+  height: 712
+  source: HyperCLOVA X Omni v1 · 图 8 · PDF 第 23 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=23
+  caption: 中间两幅是同一批 VL-ICL 任务。左侧把例子写在一个用户消息内，右侧让每个例子占一轮问答。个别末点实际只用五例，见表 18 脚注。
+hyperclova-omni-fig-12:
+  image: hyperclova-omni-fig-12.png
+  width: 1896
+  height: 668
+  source: HyperCLOVA X Omni v1 · 图 12 · PDF 第 30 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=30
+  caption: 左侧按策略比较执行范围和回复是否都正确。右侧只统计连续对话中的第一轮，两个面板的分母与成功条件不同。
+hyperclova-omni-fig-15:
+  image: hyperclova-omni-fig-15.png
+  width: 1880
+  height: 636
+  source: HyperCLOVA X Omni v1 · 图 15 · PDF 第 37 页
+  url: https://arxiv.org/pdf/2612.43893v1#page=37
+  caption: 左图中，原始观察留在各自的工作上下文，向上返回文字报告。右图再引入一级分派，报告逐级汇总。
+dots-scribe-v2-fig-6:
+  image: dots-scribe-v2-fig-6.png
+  width: 2320
+  height: 885
+  source: dots.scribe v2 · 图 6 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2612.37240v2#page=15
+  caption: 左图把 Mini 放回盲测的限时词错率排序，中图按发言人数分组。右图跨四组长录音汇总，横轴为分离错误率，纵轴为持续重叠召回。
+mae-fig-1:
+  image: mae-fig-1.png
+  width: 1235
+  height: 700
+  source: MAE v3 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/2111.06377v3#page=1
+  caption: 左侧只把可见图块送入深编码器。中间补齐灰色的遮挡标记，再把完整序列交给轻量解码器还原像素。
+mae-fig-5:
+  image: mae-fig-5.png
+  width: 1140
+  height: 650
+  source: MAE v3 · 图 5 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2111.06377v3#page=4
+  caption: 横轴是遮挡率。上图更新整个编码器，下图冻结编码器，只训练线性分类器。两图纵轴刻度不同。
+mae-fig-9:
+  image: mae-fig-9.png
+  width: 1145
+  height: 515
+  source: MAE v3 · 图 9 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2111.06377v3#page=7
+  caption: 横轴是允许微调的末端块数。最左端冻结全部编码器，最右端开放全部 24 个块，蓝线和灰线的高低次序在起点之后改变。
+swin-fig-3:
+  image: swin-fig-3.png
+  width: 2056
+  height: 612
+  source: Swin Transformer v2 · 图 3 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2103.14030v2#page=4
+  caption: 左侧看 Swin-T 的四级分辨率和块数。右侧把连续两个块展开，先用固定窗口，再平移分区，外面的两条残差路径保持不变。
+swin-fig-4:
+  image: swin-fig-4.png
+  width: 1240
+  height: 335
+  source: Swin Transformer v2 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2103.14030v2#page=5
+  caption: 循环移位将边缘碎片拼入规整窗口。颜色不同且原本不相邻的区域会被掩码隔开，计算后再移回原位。

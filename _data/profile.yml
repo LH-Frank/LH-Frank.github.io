@@ -29,6 +29,11 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-30"
+      model: HyperCLOVA
+      title: "HyperCLOVA X Omni｜点得准，就能办完一件事吗？"
+      url: /technical-reports/hyperclova-x-omni/
+      detail: "对读 692 个网页任务、289 题成本回放和六条操作策略，追踪从截图到执行前确认的每个环节。"
     - date: "2026-12-29"
       model: FactorLLM
       title: "FactorLLM 1.0｜三组各 200 条，哪一组教会了模型写公式？"
@@ -53,7 +58,7 @@ technical-report:
       model: dots
       title: "dots.scribe｜词错率相近，谁听见了同时说话的人？"
       url: /technical-reports/dots-scribe/
-      detail: "对读 160 场远场会议、长短录音对照和新增 Mini 成绩，复算同一句插话的时间覆盖。"
+      detail: "按 v2 补全 Mini 的人数正确率，比较 160 场远场会议、六组长短录音和 12 场超长测试。"
     - date: "2026-12-24"
       model: KT
       title: "Mi:dm K 3.0 Pro｜函数调用更准，任务却完成得更少？"
