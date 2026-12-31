@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en" class="transparent alicloud back-to-top new_default light" traceid="9b66d19717986826962875706d">
+<link rel="stylesheet" href="//g.alicdn.com/aliyun-help/help-portal-fe/0.12.66/css/index.css" />
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<meta name="spm-id" content="a2c63">
+<meta name="data-spm" content="a2c63" />
+<meta name="aplus-core" content="aplus.js">
+<meta name="aplus-ajax" content="chksum">
+<meta name="aplus-waiting" content="MAN">
+<meta name="aplus-pvhash" content="1">
+ <!-- MINOR_LANG_ENTRY_GATE：vi/th 入口暂关；开放时把码追加到下方 content 并同步 Constants 卡点列表 -->
+<meta name="kloud:supported-langs" content="en,zh,tc,ja,id,pt-BR,fr,es,tr,ko,de"/>
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="aplus-rhost-v" content="sg.mmstat.com">
+<meta name="aplus-rhost-g" content="sg.mmstat.com">
+<title>
+ Qwen-Image image generation and editing text-to-image image-to-image API calling methods - Alibaba Cloud Model Studio - Alibaba Cloud Documentation Center
+
+</title>
+ <meta name="keywords" content="Qwen API,image generation,image editing,qwen-image-2.1-pro,qwen-image-2.1-turbo,qwen-image-3.5,qwen-image-3.0,text-to-image,image-to-image,OpenAI compatible">
+ <meta name="description" content="Use the OpenAI-compatible API or DashScope API to generate images from text or edit reference images with Qwen-Image.">
+ <script>
+window.globalData = {
+website: "intl",
+language: "en",
+nodeId:"3047054",
+channel: "",
+notfound: "",
+statusCode: "",
+errorType: ""
+};
+// UT的全局配置变量，在CDN加载前配置
+window.$ACE_TRACKER_CONFIG = {
+enableHistory: true,
+enableHash: false
+};
+</script>
+<!-- <base href="https://www.alibabacloud.com">-->
+<link rel="canonical" href="https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference"/>
+ <meta property="og:title" content="Qwen-Image Generation and Editing API Reference - Alibaba Cloud" />
+ <meta property="og:type" content="website" />
+ <meta property="og:url" content="https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference" />
+ <meta property="og:image" content="https://img.alicdn.com/tfs/TB1xpNqnmslXu8jSZFuXXXg7FXa-1200-630.png_.webp" />
+ <meta property="og:description" content="Use the OpenAI-compatible API or DashScope API to generate images from text or edit reference images with Qwen-Image." />
+ <link rel="shortcut icon" href="//img.alicdn.com/tfs/TB1ugg7M9zqK1RjSZPxXXc4tVXa-32-32.png"/>
+<link rel="stylesheet" href="https://o.alicdn.com/fund/alicloud-pure-layout/css/index.min.css" />
+ <link
+rel="icon"
+href="https://img.alicdn.com/imgextra/i2/O1CN01TFs5Qw27uYvfA6gib_!!6000000007857-55-tps-32-32.svg"
+type="image/x-icon"
+/>
+</head>
+<body data-spm="" class="HAS_ALPS_RESOURCE"><script>
+with(document)with(body)with(insertBefore(createElement("script"),firstChild))setAttribute("exparams","category=&userid=&aplus&yunid=&&trid=9b66d19717986826962875706d&asid=AQAAAABIuDVrFGxtegAAAABFs5YfU+XCzQ==",id="tb-beacon-aplus",src=(location>"https"?"//g":"//g")+".alicdn.com/alilog/mlog/aplus_v2.js")
+</script>
+
+ <script async src="https://o.alicdn.com/fund/alicloud-pure-layout/index.js"></script>
+
+<div id="app">
+<div class="aliyun-app-layout">
+
+<!-- docId:3047054 -->
+<input type="hidden" id="website" value="intl">
+<div class="products-wrapper$tip" data-spm="879954">
+<section id="products" class="intl-product container">
+<div class="row">
+<div class="col-lg-3 col-md-3 col-sm-4 col-xs-12" id="navDocument">
+<div class="doc-nav">
+<a class="doc-center" href="/help/en">
+<i class="icon-docs icon-docs-back"></i>
+Document Center
+</a>
+</div>
+<div class="placeholder-ele">&nbsp;</div>
+</div>
+<div class="col-lg-7 col-md-7 col-sm-8 col-xs-12 doc-content">
+<div class="all-products action" id="J_AllProducts">
+<div class="all-products-head">
+<div class="all-products-title">All Products</div>
+<div class="all-products-search-wrapper">
+<div class="all-products-search focus">
+<input autocomplete="off" class="all-products-search-box-input" id="J_AllProductsSearch" placeholder="Search Product" data-spm-anchor-id="a2c4g.11186623.6.i0.1f753945H9RVzu">
+<i class="icon-search icon-docs icon-docs-search"></i>
+<ul class="all-products-search-result" style="display: none;">
+</ul>
+</div>
+</div>
+</div>
+<div class="all-products-body" id="J_AllProductsBody"></div>
+</div>
+<div class="search-product-modal">
+Search
+</div>
+<div class="breadcrumbs-top" data-spm="a1">
+<div class="row nav-breadcrumb">
+ <div class="col-md-12 hidden-sm hidden-xs">
+<ul class="breadcrumb text-sm">
+<li><a class="active" title="Document Center" href="/help/en">Document Center</a></li>
+ <li><a class="active" title="Alibaba Cloud Model Studio" href="/help/en/model-studio/">Alibaba Cloud Model Studio</a></li>
+ <li><a class="active" title="Model API" href="/help/en/model-studio/model-api-reference/">Model API</a></li>
+ <li><a class="active" title="Image Generation" href="/help/en/model-studio/image-generation/">Image Generation</a></li>
+ <li><a class="active" title="Qwen" href="/help/en/model-studio/qwen-image-api-reference/">Qwen</a></li>
+ <li><a class="active" title="Qwen-Image Generation and Editing" href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference">Qwen-Image Generation and Editing</a></li>
+ </ul>
+</div>
+ <div class="col-md-4 col-sm-12">
+<button type="button" class="navbar-toggle bc mr0" data-toggle="collapse"
+data-target="#sideMenu-mobile">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+all-products-head <span class="icon-bar"></span>
+</button>
+</div>
+</div>
+<form class="search-bar clearfix" method="GET" action="/s/en">
+<input type="hidden" name="type" value="doc"/>
+<div class="select">
+<p class="select-text">
+<span class="placeholder">This Product</span>
+<i class="icon-docs icon-docs-selected"></i>
+</p>
+<ul class="select-options" style="display:none;">
+<li class="option selected" data-value="h_pid_$productId">This Product</li>
+<li class="option" data-value="">All Products</li>
+</ul>
+<input type="hidden" name="rangeinfo" value="h_pid_2400256"/>
+</div>
+<input autocomplete="off" class="search-key" type="text" placeholder="Search by keyword" name="k"/>
+<ul class="help-top-search-result" style="display: block;"></ul>
+<button class="search-submit" type="submit">
+<i class="icon-docs icon-docs-search"></i>
+</button>
+<div class="collapse-menus select">
+<p class="select-text">
+<span class="placeholder">Alibaba Cloud Model Studio:Qwen-Image Generation and Editing API Reference</span>
+<i class="icon-docs icon-docs-more"></i>
+</p>
+</div>
+</form>
+</div>
+<header id="header-faq" class="clearfix">
+<a class="doc-center" href="/help/en">
+<i class="icon-docs icon-docs-back"></i>
+Document Center
+</a>
+<div class="download-links">
+ </div>
+<h1 class="page-title">Alibaba Cloud Model Studio:Qwen-Image Generation and Editing API Reference</h1>
+<div class="doc-status">
+Last Updated:Dec 30, 2026
+</div>
+</header>
+<article class="product-description markdown-body">
+<div lang="en" class="icms-help-docs-content">
+<div lang="en" class="icms-help-docs-content"><p data-tag="shortdesc" class="shortdesc">Use the OpenAI-compatible API or DashScope API to generate images from text or edit reference images with Qwen-Image.</p><h2 id="scope">Scope <span id="hh01scope-title"></span> <span id="6740266-prereq"></span> <span id="6740266-model-title"></span> <span id="6740266-model-overview"></span> <span id="model-overview"></span></h2>
+<p>Qwen-Image 3.5, 3.0, and 2.1 use the same endpoints. Choose an endpoint based on the <a href="/help/en/model-studio/qwen-image-edit-guide#435d878036n1t">regions and deployment scopes supported by your model</a>.</p>
+<div class="note note-note"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Note</strong>In the console, select the region that matches the endpoint. Replace <code>{WorkspaceId}</code> in the endpoint with your <a href="https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/workspace">workspace ID</a> and set the <code>DASHSCOPE_API_KEY</code> environment variable to the <a href="https://modelstudio.console.alibabacloud.com/ap-southeast-1/model/settings/api-key">API key</a> for that workspace.</p></div></div>
+<h2 id="access-methods">Access Methods <span id="6740266-access-title"></span></h2>
+<table style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:28%"/><col style="width:72%"/></colgroup><thead><tr><th><p><strong>Access Method</strong></p></th><th><p><strong>Applicable Scenario</strong></p></th></tr></thead><tbody><tr><td><p><a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-openai-title">OpenAI compatibility</a></p></td><td><p>For applications already developed based on the OpenAI Images protocol or the OpenAI SDK, you only need to switch <code>base_url</code> and <code>model</code> to integrate. Only synchronous calls are supported; image input supports public URLs and Base64.</p></td></tr><tr><td><p><a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-sync-title">DashScope synchronous call</a></p></td><td><p>Recommended method with the most complete features. Supports both public URL and Base64 image input.</p></td></tr><tr><td><p><a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-async-title">DashScope asynchronous call</a></p></td><td><p>Batch generation, or scenarios where you do not want to occupy a connection for a long time. After submitting a task, poll the results via <code>task_id</code>.</p></td></tr></tbody></table>
+<h2 id="openai-compatibility">OpenAI compatibility <span id="6740266-openai-title"></span></h2>
+<p>If your application has already been built on the OpenAI Images protocol or the OpenAI SDK, you can call Qwen-Image Generation and Editing through the OpenAI compatibility mode without restructuring your requests. Text-to-image (T2I) and image-to-image/image editing (I2I) share the same endpoint: <strong>omit</strong><code>image</code><strong> for text-to-image, pass </strong><code>image</code><strong> for image-to-image</strong>.</p>
+<div class="note note-note"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Note</strong>The OpenAI compatibility mode is a <strong>synchronous, non-streaming</strong> endpoint. Image-to-image is implemented through the <code>image</code> extension field of the <code>/images/generations</code> endpoint, and <strong>does not use</strong> the multipart file upload form of the official OpenAI <code>/images/edits</code>. The following capabilities are currently not supported: asynchronous calls, streaming output, partial image, <code>/images/edits</code>, multipart, and mask. For asynchronous calls, use <a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-async-title">DashScope asynchronous call</a>.</p></div></div>
+<h3 id="url">URL <span id="6740266-openai-url-title"></span></h3>
+<section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs" class="tabbed-content-box section"><section id="singapore" class="section"><h4 id="singapore-h4">Singapore</h4><p>HTTP request URL: <code>POST https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations</code></p><p>base_url configured for SDK calls: <code>https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1</code></p></section><section id="united-states-virginia" class="section"><h4 id="united-states-virginia-h4">United States (Virginia)</h4><p>HTTP request URL: <code>POST https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/compatible-mode/v1/images/generations</code></p><p>base_url configured for SDK calls: <code>https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/compatible-mode/v1</code></p></section><section id="china-beijing" class="section"><h4 id="china-beijing-h4">China (Beijing)</h4><p>HTTP request URL: <code>POST https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/images/generations</code></p><p>base_url configured for SDK calls: <code>https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1</code></p></section><section id="hong-kong-china" class="section"><h4 id="hong-kong-china-h4">Hong Kong (China)</h4><p>HTTP request URL: <code>POST https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/compatible-mode/v1/images/generations</code></p><p>base_url configured for SDK calls: <code>https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/compatible-mode/v1</code></p></section><section id="germany-frankfurt" class="section"><h4 id="germany-frankfurt-h4">Germany (Frankfurt)</h4><p>HTTP request URL: <code>POST https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/compatible-mode/v1/images/generations</code></p><p>base_url configured for SDK calls: <code>https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/compatible-mode/v1</code></p></section><section id="japan-tokyo" class="section"><h4 id="japan-tokyo-h4">Japan (Tokyo)</h4><p>HTTP request URL: <code>POST https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations</code></p><p>base_url configured for SDK calls: <code>https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/compatible-mode/v1</code></p></section></section>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h3>Request parameters <span id="6740266-openai-req-params-title"></span></h3><h4>Request headers <span id="6740266-openai-headers-h4"></span></h4><p><strong>Content-Type</strong><code>string</code><strong> (required)</strong></p><p>Request content type. This parameter must be set to <code>application/json</code>.</p><p><strong>Authorization</strong><code>string</code><strong> (required)</strong></p><p>Request authentication. The API uses the Alibaba Cloud Bailian API Key for authentication. Example value: Bearer sk-xxxx.</p><h4>Request Body <span id="6740266-openai-body-h4"></span></h4><p>Unlike the DashScope protocol, in OpenAI compatible mode all parameters are <strong>flattened at the top level of the request body</strong>, without the <code>input</code> and <code>parameters</code> nested structures.</p><p><strong>model</strong> <code>string</code> <strong> (required)</strong></p><p>The model ID. Valid values are qwen-image-3.5, qwen-image-3.0-pro, qwen-image-3.0, qwen-image-2.1-pro, and qwen-image-2.1-turbo.</p><p><strong>response_format</strong> <code>string</code> (optional)</p><p>The format of the returned image. The default is <code>url</code>.</p><ul>
+<li><code>url</code> returns a temporary signed URL in <code>data[].url</code>.</li>
+<li><code>b64_json</code> returns raw Base64 data in <code>data[].b64_json</code> without a URL or data URI prefix.</li>
+</ul><p>When <code>response_format</code> is <code>b64_json</code>, <code>n</code> must be <code>1</code>.</p><p><strong>prompt</strong> <code>string</code> <strong> (required)</strong></p><p>Positive prompt, used to describe the content, style, and composition of the image you expect to generate or edit. Both Chinese and English are supported; no more than 4500 tokens is recommended. It cannot be an empty string.</p><p><strong>image</strong> <code>string</code><strong> or </strong><code>array</code> (optional)</p><p>The URL or Base64-encoded data of the input image. Omit this parameter for text-to-image generation. For editing, pass a string for one image or an array of strings for multiple images. Refer to images by their order in the array.</p><p>Qwen-Image 3.5 and the 2.1 series accept 1 to 10 reference images. The 3.0 series accepts 1 to 3.</p><p><strong>Note</strong>: Do not pass <code>null</code> or an empty array; otherwise a 400 error will be returned.</p><strong>Image requirements:</strong><ul>
+<li>Image formats: JPG, JPEG, PNG, BMP, TIFF, WEBP, and GIF.</li>
+<li>Image resolution: width and height must be between 1 and 8000 pixels; otherwise a 400 error will be returned. For best results, a range of 384 to 2048 pixels is recommended.</li>
+<li>Image aspect ratio: the ratio of the long side to the short side must not exceed 10:1.</li>
+<li>Image size: no more than 10 MB.</li>
+</ul><strong>Supported input formats</strong><ol>
+<li>Public URL: HTTP and HTTPS protocols are supported.</li>
+<li>Base64 encoding: the format is <code>data:{MIME_type};base64,{base64_data}</code>.</li>
+</ol><p><strong>n</strong> <code>integer</code> (Optional)</p><p>The number of images to generate. Specify an integer from <code>1</code> to <code>6</code>. The default is <code>1</code>. Passing a string such as <code>&quot;1&quot;</code> returns HTTP 400. When <code>response_format</code> is <code>b64_json</code>, <code>n</code> must be <code>1</code>.</p><p><strong>size</strong> <code>string</code> (optional)</p><p>Sets the resolution of the output image in the format <code>widthxheight</code>, for example <code>&quot;1024x1024&quot;</code>; <code>auto</code> can also be passed. If unspecified, the model automatically recommends a resolution based on the prompt.</p><div class="note note-warning"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Warning</strong>The OpenAI protocol uses the <strong>letter</strong> <code>x</code> <strong>as the separator</strong> (<code>1024x1024</code>), which differs from the asterisk <code>*</code> of the DashScope protocol (<code>1024*1024</code>); be sure to change it when migrating from DashScope.</p></div></div><ul>
+<li><strong>Text-to-image (T2I)</strong>: pixel area ranges from 512x512 to 2048x2048, with the aspect ratio limited from 1:8 to 8:1.</li>
+<li><strong>Image-to-image (I2I)</strong>: pixel area ranges from 512x512 to 2048x2048, with the aspect ratio limited from 1:8 to 8:1.</li>
+</ul><p><strong>negative_prompt</strong> <code>string</code> (Optional)</p><p>The negative prompt describes what to exclude from the image. Only the Qwen-Image 3.0 series supports this parameter.</p><p><strong>seed</strong> <code>integer</code> (Optional)</p><p>The random seed. Valid values range from <code>0</code> to <code>2147483647</code>. If omitted, the model selects a random seed. A fixed seed can make the results more consistent.</p><p><strong>prompt_extend</strong> <code>boolean</code> (Optional)</p><p>Whether to rewrite the prompt. The default is <code>true</code> (recommended). The model uses <code>prompt_extend_mode</code> to refine the prompt. Rewriting is especially useful for short descriptions.</p><p><strong>prompt_extend_mode</strong> <code>string</code> (Optional)</p><p>The prompt rewriting method. Applies only when <code>prompt_extend=true</code>. Qwen-Image 3.5 defaults to <code>agent</code>. The 3.0 and 2.1 series default to <code>direct</code>.</p><ul>
+<li><code>direct</code> enables Direct Prompt Enhancement (DPE) for both generation and editing. It suits most scenarios.</li>
+<li><code>agent</code> enables Agentic Prompt Enhancement (APE). Qwen-Image 3.5 supports it for generation and editing. The 3.0 and 2.1 series support it only for text-to-image generation. Using <code>agent</code> for editing with these models returns HTTP 400.</li>
+</ul><p><strong>enable_thinking</strong> <code>boolean</code> (Optional)</p><p>Whether to enable thinking during prompt rewriting. The default is <code>true</code>. This parameter applies only when <code>prompt_extend=true</code>. Thinking can improve image quality but increases generation time.</p><p><strong>consistent_edit</strong> <code>boolean</code> (Optional)</p><p>Whether to enable iterative editing. Applies only to image editing with Qwen-Image 3.5. The default is <code>false</code>. Only the boolean values <code>true</code> and <code>false</code> are valid. This parameter is mutually exclusive with <code>force_rgba</code>. For iterative editing, use RGB reference images and avoid requesting a transparent background in the prompt.</p><p>When set to <code>true</code>, the model requires a reference image and tries to preserve areas outside the requested edit. To continue editing, use the previous result as the reference image. If you provide multiple images, the model uses the first one after prompt rewriting as the base. To specify the base image, provide a single reference image.</p><p><strong>force_rgba</strong> <code>boolean</code> (Optional)</p><p>Whether to force RGBA output with an alpha channel. Applies only to Qwen-Image 3.5. The default is <code>false</code>. If set to <code>true</code>, the model outputs RGBA images even when prompt rewriting is disabled. This parameter is mutually exclusive with <code>consistent_edit</code>.</p><p><strong>watermark</strong> <code>boolean</code> (Optional)</p><p>Whether to add a visible watermark. The default is <code>false</code>.</p><div class="note note-note"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Note</strong><code>image</code>, <code>negative_prompt</code> (3.0 series only), <code>seed</code>, <code>prompt_extend</code>, <code>prompt_extend_mode</code>, <code>enable_thinking</code>, <code>consistent_edit</code> (3.5 only), <code>force_rgba</code> (3.5 only), and <code>watermark</code> are Model Studio extensions. Send them at the top level of the HTTP request body. With the OpenAI Python SDK, pass them in <code>extra_body</code>.</p></div></div></td><td><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-text-to-image-tab" type="radio" name="check-fig-code-group" checked=""/><label for="fig-code-group-text-to-image-tab">Text-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-text-to-image" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl --location &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+--data &#x27;{
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: &quot;The image is a vertical outdoor portrait photograph that conveys a warm afternoon street atmosphere from top to bottom. The upper-left and top areas are largely covered by dark green vines dotted with orange blossoms, the leaves hanging naturally from the building eaves; sunlit foliage shows yellow-green highlights while shaded leaves turn deep green, forming a dense yet soft layered background. In the upper-left to upper-middle area sits a dark blue horizontal signboard with a slightly dim, matte surface, bearing the words Il Messaggero in large white Gothic lettering; the text lies toward the upper left of the frame, lightly veiled by the foreground foliage, high in contrast, with decorative pointed terminals and stroke-width variation. Below the sign is the glass display window of a newsstand or bookstall: black metal frames divide the window into multiple rectangular panes stocked with newspapers, magazines, and book covers, most of them blurred beyond recognition by shallow depth of field and reflections, producing a background texture of pale paper interlaced with dark borders. The upper right of the frame is a strongly backlit zone: sunlight streams in from the far end of the street, the background buildings dissolve into beige-gray masses with soft edges, and a pronounced shallow depth of field takes hold. At center-right of the frame is a young adult woman shown from half-body to just above the knees; she turns back toward the camera with a smile, her body slightly rotated to the right, shoulders toward the viewer, posture naturally relaxed. She has long, dense black wavy hair whose strands are rimmed with golden backlight and whose ends flare out loosely to the right, light and airy. Her fair skin and softly oval face are set off by finely shaped brows, bright eyes with sheer eye makeup, distinct lashes, natural facial highlights, and soft coral-red lips; her smile shows her teeth in a warm, open expression. She wears small earrings and a black slim-strap backless dress in deep-black fabric with a clean silhouette, the thin straps running from the shoulders down a clearly outlined back. From the lower left to the middle of the frame, she cradles a large bouquet of roses in orange, apricot, pink, and pale peach; the petals curl in layer upon layer with sunlit edges, while green leaves and long stems drape below the bouquet, creating a sharp color contrast with the black dress. The background on the right is a sunlit city street in warm gray and golden tones; distant buildings, street furniture, and a blurred round red traffic sign occupy the lower-right distance, reduced by out-of-focus blur to mere blocks of color and outlines. The photograph as a whole carries a warm, film-like treatment with fine grain, soft contrast, and distinct backlit rim light; the woman is the visual focal point, while the newsstand, flowering vines, street, and sunlight together evoke a romantic, bright, urban-strolling atmosphere.&quot;,
+    &quot;size&quot;: &quot;1024x1024&quot;,
+    &quot;n&quot;: 1,
+    &quot;prompt_extend&quot;: true
+}&#x27;
+</code></pre></div><input id="fig-code-group-image-to-image-tab" type="radio" name="check-fig-code-group"/><label for="fig-code-group-image-to-image-tab">Image-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-image-to-image" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl --location &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+--data &#x27;{
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: &quot;Generate a high-end, urban-style portrait of a woman in which the subject fully preserves the facial features and the smooth, long black hair of the young woman in the input image. She takes off the original beige knit top and changes into an outfit of refined urban-professional elegance: a champagne-colored silk blouse with a fluid drape, topped with a sharply tailored dark gray casual blazer, and paired with matching high-waisted wide-leg trousers, an ensemble that is both capable and feminine. The scene is set in a modern, minimalist, upscale coffee shop: floor-to-ceiling glass windows open onto a glimpse of the bustling city outside; dark solid-wood tables and comfortable leather seating furnish the interior, and an open silver laptop, a document, and a steaming cup of Americano rest on the tabletop. The subject leans back lazily against the chair in a relaxed working pose: her body slightly reclined, one arm resting on the armrest, the other hand holding the coffee cup at the edge of the table, head slightly tilted, her gaze clear, composed, and faintly languid as she looks straight into the camera, with an elegant, confident smile on her lips. Her makeup is refined and appropriate for formal occasions: a sheer, clean base, crisp brow and eye lines, and a dusty-rose lipstick that brightens her complexion, projecting mature, intellectual charm. The lighting is soft afternoon daylight falling sideways through the floor-to-ceiling windows, laying delicate tonal transitions across the contours of her face and the folds of her clothes; the background falls into natural bokeh, with earth tones, gray, and warm white dominating the palette to create a serene, premium, story-rich urban-office atmosphere. The composition adopts the classic vertical three-quarter-length portrait view, with the subject placed just right of the visual center, well proportioned, crisp, and finely detailed.&quot;,
+    &quot;image&quot;: &quot;https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png&quot;,
+    &quot;size&quot;: &quot;1024x1024&quot;,
+    &quot;n&quot;: 1,
+    &quot;prompt_extend&quot;: true
+}&#x27;
+</code></pre></div><input id="fig-code-group-continue-editing-tab" type="radio" name="check-fig-code-group"/><label for="fig-code-group-continue-editing-tab">Continue editing</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-continue-editing" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code># Requires Bash and jq.
+(
+set -eo pipefail
+
+edit() {
+  jq -n --arg image &quot;$1&quot; --arg prompt &quot;$2&quot; &#x27;
+    {
+      model: &quot;qwen-image-3.5&quot;,
+      image: $image,
+      prompt: $prompt,
+      size: &quot;1536x1920&quot;,
+      prompt_extend: true,
+      prompt_extend_mode: &quot;agent&quot;,
+      consistent_edit: true
+    }&#x27; |
+  curl -sS --max-time 600 &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot; \
+    -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+    -H &quot;Content-Type: application/json&quot; \
+    --data-binary @- |
+  jq -er &#x27;.data[0].url // error(.error.message // .message // &quot;No image URL&quot;)&#x27;
+}
+
+# Round 1: Turn the daytime poster into a nighttime poster.
+original_url=&quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;
+night_prompt=&quot;Create a night edition of the same festival poster. Change the \
+“DAY” stamp to “NIGHT”. Replace the three ticket entries from \
+left to right with “18:00” over “Poetry”, “19:30” over “Shadow \
+Play”, and “21:00” over “Star Talks”. Keep the main title, \
+subtitle and date unchanged. Keep the cream ticket, perforated \
+edge, column dividers and type hierarchy. Turn daylight into a \
+deep indigo starry sky with a pale golden full moon behind the \
+clock tower on the right. Light the balloon from within, string \
+warm bulbs between the stalls and scatter glowing fireflies \
+over the pages. Preserve the position and proportions of the \
+book, balloon, yellow tram, clock tower and white origami \
+birds. Use light lettering against the dark sky.&quot;
+night_url=$(edit &quot;$original_url&quot; &quot;$night_prompt&quot;)
+printf &#x27;%s\n&#x27; &quot;$night_url&quot;
+
+# Round 2: Use the first result to change only the stamp background.
+stamp_prompt=&quot;Change only the background color of the stamp in the upper \
+right to teal. Keep the lettering, night sky, title, date, and \
+three schedule columns unchanged.&quot;
+final_url=$(edit &quot;$night_url&quot; &quot;$stamp_prompt&quot;)
+printf &#x27;%s\n&#x27; &quot;$final_url&quot;
+)
+</code></pre></div></div></td></tr></tbody></table>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h3>Response parameters <span id="6740266-openai-resp-title"></span></h3><p><strong>created</strong> <code>integer</code></p><p>The Unix timestamp (in seconds) of the response creation time.</p><p><strong>data</strong> <code>array</code></p><p>The list of generation results. When <code>n</code> is greater than 1, the array contains multiple elements.</p><section class="collapse expanded" id="accordion-property"><p>Property</p><div><p><strong>url</strong> <code>string</code></p><p><code>response_format=url</code>: The URL of the generated image, in PNG format. <strong>The link is valid for 24 hours</strong>. Download and save the image in a timely manner.</p><p><strong>b64_json</strong> <code>string</code></p><p>The Base64-encoded data of the image. Returned only when <code>response_format=b64_json</code>. It does not include the <code>data:image/...;base64,</code> prefix and can be decoded directly as Base64.</p></div></section><p><strong>usage</strong> <code>object</code></p><p>The resource usage of this call, returned only when the call succeeds. This is <strong>image input/output metering information, not token usage</strong>.</p><section class="collapse expanded" id="accordion-property-2"><p>Property</p><div><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-2" class="tabbed-content-box section"><section id="qwen-image-3-5-3-0" class="section"><h4 id="qwen-image-3-5-3-0-h4">Qwen-Image 3.5 / 3.0</h4><p><strong>output_width</strong> <code>integer</code></p><p>The width of the final output image (in pixels).</p><p><strong>output_height</strong> <code>integer</code></p><p>The height of the final output image (in pixels).</p><p><strong>input_image_count</strong> <code>integer</code></p><p>The number of input images in the user request. It is 0 for text-to-image (T2I); for image-to-image (I2I), the actual number of input images is returned. For Qwen-Image 3.5, this count includes previous results that you resubmit and excludes images retrieved during prompt rewriting.</p><p><strong>input_image_type</strong> <code>string</code></p><p>The metering tier of input images. Determined by the pixel area of the output resolution: area ≤ 2,250,000 is <code>qima_input_1k</code>, and area &gt; 2,250,000 is <code>qima_input_2k</code>.</p><p><strong>output_image_count</strong> <code>integer</code></p><p>The number of output images actually returned.</p><p><strong>output_image_type</strong> <code>string</code></p><p>The metering tier of output images. Determined by the pixel area of the output resolution: area ≤ 2,250,000 is <code>qima_output_1k</code>, and area &gt; 2,250,000 is <code>qima_output_2k</code>.</p></section><section id="qwen-image-2-1-series" class="section"><h4 id="qwen-image-2-1-series-h4">qwen-image-2.1 series</h4><p><strong>image_count</strong> <code>integer</code></p><p>The number of images generated by the model.</p><p><strong>width</strong> <code>integer</code></p><p>The width of the images generated by the model (in pixels).</p><p><strong>height</strong> <code>integer</code></p><p>The height of the images generated by the model (in pixels).</p></section></section></div></section><p><strong>error</strong> <code>object</code></p><p>The error message, returned only when the call fails.</p><section class="collapse expanded" id="accordion-property-3"><p>Property</p><div><p><strong>message</strong> <code>string</code></p><p>Details of the request failure.</p><p><strong>type</strong> <code>string</code></p><p>Error type, such as <code>invalid_request_error</code>.</p><p><strong>param</strong> <code>string</code></p><p>The name of the parameter that caused the error. It is <code>null</code> when the specific parameter cannot be identified.</p><p><strong>code</strong> <code>string</code></p><p>The error code of the request failure. For more information, see <a href="/help/en/model-studio/error-code">Error codes</a>.</p></div></section><div class="note note-note"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Note</strong>Unlike the DashScope protocol, OpenAI compatibility mode <strong>does not return</strong> <code>request_id</code> in the response body. Instead, the unique request identifier is returned via the HTTP response header <code>x-request-id</code>. When using the OpenAI Python SDK, you can read <code>response._request_id</code> from a successful response, or read <code>APIStatusError.request_id</code> when the request fails. Please provide this identifier when reporting issues.</p></div></div></td><td><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-3" class="tabbed-content-box section"><section id="task-executed-successfully" class="section"><h4 id="task-executed-successfully-h4">Task executed successfully</h4><p>The image URL is retained for only 24 hours and is automatically deleted after it expires. Be sure to save the generated images in a timely manner.</p><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-2" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-2-qwen-image-3-5-3-0-tab" type="radio" name="check-fig-code-group-2" checked=""/><label for="fig-code-group-2-qwen-image-3-5-3-0-tab">Qwen-Image 3.5 / 3.0</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-2-qwen-image-3-5-3-0" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;created&quot;: 1788339600,
+    &quot;data&quot;: [
+        {
+            &quot;url&quot;: &quot;https://dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com/xxx.png?Expires=xxx&quot;
+        }
+    ],
+    &quot;usage&quot;: {
+        &quot;output_height&quot;: 1024,
+        &quot;output_width&quot;: 1024,
+        &quot;input_image_count&quot;: 0,
+        &quot;input_image_type&quot;: &quot;qima_input_1k&quot;,
+        &quot;output_image_count&quot;: 1,
+        &quot;output_image_type&quot;: &quot;qima_output_1k&quot;
+    }
+}
+</code></pre></div><input id="fig-code-group-2-qwen-image-2-1-series-tab" type="radio" name="check-fig-code-group-2"/><label for="fig-code-group-2-qwen-image-2-1-series-tab">qwen-image-2.1 series</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-2-qwen-image-2-1-series" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;created&quot;: 1788339600,
+    &quot;data&quot;: [
+        {
+            &quot;url&quot;: &quot;https://dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com/xxx.png?Expires=xxx&quot;
+        }
+    ],
+    &quot;usage&quot;: {
+        &quot;image_count&quot;: 1,
+        &quot;width&quot;: 1024,
+        &quot;height&quot;: 1024
+    }
+}
+</code></pre></div></div></section><section id="task-execution-exception" class="section"><h4 id="task-execution-exception-h4">Task execution exception</h4><p>If the task fails for any reason, an <code>error</code> object is returned, and the <code>code</code> and <code>message</code> fields clearly indicate the cause of the error. See <a href="/help/en/model-studio/error-code">Error codes</a> for troubleshooting.</p><pre data-tag="codeblock" id="code-block" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;error&quot;: {
+        &quot;message&quot;: &quot;Field &#x27;prompt&#x27; is required&quot;,
+        &quot;type&quot;: &quot;invalid_request_error&quot;,
+        &quot;param&quot;: null,
+        &quot;code&quot;: &quot;InvalidParameter&quot;
+    }
+}
+</code></pre></section></section></td></tr></tbody></table>
+<h3 id="sdk-calls">SDK calls <span id="6740266-openai-sdk-title"></span></h3>
+<p>Please install or upgrade the OpenAI Python SDK first:</p>
+<pre data-tag="codeblock" id="code-block-2" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>pip install -U openai
+</code></pre>
+<div class="note note-important"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Important</strong>Image generation is time-consuming. Explicitly set a sufficiently large client timeout. For multi-image output (a larger <code>n</code>) or concurrent scenarios, a timeout of 600 seconds or more is recommended to prevent the client from disconnecting prematurely.</p></div></div>
+<div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-3" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-3-text-to-image-tab" type="radio" name="check-fig-code-group-3" checked=""/><label for="fig-code-group-3-text-to-image-tab">Text-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-3-text-to-image" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.getenv(&quot;DASHSCOPE_API_KEY&quot;),
+    base_url=&quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1&quot;,
+    timeout=600.0,
+)
+
+response = client.images.generate(
+    model=&quot;qwen-image-3.5&quot;,
+    prompt=&quot;The image is a vertical outdoor portrait photograph that conveys a warm afternoon street atmosphere from top to bottom. The upper-left and top areas are largely covered by dark green vines dotted with orange blossoms, the leaves hanging naturally from the building eaves; sunlit foliage shows yellow-green highlights while shaded leaves turn deep green, forming a dense yet soft layered background. In the upper-left to upper-middle area sits a dark blue horizontal signboard with a slightly dim, matte surface, bearing the words Il Messaggero in large white Gothic lettering; the text lies toward the upper left of the frame, lightly veiled by the foreground foliage, high in contrast, with decorative pointed terminals and stroke-width variation. Below the sign is the glass display window of a newsstand or bookstall: black metal frames divide the window into multiple rectangular panes stocked with newspapers, magazines, and book covers, most of them blurred beyond recognition by shallow depth of field and reflections, producing a background texture of pale paper interlaced with dark borders. The upper right of the frame is a strongly backlit zone: sunlight streams in from the far end of the street, the background buildings dissolve into beige-gray masses with soft edges, and a pronounced shallow depth of field takes hold. At center-right of the frame is a young adult woman shown from half-body to just above the knees; she turns back toward the camera with a smile, her body slightly rotated to the right, shoulders toward the viewer, posture naturally relaxed. She has long, dense black wavy hair whose strands are rimmed with golden backlight and whose ends flare out loosely to the right, light and airy. Her fair skin and softly oval face are set off by finely shaped brows, bright eyes with sheer eye makeup, distinct lashes, natural facial highlights, and soft coral-red lips; her smile shows her teeth in a warm, open expression. She wears small earrings and a black slim-strap backless dress in deep-black fabric with a clean silhouette, the thin straps running from the shoulders down a clearly outlined back. From the lower left to the middle of the frame, she cradles a large bouquet of roses in orange, apricot, pink, and pale peach; the petals curl in layer upon layer with sunlit edges, while green leaves and long stems drape below the bouquet, creating a sharp color contrast with the black dress. The background on the right is a sunlit city street in warm gray and golden tones; distant buildings, street furniture, and a blurred round red traffic sign occupy the lower-right distance, reduced by out-of-focus blur to mere blocks of color and outlines. The photograph as a whole carries a warm, film-like treatment with fine grain, soft contrast, and distinct backlit rim light; the woman is the visual focal point, while the newsstand, flowering vines, street, and sunlight together evoke a romantic, bright, urban-strolling atmosphere.&quot;,
+    size=&quot;1024x1024&quot;,
+    n=1,
+# All the above are official OpenAI parameters. Extended fields such as image and prompt_extend must be passed in via extra_body. For details, see the image-to-image example
+)
+
+for item in response.data:
+    print(item.url)
+</code></pre></div><input id="fig-code-group-3-image-to-image-tab" type="radio" name="check-fig-code-group-3"/><label for="fig-code-group-3-image-to-image-tab">Image-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-3-image-to-image" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.getenv(&quot;DASHSCOPE_API_KEY&quot;),
+    base_url=&quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1&quot;,
+    timeout=600.0,
+)
+
+response = client.images.generate(
+    model=&quot;qwen-image-3.5&quot;,
+    prompt=&quot;Generate a high-end, urban-style portrait of a woman in which the subject fully preserves the facial features and the smooth, long black hair of the young woman in the input image. Dress her in an elegant urban professional outfit, and set the scene in a modern, minimalist, upscale coffee shop.&quot;,
+    size=&quot;1024x1024&quot;,
+    n=1,
+    extra_body={
+# A single image can also be passed as a string directly; Base64 is also supported: data:{MIME_type};base64,{base64_data}
+        &quot;image&quot;: [
+            &quot;https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png&quot;
+        ],
+        &quot;prompt_extend&quot;: True,
+    },
+)
+
+for item in response.data:
+    print(item.url)
+</code></pre></div><input id="fig-code-group-3-continue-editing-tab" type="radio" name="check-fig-code-group-3"/><label for="fig-code-group-3-continue-editing-tab">Continue editing</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-3-continue-editing" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.getenv(&quot;DASHSCOPE_API_KEY&quot;),
+    base_url=&quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1&quot;,
+    timeout=600.0,
+)
+
+
+def edit(image_url, prompt):
+    response = client.images.generate(
+        model=&quot;qwen-image-3.5&quot;,
+        prompt=prompt,
+        size=&quot;1536x1920&quot;,
+        extra_body={
+            &quot;image&quot;: image_url,
+            &quot;prompt_extend&quot;: True,
+            &quot;prompt_extend_mode&quot;: &quot;agent&quot;,
+            &quot;consistent_edit&quot;: True,
+        },
+    )
+    return response.data[0].url
+
+
+# Round 1: Turn the daytime poster into a nighttime poster.
+original_url = &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;
+night_prompt = (
+    &quot;Create a night edition of the same festival poster. Change the &quot;
+    &quot;“DAY” stamp to “NIGHT”. Replace the three ticket entries from &quot;
+    &quot;left to right with “18:00” over “Poetry”, “19:30” over “Shadow &quot;
+    &quot;Play”, and “21:00” over “Star Talks”. Keep the main title, &quot;
+    &quot;subtitle and date unchanged. Keep the cream ticket, perforated &quot;
+    &quot;edge, column dividers and type hierarchy. Turn daylight into a &quot;
+    &quot;deep indigo starry sky with a pale golden full moon behind the &quot;
+    &quot;clock tower on the right. Light the balloon from within, string &quot;
+    &quot;warm bulbs between the stalls and scatter glowing fireflies &quot;
+    &quot;over the pages. Preserve the position and proportions of the &quot;
+    &quot;book, balloon, yellow tram, clock tower and white origami &quot;
+    &quot;birds. Use light lettering against the dark sky.&quot;
+)
+night_url = edit(original_url, night_prompt)
+print(night_url)
+
+# Round 2: Use the first result to change only the stamp background.
+stamp_prompt = (
+    &quot;Change only the background color of the stamp in the upper &quot;
+    &quot;right to teal. Keep the lettering, night sky, title, date, and &quot;
+    &quot;three schedule columns unchanged.&quot;
+)
+final_url = edit(night_url, stamp_prompt)
+print(final_url)
+</code></pre></div></div>
+<h2 id="dashscope-synchronous-calls-recommended">DashScope synchronous calls (recommended) <span id="6740266-sync-title"></span> <span id="6740266-sync"></span></h2>
+<h3 id="http-calls">HTTP calls <span id="6740266-http-title"></span> <span id="6740266-http"></span></h3>
+<section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-4" class="tabbed-content-box section"><section id="singapore-2" class="section"><h4 id="singapore-2-h4">Singapore</h4><p><code>POST https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation</code></p></section><section id="united-states-virginia-2" class="section"><h4 id="united-states-virginia-2-h4">United States (Virginia)</h4><p><code>POST https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation</code></p></section><section id="china-beijing-2" class="section"><h4 id="china-beijing-2-h4">China (Beijing)</h4><p><code>POST https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation</code></p></section><section id="hong-kong-china-2" class="section"><h4 id="hong-kong-china-2-h4">Hong Kong (China)</h4><p><code>POST https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation</code></p></section><section id="germany-frankfurt-2" class="section"><h4 id="germany-frankfurt-2-h4">Germany (Frankfurt)</h4><p><code>POST https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation</code></p></section><section id="japan-tokyo-2" class="section"><h4 id="japan-tokyo-2-h4">Japan (Tokyo)</h4><p><code>POST https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation</code></p></section></section>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h4>Request parameters <span id="6740266-req-params-h4"></span> <span id="6740266-req-section"></span></h4><h5>Request headers (Headers) <span id="6740266-headers-h5"></span></h5><p><strong>Content-Type</strong><code>string</code><strong> (required)</strong></p><p>Request content type. This parameter must be set to <code>application/json</code>.</p><p><strong>Authorization</strong><code>string</code><strong> (required)</strong></p><p>Request authentication. The API uses the Alibaba Cloud Bailian API Key for authentication. Example value: Bearer sk-xxxx.</p><h5>Request body (Request Body) <span id="6740266-body-h5"></span></h5><p><strong>model</strong> <code>string</code> <strong> (required)</strong></p><p>The model ID. Valid values are qwen-image-3.5, qwen-image-3.0-pro, qwen-image-3.0, qwen-image-2.1-pro, and qwen-image-2.1-turbo.</p><p><strong>input</strong> <code>object</code> <strong>(Required)</strong></p><p>The input parameter object, which contains the following fields:</p><section class="collapse expanded" id="accordion-property-4"><p>Property</p><div><p><strong>messages</strong> <code>array</code> <strong>(Required)</strong></p><p>The messages array must contain exactly one <code>user</code> message per request. For iterative editing, include the previous output image and the current editing instructions in the <code>content</code> of that message.</p><section class="collapse expanded" id="accordion-property-5"><p>Property</p><div><p><strong>role</strong><code>string</code> <strong>(Required)</strong></p><p>The role of the message sender, which must be set to <code>user</code>.</p><p><strong>content</strong><code>array</code> <strong>(Required)</strong></p><p>An array of message content, with different combinations depending on the usage scenario:</p><ul>
+<li><strong>Text-to-image (T2I)</strong>: contains only one <code>{&quot;text&quot;: &quot;...&quot;}</code> object.</li>
+<li><strong>Image-to-image (I2I)</strong>: Include one <code>{&quot;text&quot;: &quot;...&quot;}</code> object and one <code>{&quot;image&quot;: &quot;...&quot;}</code> object per reference image. Qwen-Image 3.5 and the 2.1 series accept 1 to 10 reference images. The 3.0 series accepts 1 to 3.</li>
+</ul><section class="collapse expanded" id="accordion-property-6"><p>Property</p><div><p><strong>image</strong> <code>string</code> (Optional)</p><p>The URL or Base64-encoded data of an input image. When you refer to images by number in the prompt, use their order in the array.</p><strong>Image requirements:</strong><ul>
+<li>Image formats: JPG, JPEG, PNG, BMP, TIFF, WEBP, and GIF.</li>
+<li>Image resolution: width and height must be between 1 and 8000 pixels; otherwise a 400 error will be returned. For best results, a range of 384 to 2048 pixels is recommended.</li>
+<li>Image aspect ratio: the ratio of the long side to the short side must not exceed 10:1.</li>
+<li>Image size: no more than 10 MB.</li>
+</ul><strong>Supported input formats</strong><ol>
+<li>Public URL: HTTP and HTTPS protocols are supported.</li>
+<li>Base64 encoding: the format is <code>data:{MIME_type};base64,{base64_data}</code>.</li>
+</ol><p><strong>text</strong><code>string</code><strong>(Required)</strong></p><p>The positive prompt that describes the content, style, and composition of the image you want to generate or edit. Both Chinese and English are supported. We recommend keeping the prompt within 4,500 tokens.</p><p><strong>Note</strong>: Only one text can be passed. Passing none or multiple texts will cause an error.</p></div></section></div></section></div></section><p><strong>parameters</strong> <code>object</code> (optional)</p><p>Additional parameters for controlling image generation.</p><section class="collapse expanded" id="accordion-property-7"><p>Property</p><div><p><strong>response_format</strong> <code>string</code> (optional)</p><p>The format of the returned image. The default is <code>url</code>.</p><ul>
+<li><code>url</code> returns a temporary signed URL in <code>output.choices[].message.content[].image</code>.</li>
+<li><code>b64_json</code> returns a data URI with the MIME type and Base64 data in <code>output.choices[].message.content[].image</code>. No image URL is returned.</li>
+</ul><p>When <code>response_format</code> is <code>b64_json</code>, <code>n</code> must be <code>1</code>. Asynchronous calls support only <code>url</code>. Specifying <code>parameters.response_format=&quot;b64_json&quot;</code> causes an <code>InvalidParameter</code> error.</p><p><strong>prompt_extend</strong> <code>boolean</code> (Optional)</p><p>Whether to rewrite the prompt. The default is <code>true</code> (recommended). The model uses <code>prompt_extend_mode</code> to refine the prompt. Rewriting is especially useful for short descriptions.</p><p><strong>prompt_extend_mode</strong> <code>string</code> (Optional)</p><p>The prompt rewriting method. Applies only when <code>prompt_extend=true</code>. Qwen-Image 3.5 defaults to <code>agent</code>. The 3.0 and 2.1 series default to <code>direct</code>.</p><ul>
+<li><code>direct</code> enables Direct Prompt Enhancement (DPE) for both generation and editing. It suits most scenarios.</li>
+<li><code>agent</code> enables Agentic Prompt Enhancement (APE). Qwen-Image 3.5 supports it for generation and editing. The 3.0 and 2.1 series support it only for text-to-image generation. Using <code>agent</code> for editing with these models returns HTTP 400.</li>
+</ul><p><strong>enable_thinking</strong> <code>boolean</code> (Optional)</p><p>Whether to enable thinking during prompt rewriting. The default is <code>true</code>. This parameter applies only when <code>prompt_extend=true</code>. Thinking can improve image quality but increases generation time.</p><p><strong>consistent_edit</strong> <code>boolean</code> (Optional)</p><p>Whether to enable iterative editing. Applies only to image editing with Qwen-Image 3.5. The default is <code>false</code>. Only the boolean values <code>true</code> and <code>false</code> are valid. This parameter is mutually exclusive with <code>force_rgba</code>. For iterative editing, use RGB reference images and avoid requesting a transparent background in the prompt.</p><p>When set to <code>true</code>, the model requires a reference image and tries to preserve areas outside the requested edit. To continue editing, use the previous result as the reference image. If you provide multiple images, the model uses the first one after prompt rewriting as the base. To specify the base image, provide a single reference image.</p><p><strong>force_rgba</strong> <code>boolean</code> (Optional)</p><p>Whether to force RGBA output with an alpha channel. Applies only to Qwen-Image 3.5. The default is <code>false</code>. If set to <code>true</code>, the model outputs RGBA images even when prompt rewriting is disabled. This parameter is mutually exclusive with <code>consistent_edit</code>.</p><p><strong>n</strong> <code>integer</code> (Optional)</p><p>The number of images to generate. Specify an integer from <code>1</code> to <code>6</code>. The default is <code>1</code>. Passing a string such as <code>&quot;1&quot;</code> returns HTTP 400. When <code>response_format</code> is <code>b64_json</code>, <code>n</code> must be <code>1</code>.</p><p><strong>size</strong> <code>string</code> (optional)</p><p>Sets the resolution of the output image in the format <code>width*height</code>, for example <code>&quot;1024*1024&quot;</code>. If not specified, the model automatically recommends a resolution based on the prompt.</p><ul>
+<li><strong>Text-to-image (T2I)</strong>: The pixel area ranges from 512*512 to 2048*2048, and the aspect ratio ranges from 1:8 to 8:1.</li>
+<li><strong>Image-to-image (I2I)</strong>: The pixel area ranges from 512*512 to 2048*2048, and the aspect ratio ranges from 1:8 to 8:1.</li>
+</ul><p><strong>negative_prompt</strong> <code>string</code> (Optional)</p><p>The negative prompt describes what to exclude from the image. Only the Qwen-Image 3.0 series supports this parameter.</p><p><strong>seed</strong> <code>integer</code> (Optional)</p><p>The random seed. Valid values range from <code>0</code> to <code>2147483647</code>. If omitted, the model selects a random seed. A fixed seed can make the results more consistent.</p><p><strong>watermark</strong> <code>boolean</code> (Optional)</p><p>Whether to add a visible watermark. The default is <code>false</code>.</p></div></section></td><td><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-4" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-4-text-to-image-tab" type="radio" name="check-fig-code-group-4" checked=""/><label for="fig-code-group-4-text-to-image-tab">Text-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-4-text-to-image" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl --location &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+--data &#x27;{
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {
+        &quot;messages&quot;: [
+            {
+                &quot;role&quot;: &quot;user&quot;,
+                &quot;content&quot;: [
+                    {
+                        &quot;text&quot;: &quot;The image is a vertical outdoor portrait photograph that conveys a warm afternoon street atmosphere from top to bottom. The upper-left and top areas are largely covered by dark green vines dotted with orange blossoms, the leaves hanging naturally from the building eaves; sunlit foliage shows yellow-green highlights while shaded leaves turn deep green, forming a dense yet soft layered background. In the upper-left to upper-middle area sits a dark blue horizontal signboard with a slightly dim, matte surface, bearing the words Il Messaggero in large white Gothic lettering; the text lies toward the upper left of the frame, lightly veiled by the foreground foliage, high in contrast, with decorative pointed terminals and stroke-width variation. Below the sign is the glass display window of a newsstand or bookstall: black metal frames divide the window into multiple rectangular panes stocked with newspapers, magazines, and book covers, most of them blurred beyond recognition by shallow depth of field and reflections, producing a background texture of pale paper interlaced with dark borders. The upper right of the frame is a strongly backlit zone: sunlight streams in from the far end of the street, the background buildings dissolve into beige-gray masses with soft edges, and a pronounced shallow depth of field takes hold. At center-right of the frame is a young adult woman shown from half-body to just above the knees; she turns back toward the camera with a smile, her body slightly rotated to the right, shoulders toward the viewer, posture naturally relaxed. She has long, dense black wavy hair whose strands are rimmed with golden backlight and whose ends flare out loosely to the right, light and airy. Her fair skin and softly oval face are set off by finely shaped brows, bright eyes with sheer eye makeup, distinct lashes, natural facial highlights, and soft coral-red lips; her smile shows her teeth in a warm, open expression. She wears small earrings and a black slim-strap backless dress in deep-black fabric with a clean silhouette, the thin straps running from the shoulders down a clearly outlined back. From the lower left to the middle of the frame, she cradles a large bouquet of roses in orange, apricot, pink, and pale peach; the petals curl in layer upon layer with sunlit edges, while green leaves and long stems drape below the bouquet, creating a sharp color contrast with the black dress. The background on the right is a sunlit city street in warm gray and golden tones; distant buildings, street furniture, and a blurred round red traffic sign occupy the lower-right distance, reduced by out-of-focus blur to mere blocks of color and outlines. The photograph as a whole carries a warm, film-like treatment with fine grain, soft contrast, and distinct backlit rim light; the woman is the visual focal point, while the newsstand, flowering vines, street, and sunlight together evoke a romantic, bright, urban-strolling atmosphere.&quot;
+                    }
+                ]
+            }
+        ]
+    },
+    &quot;parameters&quot;: {
+        &quot;prompt_extend&quot;: true
+    }
+}&#x27;
+</code></pre></div><input id="fig-code-group-4-image-to-image-tab" type="radio" name="check-fig-code-group-4"/><label for="fig-code-group-4-image-to-image-tab">Image-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-4-image-to-image" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl --location &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+--data &#x27;{
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {
+        &quot;messages&quot;: [
+            {
+                &quot;role&quot;: &quot;user&quot;,
+                &quot;content&quot;: [
+                    {
+                        &quot;image&quot;: &quot;https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png&quot;
+                    },
+                    {
+                        &quot;text&quot;: &quot;Generate a high-end, urban-style portrait of a woman in which the subject fully preserves the facial features and the smooth, long black hair of the young woman in the input image. She takes off the original beige knit top and changes into an outfit of refined urban-professional elegance: a champagne-colored silk blouse with a fluid drape, topped with a sharply tailored dark gray casual blazer, and paired with matching high-waisted wide-leg trousers, an ensemble that is both capable and feminine. The scene is set in a modern, minimalist, upscale coffee shop: floor-to-ceiling glass windows open onto a glimpse of the bustling city outside; dark solid-wood tables and comfortable leather seating furnish the interior, and an open silver laptop, a document, and a steaming cup of Americano rest on the tabletop. The subject leans back lazily against the chair in a relaxed working pose: her body slightly reclined, one arm resting on the armrest, the other hand holding the coffee cup at the edge of the table, head slightly tilted, her gaze clear, composed, and faintly languid as she looks straight into the camera, with an elegant, confident smile on her lips. Her makeup is refined and appropriate for formal occasions: a sheer, clean base, crisp brow and eye lines, and a dusty-rose lipstick that brightens her complexion, projecting mature, intellectual charm. The lighting is soft afternoon daylight falling sideways through the floor-to-ceiling windows, laying delicate tonal transitions across the contours of her face and the folds of her clothes; the background falls into natural bokeh, with earth tones, gray, and warm white dominating the palette to create a serene, premium, story-rich urban-office atmosphere. The composition adopts the classic vertical three-quarter-length portrait view, with the subject placed just right of the visual center, well proportioned, crisp, and finely detailed.&quot;
+                    }
+                ]
+            }
+        ]
+    },
+    &quot;parameters&quot;: {
+        &quot;prompt_extend&quot;: true
+    }
+}&#x27;
+</code></pre></div><input id="fig-code-group-4-continue-editing-tab" type="radio" name="check-fig-code-group-4"/><label for="fig-code-group-4-continue-editing-tab">Continue editing</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-4-continue-editing" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code># Requires Bash and jq.
+(
+set -eo pipefail
+
+edit() {
+  jq -n --arg image &quot;$1&quot; --arg prompt &quot;$2&quot; &#x27;
+    {
+      model: &quot;qwen-image-3.5&quot;,
+      input: {
+        messages: [{
+          role: &quot;user&quot;,
+          content: [{image: $image}, {text: $prompt}]
+        }]
+      },
+      parameters: {
+        size: &quot;1536*1920&quot;,
+        prompt_extend: true,
+        prompt_extend_mode: &quot;agent&quot;,
+        consistent_edit: true
+      }
+    }&#x27; |
+  curl -sS --max-time 600 &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot; \
+    -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+    -H &quot;Content-Type: application/json&quot; \
+    --data-binary @- |
+  jq -er &#x27;first(.output.choices[]?.message.content[]? | .image // empty)
+      // error(.message // &quot;No image URL&quot;)&#x27;
+}
+
+# Round 1: Turn the daytime poster into a nighttime poster.
+original_url=&quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;
+night_prompt=&quot;Create a night edition of the same festival poster. Change the \
+“DAY” stamp to “NIGHT”. Replace the three ticket entries from \
+left to right with “18:00” over “Poetry”, “19:30” over “Shadow \
+Play”, and “21:00” over “Star Talks”. Keep the main title, \
+subtitle and date unchanged. Keep the cream ticket, perforated \
+edge, column dividers and type hierarchy. Turn daylight into a \
+deep indigo starry sky with a pale golden full moon behind the \
+clock tower on the right. Light the balloon from within, string \
+warm bulbs between the stalls and scatter glowing fireflies \
+over the pages. Preserve the position and proportions of the \
+book, balloon, yellow tram, clock tower and white origami \
+birds. Use light lettering against the dark sky.&quot;
+night_url=$(edit &quot;$original_url&quot; &quot;$night_prompt&quot;)
+printf &#x27;%s\n&#x27; &quot;$night_url&quot;
+
+# Round 2: Use the first result to change only the stamp background.
+stamp_prompt=&quot;Change only the background color of the stamp in the upper \
+right to teal. Keep the lettering, night sky, title, date, and \
+three schedule columns unchanged.&quot;
+final_url=$(edit &quot;$night_url&quot; &quot;$stamp_prompt&quot;)
+printf &#x27;%s\n&#x27; &quot;$final_url&quot;
+)
+</code></pre></div></div></td></tr></tbody></table>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h4>Response parameters <span id="6740266-resp-h4"></span> <span id="6740266-resp-section"></span></h4><p><strong>output</strong> <code>object</code></p><p>Contains the model generation results.</p><section class="collapse expanded" id="accordion-property-8"><p>Property</p><div><p><strong>rewrite_status</strong> <code>string</code></p><p>The prompt rewriting status. The specific value depends on whether rewriting is enabled in the request and the result of the rewriting execution.</p><p><strong>choices</strong> <code>array</code></p><p>The list of result options.</p><section class="collapse expanded" id="accordion-property-9"><p>Property</p><div><p><strong>finish_reason</strong> <code>string</code></p><p>The reason the task stopped. It is <code>stop</code> when the task stops naturally.</p><p><strong>message</strong> <code>object</code></p><p>The message returned by the model.</p><section class="collapse expanded" id="accordion-property-10"><p>Property</p><div><p><strong>role</strong><code>string</code></p><p>The role of the message, fixed as <code>assistant</code>.</p><p><strong>content</strong><code>array</code></p><p>The message content, which contains information about the generated image.</p><section class="collapse expanded" id="accordion-property-11"><p>Property</p><div><p><strong>image</strong> <code>string</code></p><p><code>response_format=url</code>: The URL of the generated image, in PNG format. <strong>The link is valid for 24 hours</strong>. Download and save the image in a timely manner.</p><p><code>response_format=b64_json</code>: The Data URL of the image is returned in the format <code>data:{MIME_type};base64,{base64_data}</code>, for example <code>data:image/png;base64,...</code>. The MIME type depends on the actual image format. When decoding, extract the Base64-encoded data after the first comma.</p></div></section></div></section></div></section></div></section><p><strong>usage</strong> <code>object</code></p><p>The resource usage of this call, returned only when the call succeeds. This is <strong>image input/output metering information, not token usage</strong>.</p><section class="collapse expanded" id="accordion-property-12"><p>Property</p><div><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-5" class="tabbed-content-box section"><section id="qwen-image-3-5-3-0-2" class="section"><h4 id="qwen-image-3-5-3-0-2-h4">Qwen-Image 3.5 / 3.0</h4><p><strong>output_width</strong> <code>integer</code></p><p>The width of the final output image (in pixels).</p><p><strong>output_height</strong> <code>integer</code></p><p>The height of the final output image (in pixels).</p><p><strong>input_image_count</strong> <code>integer</code></p><p>The number of input images in the user request. It is 0 for text-to-image (T2I); for image-to-image (I2I), the actual number of input images is returned. For Qwen-Image 3.5, this count includes previous results that you resubmit and excludes images retrieved during prompt rewriting.</p><p><strong>input_image_type</strong> <code>string</code></p><p>The metering tier of input images. Determined by the pixel area of the output resolution: area ≤ 2,250,000 is <code>qima_input_1k</code>, and area &gt; 2,250,000 is <code>qima_input_2k</code>.</p><p><strong>output_image_count</strong> <code>integer</code></p><p>The number of output images actually returned.</p><p><strong>output_image_type</strong> <code>string</code></p><p>The metering tier of output images. Determined by the pixel area of the output resolution: area ≤ 2,250,000 is <code>qima_output_1k</code>, and area &gt; 2,250,000 is <code>qima_output_2k</code>.</p></section><section id="qwen-image-2-1-series-2" class="section"><h4 id="qwen-image-2-1-series-2-h4">qwen-image-2.1 series</h4><p><strong>image_count</strong> <code>integer</code></p><p>The number of images generated by the model.</p><p><strong>width</strong> <code>integer</code></p><p>The width of the images generated by the model (in pixels).</p><p><strong>height</strong> <code>integer</code></p><p>The height of the images generated by the model (in pixels).</p></section></section></div></section><p><strong>request_id</strong><code>string</code></p><p>The unique request identifier. It can be used for tracing request details and troubleshooting.</p><p><strong>code</strong><code>string</code></p><p>The error code returned when the request fails. This parameter is not returned when the request succeeds. For more information, see <a href="/help/en/model-studio/error-code">Error codes</a>.</p><p><strong>message</strong><code>string</code></p><p>The detailed error information returned when the request fails. This parameter is not returned when the request succeeds. For more information, see <a href="/help/en/model-studio/error-code">Error codes</a>.</p></td><td><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-6" class="tabbed-content-box section"><section id="task-executed-successfully-2" class="section"><h4 id="task-executed-successfully-2-h4">Task executed successfully</h4><p>Task data (such as task status and image URL) is retained for only 24 hours and will be automatically cleared after it expires. Make sure to save the generated images in a timely manner.</p><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-5" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-5-qwen-image-3-5-3-0-tab" type="radio" name="check-fig-code-group-5" checked=""/><label for="fig-code-group-5-qwen-image-3-5-3-0-tab">Qwen-Image 3.5 / 3.0</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-5-qwen-image-3-5-3-0" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;output&quot;: {
+        &quot;choices&quot;: [
+            {
+                &quot;finish_reason&quot;: &quot;stop&quot;,
+                &quot;message&quot;: {
+                    &quot;content&quot;: [
+                        {
+                            &quot;image&quot;: &quot;https://dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com/xxx.png?Expires=xxx&quot;
+                        }
+                    ],
+                    &quot;role&quot;: &quot;assistant&quot;
+                }
+            }
+        ]
+    },
+    &quot;usage&quot;: {
+        &quot;output_height&quot;: 1024,
+        &quot;output_width&quot;: 1024,
+        &quot;input_image_count&quot;: 0,
+        &quot;input_image_type&quot;: &quot;qima_input_1k&quot;,
+        &quot;output_image_count&quot;: 1,
+        &quot;output_image_type&quot;: &quot;qima_output_1k&quot;
+    },
+    &quot;request_id&quot;: &quot;571ae02f-5c9d-436c-83c2-f221e6df0xxx&quot;
+}
+</code></pre></div><input id="fig-code-group-5-qwen-image-2-1-series-tab" type="radio" name="check-fig-code-group-5"/><label for="fig-code-group-5-qwen-image-2-1-series-tab">qwen-image-2.1 series</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-5-qwen-image-2-1-series" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;output&quot;: {
+        &quot;choices&quot;: [
+            {
+                &quot;finish_reason&quot;: &quot;stop&quot;,
+                &quot;message&quot;: {
+                    &quot;content&quot;: [
+                        {
+                            &quot;image&quot;: &quot;https://dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com/xxx.png?Expires=xxx&quot;
+                        }
+                    ],
+                    &quot;role&quot;: &quot;assistant&quot;
+                }
+            }
+        ]
+    },
+    &quot;usage&quot;: {
+        &quot;image_count&quot;: 1,
+        &quot;width&quot;: 1024,
+        &quot;height&quot;: 1024
+    },
+    &quot;request_id&quot;: &quot;571ae02f-5c9d-436c-83c2-f221e6df0xxx&quot;
+}
+</code></pre></div></div></section><section id="task-execution-exception-2" class="section"><h4 id="task-execution-exception-2-h4">Task execution exception</h4><p>If the task fails for some reason, related information will be returned, and the code and message fields clearly indicate the cause of the error. See <a href="/help/en/model-studio/error-code">Error codes</a> for troubleshooting.</p><pre data-tag="codeblock" id="code-block-3" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;request_id&quot;: &quot;31f808fd-8eef-9004-xxxxx&quot;,
+    &quot;code&quot;: &quot;InvalidApiKey&quot;,
+    &quot;message&quot;: &quot;Invalid API-key provided.&quot;
+}
+</code></pre></section></section></td></tr></tbody></table>
+<h3 id="sdk-calls-2">SDK calls <span id="6740266-sdk-title"></span> <span id="6740266-sdk"></span></h3>
+<p><a href="/help/en/model-studio/install-sdk">Install the DashScope SDK</a> before you run the following image editing examples in Python or Java.</p>
+<div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-6" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-6-python-tab" type="radio" name="check-fig-code-group-6" checked=""/><label for="fig-code-group-6-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-6-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+import base64
+import mimetypes
+import dashscope
+from dashscope import MultiModalConversation
+
+dashscope.base_http_api_url = &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1&#x27;
+
+def encode_file(file_path):
+    mime_type, _ = mimetypes.guess_type(file_path)
+    if not mime_type or not mime_type.startswith(&quot;image/&quot;):
+        raise ValueError(&quot;Unsupported or unrecognized image format&quot;)
+    with open(file_path, &quot;rb&quot;) as image_file:
+        encoded_string = base64.b64encode(image_file.read()).decode(&#x27;utf-8&#x27;)
+    return f&quot;data:{mime_type};base64,{encoded_string}&quot;
+
+# [Method 1] Use a public image URL
+image_url = &quot;https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png&quot;
+
+# [Method 2] Use a Base64-encoded image
+# image_url = encode_file(&quot;./your_image.png&quot;)
+
+response = MultiModalConversation.call(
+    api_key=os.getenv(&quot;DASHSCOPE_API_KEY&quot;),
+    model=&quot;qwen-image-3.5&quot;,
+    messages=[{
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+            {&quot;image&quot;: image_url},
+            {&quot;text&quot;: &quot;Generate a high-end, urban-style portrait of a woman in which the subject fully preserves the facial features and the smooth, long black hair of the young woman in the input image. Dress her in an elegant urban professional outfit, and set the scene in a modern, minimalist, upscale coffee shop.&quot;}
+        ]
+    }],
+    prompt_extend=True
+)
+
+print(response)
+if response.status_code == 200:
+    url = response.output.choices[0].message.content[0][&quot;image&quot;]
+    print(f&quot;Generated image URL: {url}&quot;)
+else:
+    print(f&quot;Error: {response.code} - {response.message}&quot;)
+</code></pre></div><input id="fig-code-group-6-java-tab" type="radio" name="check-fig-code-group-6"/><label for="fig-code-group-6-java-tab">Java</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-6-java" outputclass="language-java" code-type="xCode" class="pre codeblock language-java"><code>import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collections;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
+import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
+import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
+import com.alibaba.dashscope.common.MultiModalMessage;
+import com.alibaba.dashscope.common.Role;
+import com.alibaba.dashscope.utils.Constants;
+
+public class ImageEditExample {
+    public static void main(String[] args) {
+        Constants.baseHttpApiUrl = &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1&quot;;
+
+// [Method 1] Use a public image URL
+        String imageUrl = &quot;https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png&quot;;
+
+// [Method 2] Use a Base64-encoded image
+        // String imageUrl = encodeFile(&quot;/path/to/your/image.png&quot;);
+
+        MultiModalConversation conv = new MultiModalConversation();
+        MultiModalMessage userMessage = MultiModalMessage.builder()
+            .role(Role.USER.getValue())
+            .content(Arrays.asList(
+                Collections.singletonMap(&quot;image&quot;, imageUrl),
+                Collections.singletonMap(&quot;text&quot;, &quot;Generate a high-end, urban-style portrait of a woman in which the subject fully preserves the facial features and the smooth, long black hair of the young woman in the input image. Dress her in an elegant urban professional outfit, and set the scene in a modern, minimalist, upscale coffee shop.&quot;)
+            ))
+            .build();
+        MultiModalConversationParam param = MultiModalConversationParam.builder()
+            .apiKey(System.getenv(&quot;DASHSCOPE_API_KEY&quot;))
+            .model(&quot;qwen-image-3.5&quot;)
+            .messages(Arrays.asList(userMessage))
+            .parameter(&quot;prompt_extend&quot;, true)
+            .build();
+        try {
+            MultiModalConversationResult result = conv.call(param);
+            System.out.println(result);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static String encodeFile(String filePath) {
+        Path path = Paths.get(filePath);
+        if (!Files.exists(path)) {
+            throw new IllegalArgumentException(&quot;File does not exist: &quot; + filePath);
+        }
+        String mimeType = null;
+        try {
+            mimeType = Files.probeContentType(path);
+        } catch (IOException e) {
+            throw new IllegalArgumentException(&quot;Cannot detect file type: &quot; + filePath);
+        }
+        if (mimeType == null || !mimeType.startsWith(&quot;image/&quot;)) {
+            throw new IllegalArgumentException(&quot;Unsupported or unrecognized image format&quot;);
+        }
+        byte[] fileBytes = null;
+        try {
+            fileBytes = Files.readAllBytes(path);
+        } catch (IOException e) {
+            throw new IllegalArgumentException(&quot;Cannot read file content: &quot; + filePath);
+        }
+        String encodedString = Base64.getEncoder().encodeToString(fileBytes);
+        return &quot;data:&quot; + mimeType + &quot;;base64,&quot; + encodedString;
+    }
+}
+</code></pre></div></div>
+<h2 id="dashscope-asynchronous-calls">DashScope asynchronous calls <span id="6740266-async-title"></span> <span id="6740266-async"></span></h2>
+<p>Asynchronous and synchronous requests use the same request body structure. To submit a task, use the asynchronous endpoint in Step 1 and include the <code>X-DashScope-Async: enable</code> header. Asynchronous calls return images only as URLs.</p>
+<h3 id="http-calls-2">HTTP calls <span id="6740266-async-http-title"></span> <span id="6740266-async-http"></span></h3>
+<p>The call process consists of two steps:</p>
+<ol>
+<li><strong>Create a task to obtain the task ID</strong>: Send a request to create a task, and the request returns a <strong>task ID (task_id)</strong>.</li>
+<li><strong>Query the result by task ID</strong>: Use task_id to poll the task status until the task is completed and the image URL is obtained.</li>
+</ol>
+<h4 id="step-1-create-a-task-to-get-the-task-id">Step 1: Create a task to get the task ID <span id="6740266-async-step1-title"></span> <span id="6740266-async-step1"></span></h4>
+<section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-7" class="tabbed-content-box section"><section id="singapore-3" class="section"><h4 id="singapore-3-h4">Singapore</h4><p><code>POST https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation</code></p></section><section id="united-states-virginia-3" class="section"><h4 id="united-states-virginia-3-h4">United States (Virginia)</h4><p><code>POST https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation</code></p></section><section id="china-beijing-3" class="section"><h4 id="china-beijing-3-h4">China (Beijing)</h4><p><code>POST https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation</code></p></section><section id="hong-kong-china-3" class="section"><h4 id="hong-kong-china-3-h4">Hong Kong (China)</h4><p><code>POST https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation</code></p></section><section id="germany-frankfurt-3" class="section"><h4 id="germany-frankfurt-3-h4">Germany (Frankfurt)</h4><p><code>POST https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation</code></p></section><section id="japan-tokyo-3" class="section"><h4 id="japan-tokyo-3-h4">Japan (Tokyo)</h4><p><code>POST https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation</code></p></section></section>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h5>Request parameters <span id="6740266-async-req-params-h5"></span></h5><h6>Request headers <span id="6740266-async-headers-h6"></span></h6><p><strong>Content-Type</strong><code>string</code><strong> (required)</strong></p><p>Request content type. This parameter must be set to <code>application/json</code>.</p><p><strong>Authorization</strong><code>string</code><strong> (required)</strong></p><p>Request authentication. The API uses the Alibaba Cloud Bailian API Key for authentication. Example value: Bearer sk-xxxx.</p><p><strong>X-DashScope-Async</strong><code>string</code><strong>(Required)</strong></p><p>Asynchronous processing configuration parameter. <strong>Must be set to</strong><code>enable</code>. The endpoint in this section only accepts asynchronous requests and does not support synchronous calls.</p><div class="note note-important"><div class="note-icon-wrapper"></div><div class="note-content"><p><strong>Important</strong>If this request header is missing, an error will be reported: &quot;current user api does not support synchronous calls&quot;.</p></div></div><h6>Request body <span id="6740266-async-body-h6"></span></h6><p><strong>model</strong> <code>string</code> <strong> (required)</strong></p><p>The model ID. Valid values are qwen-image-3.5, qwen-image-3.0-pro, qwen-image-3.0, qwen-image-2.1-pro, and qwen-image-2.1-turbo.</p><p><strong>input</strong> <code>object</code> <strong>(Required)</strong></p><p>The input parameter object, which contains the following fields:</p><section class="collapse expanded" id="accordion-property-13"><p>Property</p><div><p><strong>messages</strong> <code>array</code> <strong>(Required)</strong></p><p>The messages array must contain exactly one <code>user</code> message per request. For iterative editing, include the previous output image and the current editing instructions in the <code>content</code> of that message.</p><section class="collapse expanded" id="accordion-property-14"><p>Property</p><div><p><strong>role</strong><code>string</code> <strong>(Required)</strong></p><p>The role of the message sender, which must be set to <code>user</code>.</p><p><strong>content</strong><code>array</code> <strong>(Required)</strong></p><p>An array of message content, with different combinations depending on the usage scenario:</p><ul>
+<li><strong>Text-to-image (T2I)</strong>: contains only one <code>{&quot;text&quot;: &quot;...&quot;}</code> object.</li>
+<li><strong>Image-to-image (I2I)</strong>: Include one <code>{&quot;text&quot;: &quot;...&quot;}</code> object and one <code>{&quot;image&quot;: &quot;...&quot;}</code> object per reference image. Qwen-Image 3.5 and the 2.1 series accept 1 to 10 reference images. The 3.0 series accepts 1 to 3.</li>
+</ul><section class="collapse expanded" id="accordion-property-15"><p>Property</p><div><p><strong>image</strong> <code>string</code> (Optional)</p><p>The URL or Base64-encoded data of an input image. When you refer to images by number in the prompt, use their order in the array.</p><strong>Image requirements:</strong><ul>
+<li>Image formats: JPG, JPEG, PNG, BMP, TIFF, WEBP, and GIF.</li>
+<li>Image resolution: width and height must be between 1 and 8000 pixels; otherwise a 400 error will be returned. For best results, a range of 384 to 2048 pixels is recommended.</li>
+<li>Image aspect ratio: the ratio of the long side to the short side must not exceed 10:1.</li>
+<li>Image size: no more than 10 MB.</li>
+</ul><strong>Supported input formats</strong><ol>
+<li>Public URL: HTTP and HTTPS protocols are supported.</li>
+<li>Base64 encoding: the format is <code>data:{MIME_type};base64,{base64_data}</code>.</li>
+</ol><p><strong>text</strong><code>string</code><strong>(Required)</strong></p><p>The positive prompt that describes the content, style, and composition of the image you want to generate or edit. Both Chinese and English are supported. We recommend keeping the prompt within 4,500 tokens.</p><p><strong>Note</strong>: Only one text can be passed. Passing none or multiple texts will cause an error.</p></div></section></div></section></div></section><p><strong>parameters</strong> <code>object</code> (optional)</p><p>Additional parameters for controlling image generation.</p><section class="collapse expanded" id="accordion-property-16"><p>Property</p><div><p><strong>prompt_extend</strong> <code>boolean</code> (Optional)</p><p>Whether to rewrite the prompt. The default is <code>true</code> (recommended). The model uses <code>prompt_extend_mode</code> to refine the prompt. Rewriting is especially useful for short descriptions.</p><p><strong>prompt_extend_mode</strong> <code>string</code> (Optional)</p><p>The prompt rewriting method. Applies only when <code>prompt_extend=true</code>. Qwen-Image 3.5 defaults to <code>agent</code>. The 3.0 and 2.1 series default to <code>direct</code>.</p><ul>
+<li><code>direct</code> enables Direct Prompt Enhancement (DPE) for both generation and editing. It suits most scenarios.</li>
+<li><code>agent</code> enables Agentic Prompt Enhancement (APE). Qwen-Image 3.5 supports it for generation and editing. The 3.0 and 2.1 series support it only for text-to-image generation. Using <code>agent</code> for editing with these models returns HTTP 400.</li>
+</ul><p><strong>enable_thinking</strong> <code>boolean</code> (Optional)</p><p>Whether to enable thinking during prompt rewriting. The default is <code>true</code>. This parameter applies only when <code>prompt_extend=true</code>. Thinking can improve image quality but increases generation time.</p><p><strong>consistent_edit</strong> <code>boolean</code> (Optional)</p><p>Whether to enable iterative editing. Applies only to image editing with Qwen-Image 3.5. The default is <code>false</code>. Only the boolean values <code>true</code> and <code>false</code> are valid. This parameter is mutually exclusive with <code>force_rgba</code>. For iterative editing, use RGB reference images and avoid requesting a transparent background in the prompt.</p><p>When set to <code>true</code>, the model requires a reference image and tries to preserve areas outside the requested edit. To continue editing, use the previous result as the reference image. If you provide multiple images, the model uses the first one after prompt rewriting as the base. To specify the base image, provide a single reference image.</p><p><strong>force_rgba</strong> <code>boolean</code> (Optional)</p><p>Whether to force RGBA output with an alpha channel. Applies only to Qwen-Image 3.5. The default is <code>false</code>. If set to <code>true</code>, the model outputs RGBA images even when prompt rewriting is disabled. This parameter is mutually exclusive with <code>consistent_edit</code>.</p><p><strong>n</strong> <code>integer</code> (Optional)</p><p>The number of images to generate. Specify an integer from <code>1</code> to <code>6</code>. The default is <code>1</code>. Passing a string such as <code>&quot;1&quot;</code> returns HTTP 400.</p><p><strong>size</strong> <code>string</code> (optional)</p><p>Sets the resolution of the output image in the format <code>width*height</code>, for example <code>&quot;1024*1024&quot;</code>. If not specified, the model automatically recommends a resolution based on the prompt.</p><ul>
+<li><strong>Text-to-image (T2I)</strong>: The pixel area ranges from 512*512 to 2048*2048, and the aspect ratio ranges from 1:8 to 8:1.</li>
+<li><strong>Image-to-image (I2I)</strong>: The pixel area ranges from 512*512 to 2048*2048, and the aspect ratio ranges from 1:8 to 8:1.</li>
+</ul><p><strong>negative_prompt</strong> <code>string</code> (Optional)</p><p>The negative prompt describes what to exclude from the image. Only the Qwen-Image 3.0 series supports this parameter.</p><p><strong>seed</strong> <code>integer</code> (Optional)</p><p>The random seed. Valid values range from <code>0</code> to <code>2147483647</code>. If omitted, the model selects a random seed. A fixed seed can make the results more consistent.</p><p><strong>watermark</strong> <code>boolean</code> (Optional)</p><p>Whether to add a visible watermark. The default is <code>false</code>.</p></div></section></td><td><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-7" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-7-text-to-image-tab" type="radio" name="check-fig-code-group-7" checked=""/><label for="fig-code-group-7-text-to-image-tab">Text-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-7-text-to-image" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl --location &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+--header &#x27;X-DashScope-Async: enable&#x27; \
+--data &#x27;{
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {
+        &quot;messages&quot;: [
+            {
+                &quot;role&quot;: &quot;user&quot;,
+                &quot;content&quot;: [
+                    {
+                        &quot;text&quot;: &quot;The image is a vertical outdoor portrait photograph that conveys a warm afternoon street atmosphere from top to bottom. The upper-left and top areas are largely covered by dark green vines dotted with orange blossoms, the leaves hanging naturally from the building eaves; sunlit foliage shows yellow-green highlights while shaded leaves turn deep green, forming a dense yet soft layered background. In the upper-left to upper-middle area sits a dark blue horizontal signboard with a slightly dim, matte surface, bearing the words Il Messaggero in large white Gothic lettering; the text lies toward the upper left of the frame, lightly veiled by the foreground foliage, high in contrast, with decorative pointed terminals and stroke-width variation. Below the sign is the glass display window of a newsstand or bookstall: black metal frames divide the window into multiple rectangular panes stocked with newspapers, magazines, and book covers, most of them blurred beyond recognition by shallow depth of field and reflections, producing a background texture of pale paper interlaced with dark borders. The upper right of the frame is a strongly backlit zone: sunlight streams in from the far end of the street, the background buildings dissolve into beige-gray masses with soft edges, and a pronounced shallow depth of field takes hold. At center-right of the frame is a young adult woman shown from half-body to just above the knees; she turns back toward the camera with a smile, her body slightly rotated to the right, shoulders toward the viewer, posture naturally relaxed. She has long, dense black wavy hair whose strands are rimmed with golden backlight and whose ends flare out loosely to the right, light and airy. Her fair skin and softly oval face are set off by finely shaped brows, bright eyes with sheer eye makeup, distinct lashes, natural facial highlights, and soft coral-red lips; her smile shows her teeth in a warm, open expression. She wears small earrings and a black slim-strap backless dress in deep-black fabric with a clean silhouette, the thin straps running from the shoulders down a clearly outlined back. From the lower left to the middle of the frame, she cradles a large bouquet of roses in orange, apricot, pink, and pale peach; the petals curl in layer upon layer with sunlit edges, while green leaves and long stems drape below the bouquet, creating a sharp color contrast with the black dress. The background on the right is a sunlit city street in warm gray and golden tones; distant buildings, street furniture, and a blurred round red traffic sign occupy the lower-right distance, reduced by out-of-focus blur to mere blocks of color and outlines. The photograph as a whole carries a warm, film-like treatment with fine grain, soft contrast, and distinct backlit rim light; the woman is the visual focal point, while the newsstand, flowering vines, street, and sunlight together evoke a romantic, bright, urban-strolling atmosphere.&quot;
+                    }
+                ]
+            }
+        ]
+    },
+    &quot;parameters&quot;: {
+        &quot;prompt_extend&quot;: true
+    }
+}&#x27;
+</code></pre></div><input id="fig-code-group-7-image-to-image-tab" type="radio" name="check-fig-code-group-7"/><label for="fig-code-group-7-image-to-image-tab">Image-to-image</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-7-image-to-image" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl --location &#x27;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation&#x27; \
+--header &#x27;Content-Type: application/json&#x27; \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+--header &#x27;X-DashScope-Async: enable&#x27; \
+--data &#x27;{
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {
+        &quot;messages&quot;: [
+            {
+                &quot;role&quot;: &quot;user&quot;,
+                &quot;content&quot;: [
+                    {
+                        &quot;image&quot;: &quot;https://alidocs.oss-cn-zhangjiakou.aliyuncs.com/res/yBRq1ZPYEaXdyOdv/img/33a80a19-7ac7-4c64-b0fa-7d685b7046a0.png&quot;
+                    },
+                    {
+                        &quot;text&quot;: &quot;Generate a high-end, urban-style portrait of a woman in which the subject fully preserves the facial features and the smooth, long black hair of the young woman in the input image. She takes off the original beige knit top and changes into an outfit of refined urban-professional elegance: a champagne-colored silk blouse with a fluid drape, topped with a sharply tailored dark gray casual blazer, and paired with matching high-waisted wide-leg trousers, an ensemble that is both capable and feminine. The scene is set in a modern, minimalist, upscale coffee shop: floor-to-ceiling glass windows open onto a glimpse of the bustling city outside; dark solid-wood tables and comfortable leather seating furnish the interior, and an open silver laptop, a document, and a steaming cup of Americano rest on the tabletop. The subject leans back lazily against the chair in a relaxed working pose: her body slightly reclined, one arm resting on the armrest, the other hand holding the coffee cup at the edge of the table, head slightly tilted, her gaze clear, composed, and faintly languid as she looks straight into the camera, with an elegant, confident smile on her lips. Her makeup is refined and appropriate for formal occasions: a sheer, clean base, crisp brow and eye lines, and a dusty-rose lipstick that brightens her complexion, projecting mature, intellectual charm. The lighting is soft afternoon daylight falling sideways through the floor-to-ceiling windows, laying delicate tonal transitions across the contours of her face and the folds of her clothes; the background falls into natural bokeh, with earth tones, gray, and warm white dominating the palette to create a serene, premium, story-rich urban-office atmosphere. The composition adopts the classic vertical three-quarter-length portrait view, with the subject placed just right of the visual center, well proportioned, crisp, and finely detailed.&quot;
+                    }
+                ]
+            }
+        ]
+    },
+    &quot;parameters&quot;: {
+        &quot;prompt_extend&quot;: true
+    }
+}&#x27;
+</code></pre></div><input id="fig-code-group-7-continue-editing-tab" type="radio" name="check-fig-code-group-7"/><label for="fig-code-group-7-continue-editing-tab">Continue editing</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-7-continue-editing" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code># Requires Bash and jq.
+(
+set -eo pipefail
+
+edit() {
+  local task_id result status i
+  task_id=$(
+    jq -n --arg image &quot;$1&quot; --arg prompt &quot;$2&quot; &#x27;
+        {
+          model: &quot;qwen-image-3.5&quot;,
+          input: {
+            messages: [{
+              role: &quot;user&quot;,
+              content: [{image: $image}, {text: $prompt}]
+            }]
+          },
+          parameters: {
+            size: &quot;1536*1920&quot;,
+            prompt_extend: true,
+            prompt_extend_mode: &quot;agent&quot;,
+            consistent_edit: true
+          }
+        }&#x27; |
+      curl -sS --max-time 600 &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/image-generation/generation&quot; \
+        -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+        -H &quot;Content-Type: application/json&quot; \
+        -H &quot;X-DashScope-Async: enable&quot; \
+        --data-binary @- |
+    jq -er &#x27;.output.task_id // error(.message // &quot;No task ID&quot;)&#x27;
+  ) || return 1
+
+  for ((i = 0; i &lt; 120; i++)); do
+    sleep 5
+    result=$(curl -sS --max-time 30 &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/tasks/$task_id&quot; \
+      -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot;) || return 1
+    status=$(jq -er &#x27;.output.task_status // error(.message)&#x27; &lt;&lt;&lt; &quot;$result&quot;) || return 1
+    case &quot;$status&quot; in
+      SUCCEEDED)
+        jq -er &#x27;first(.output.choices[]?.message.content[]? | .image // empty)
+          // error(.message // &quot;No image URL&quot;)&#x27; &lt;&lt;&lt; &quot;$result&quot;
+        return
+        ;;
+      PENDING|RUNNING) continue ;;
+      *)
+        jq -r &#x27;.output.message // .message // .output.task_status&#x27; &lt;&lt;&lt; &quot;$result&quot; &gt;&amp;2
+        return 1
+        ;;
+    esac
+  done
+  echo &quot;Task timed out: $task_id&quot; &gt;&amp;2
+  return 1
+}
+
+# Round 1: Turn the daytime poster into a nighttime poster.
+original_url=&quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;
+night_prompt=&quot;Create a night edition of the same festival poster. Change the \
+“DAY” stamp to “NIGHT”. Replace the three ticket entries from \
+left to right with “18:00” over “Poetry”, “19:30” over “Shadow \
+Play”, and “21:00” over “Star Talks”. Keep the main title, \
+subtitle and date unchanged. Keep the cream ticket, perforated \
+edge, column dividers and type hierarchy. Turn daylight into a \
+deep indigo starry sky with a pale golden full moon behind the \
+clock tower on the right. Light the balloon from within, string \
+warm bulbs between the stalls and scatter glowing fireflies \
+over the pages. Preserve the position and proportions of the \
+book, balloon, yellow tram, clock tower and white origami \
+birds. Use light lettering against the dark sky.&quot;
+night_url=$(edit &quot;$original_url&quot; &quot;$night_prompt&quot;)
+printf &#x27;%s\n&#x27; &quot;$night_url&quot;
+
+# Round 2: Use the first result to change only the stamp background.
+stamp_prompt=&quot;Change only the background color of the stamp in the upper \
+right to teal. Keep the lettering, night sky, title, date, and \
+three schedule columns unchanged.&quot;
+final_url=$(edit &quot;$night_url&quot; &quot;$stamp_prompt&quot;)
+printf &#x27;%s\n&#x27; &quot;$final_url&quot;
+)
+</code></pre></div></div></td></tr></tbody></table>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h5>Response parameters <span id="6740266-async-resp1-h5"></span> <span id="6740266-async-resp1-section"></span></h5><p><strong>output</strong> <code>object</code></p><p>Task output information.</p><section class="collapse expanded" id="accordion-property-17"><p>Property</p><div><p><strong>task_id</strong> <code>string</code></p><p>Task ID. Queries are valid for 24 hours.</p><p><strong>task_status</strong> <code>string</code></p><p>Task status.</p><section class="collapse expanded" id="accordion-enumeration-values"><p>Enumeration values</p><div><ul>
+<li>PENDING: Task queued</li>
+<li>RUNNING: Task processing</li>
+<li>SUCCEEDED: Task executed successfully</li>
+<li>FAILED: Task execution failed</li>
+<li>CANCELED: Task canceled</li>
+<li>UNKNOWN: Task does not exist or status unknown</li>
+</ul></div></section></div></section><p><strong>request_id</strong><code>string</code></p><p>The unique request identifier. It can be used for tracing request details and troubleshooting.</p><p><strong>code</strong><code>string</code></p><p>The error code returned when the request fails. This parameter is not returned when the request succeeds. For more information, see <a href="/help/en/model-studio/error-code">Error codes</a>.</p></td><td><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-8" class="tabbed-content-box section"><section id="successful-response" class="section"><h4 id="successful-response-h4">Successful response</h4><p>Please save the task_id, which is used to query the task status and results.</p><pre data-tag="codeblock" id="code-block-4" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;output&quot;: {
+        &quot;task_status&quot;: &quot;PENDING&quot;,
+        &quot;task_id&quot;: &quot;0385dc79-5ff8-4d82-bcb6-xxxxxx&quot;
+    },
+    &quot;request_id&quot;: &quot;4909100c-7b5a-9f92-bfe5-xxxxxx&quot;
+}
+</code></pre></section><section id="error-response" class="section"><h4 id="error-response-h4">Error response</h4><p>If task creation fails, see <a href="/help/en/model-studio/error-code">Error codes</a> for troubleshooting.</p><pre data-tag="codeblock" id="code-block-5" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;code&quot;: &quot;InvalidApiKey&quot;,
+    &quot;message&quot;: &quot;No API-key provided.&quot;,
+    &quot;request_id&quot;: &quot;7438d53d-6eb8-4596-8835-xxxxxx&quot;
+}
+</code></pre></section></section></td></tr></tbody></table>
+<h4 id="step-2-query-results-by-task-id">Step 2: Query results by task ID <span id="6740266-async-step2-title"></span> <span id="6740266-async-step2"></span></h4>
+<section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-9" class="tabbed-content-box section"><section id="singapore-4" class="section"><h4 id="singapore-4-h4">Singapore</h4><p><code>GET https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/tasks/{task_id}</code></p></section><section id="united-states-virginia-4" class="section"><h4 id="united-states-virginia-4-h4">United States (Virginia)</h4><p><code>GET https://{WorkspaceId}.us-east-1.maas.aliyuncs.com/api/v1/tasks/{task_id}</code></p></section><section id="china-beijing-4" class="section"><h4 id="china-beijing-4-h4">China (Beijing)</h4><p><code>GET https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/tasks/{task_id}</code></p></section><section id="hong-kong-china-4" class="section"><h4 id="hong-kong-china-4-h4">Hong Kong (China)</h4><p><code>GET https://{WorkspaceId}.cn-hongkong.maas.aliyuncs.com/api/v1/tasks/{task_id}</code></p></section><section id="germany-frankfurt-4" class="section"><h4 id="germany-frankfurt-4-h4">Germany (Frankfurt)</h4><p><code>GET https://{WorkspaceId}.eu-central-1.maas.aliyuncs.com/api/v1/tasks/{task_id}</code></p></section><section id="japan-tokyo-4" class="section"><h4 id="japan-tokyo-4-h4">Japan (Tokyo)</h4><p><code>GET https://{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com/api/v1/tasks/{task_id}</code></p></section></section>
+<p>You must use the region, workspace, and API Key used when submitting the task to query the task. Cross-region or cross-workspace queries are not supported.</p>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h5>Request parameters <span id="6740266-async-step2-req-h5"></span></h5><h6>Request headers <span id="6740266-async-step2-headers-h6"></span></h6><p><strong>Authorization</strong><code>string</code><strong> (required)</strong></p><p>Request authentication. The API uses the Alibaba Cloud Bailian API Key for authentication. Example value: Bearer sk-xxxx.</p><h6>URL path parameters <span id="6740266-async-step2-path-h6"></span></h6><p><strong>task_id</strong> <code>string</code><strong>(Required)</strong></p><p>Task ID.</p></td><td><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-10" class="tabbed-content-box section"><section id="query-task-results" class="section"><h4 id="query-task-results-h4">Query task results</h4><p>Replace <code>{task_id}</code> with the <code>task_id</code> returned in the previous step. You can query the task for 24 hours.</p><pre data-tag="codeblock" id="code-block-6" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>curl -X GET https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/tasks/{task_id} \
+--header &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot;
+</code></pre></section></section></td></tr></tbody></table>
+<table bordertype="no-border" style="display:table;table-layout:fixed;width:100%"><colgroup><col style="width:50%"/><col style="width:50%"/></colgroup><tbody><tr><td><h5>Response parameters <span id="6740266-async-resp2-h5"></span> <span id="6740266-async-resp2-section"></span></h5><p><strong>output</strong> <code>object</code></p><p>Task output information.</p><section class="collapse expanded" id="accordion-property-18"><p>Property</p><div><p><strong>task_id</strong> <code>string</code></p><p>Task ID. Queries are valid for 24 hours.</p><p><strong>task_status</strong> <code>string</code></p><p>Task status.</p><section class="collapse expanded" id="accordion-enumeration-values-2"><p>Enumeration values</p><div><ul>
+<li>PENDING: Task queued</li>
+<li>RUNNING: Task processing</li>
+<li>SUCCEEDED: Task executed successfully</li>
+<li>FAILED: Task execution failed</li>
+<li>CANCELED: Task canceled</li>
+<li>UNKNOWN: Task does not exist or status unknown</li>
+</ul></div></section><p><strong>submit_time</strong> <code>string</code></p><p>Task submission time. The time zone is UTC+8, in the format YYYY-MM-DD HH:mm:ss.SSS.</p><p><strong>scheduled_time</strong> <code>string</code></p><p>Task execution time. The time zone is UTC+8, in the format YYYY-MM-DD HH:mm:ss.SSS.</p><p><strong>end_time</strong> <code>string</code></p><p>Task completion time. The time zone is UTC+8, in the format YYYY-MM-DD HH:mm:ss.SSS.</p><p><strong>rewrite_status</strong> <code>string</code></p><p>The prompt rewriting status. The specific value depends on whether rewriting is enabled in the request and the result of the rewriting execution.</p><p><strong>choices</strong> <code>array</code></p><p>The list of result options.</p><section class="collapse expanded" id="accordion-property-19"><p>Property</p><div><p><strong>finish_reason</strong> <code>string</code></p><p>The reason the task stopped. It is <code>stop</code> when the task stops naturally.</p><p><strong>message</strong> <code>object</code></p><p>The message returned by the model.</p><section class="collapse expanded" id="accordion-property-20"><p>Property</p><div><p><strong>role</strong><code>string</code></p><p>The role of the message, fixed as <code>assistant</code>.</p><p><strong>content</strong><code>array</code></p><p>The message content, which contains information about the generated image.</p><section class="collapse expanded" id="accordion-property-21"><p>Property</p><div><p><strong>image</strong> <code>string</code></p><p>The URL of the generated image, in PNG format. <strong>The link is valid for 24 hours</strong>. Download and save the image in a timely manner.</p></div></section></div></section></div></section></div></section><p><strong>usage</strong> <code>object</code></p><p>The resource usage of this call, returned only when the call succeeds. This is <strong>image input/output metering information, not token usage</strong>.</p><section class="collapse expanded" id="accordion-property-22"><p>Property</p><div><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-11" class="tabbed-content-box section"><section id="qwen-image-3-5-3-0-3" class="section"><h4 id="qwen-image-3-5-3-0-3-h4">Qwen-Image 3.5 / 3.0</h4><p><strong>output_width</strong> <code>integer</code></p><p>The width of the final output image (in pixels).</p><p><strong>output_height</strong> <code>integer</code></p><p>The height of the final output image (in pixels).</p><p><strong>input_image_count</strong> <code>integer</code></p><p>The number of input images in the user request. It is 0 for text-to-image (T2I); for image-to-image (I2I), the actual number of input images is returned. For Qwen-Image 3.5, this count includes previous results that you resubmit and excludes images retrieved during prompt rewriting.</p><p><strong>input_image_type</strong> <code>string</code></p><p>The metering tier of input images. Determined by the pixel area of the output resolution: area ≤ 2,250,000 is <code>qima_input_1k</code>, and area &gt; 2,250,000 is <code>qima_input_2k</code>.</p><p><strong>output_image_count</strong> <code>integer</code></p><p>The number of output images actually returned.</p><p><strong>output_image_type</strong> <code>string</code></p><p>The metering tier of output images. Determined by the pixel area of the output resolution: area ≤ 2,250,000 is <code>qima_output_1k</code>, and area &gt; 2,250,000 is <code>qima_output_2k</code>.</p></section><section id="qwen-image-2-1-series-3" class="section"><h4 id="qwen-image-2-1-series-3-h4">qwen-image-2.1 series</h4><p><strong>image_count</strong> <code>integer</code></p><p>The number of images generated by the model.</p><p><strong>width</strong> <code>integer</code></p><p>The width of the images generated by the model (in pixels).</p><p><strong>height</strong> <code>integer</code></p><p>The height of the images generated by the model (in pixels).</p></section></section></div></section><p><strong>request_id</strong><code>string</code></p><p>The unique request identifier. It can be used for tracing request details and troubleshooting.</p><p><strong>code</strong><code>string</code></p><p>The error code returned when the request fails. This parameter is not returned when the request succeeds. For more information, see <a href="/help/en/model-studio/error-code">Error codes</a>.</p><p><strong>message</strong><code>string</code></p><p>The detailed error information returned when the request fails. This parameter is not returned when the request succeeds. For more information, see <a href="/help/en/model-studio/error-code">Error codes</a>.</p></td><td><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-12" class="tabbed-content-box section"><section id="task-executed-successfully-3" class="section"><h4 id="task-executed-successfully-3-h4">Task executed successfully</h4><p>Task data (such as task status and image URL) is retained for only 24 hours and will be automatically cleared after it expires. Make sure to save the generated images in a timely manner.</p><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-8" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-8-qwen-image-3-5-3-0-tab" type="radio" name="check-fig-code-group-8" checked=""/><label for="fig-code-group-8-qwen-image-3-5-3-0-tab">Qwen-Image 3.5 / 3.0</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-8-qwen-image-3-5-3-0" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;output&quot;: {
+        &quot;task_id&quot;: &quot;17d7d840-82b9-485b-a954-724d06bc88d2&quot;,
+        &quot;task_status&quot;: &quot;SUCCEEDED&quot;,
+        &quot;submit_time&quot;: &quot;2026-08-07 15:50:14.837&quot;,
+        &quot;scheduled_time&quot;: &quot;2026-08-07 15:50:14.884&quot;,
+        &quot;end_time&quot;: &quot;2026-08-07 15:50:33.607&quot;,
+        &quot;rewrite_status&quot;: &quot;not_use&quot;,
+        &quot;choices&quot;: [
+            {
+                &quot;finish_reason&quot;: &quot;stop&quot;,
+                &quot;message&quot;: {
+                    &quot;role&quot;: &quot;assistant&quot;,
+                    &quot;content&quot;: [
+                        {
+                            &quot;image&quot;: &quot;https://dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com/xxx.png?Expires=xxx&quot;,
+                            &quot;type&quot;: &quot;image&quot;
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    &quot;usage&quot;: {
+        &quot;output_height&quot;: 1024,
+        &quot;output_width&quot;: 1024,
+        &quot;input_image_count&quot;: 0,
+        &quot;input_image_type&quot;: &quot;qima_input_1k&quot;,
+        &quot;output_image_count&quot;: 1,
+        &quot;output_image_type&quot;: &quot;qima_output_1k&quot;
+    },
+    &quot;request_id&quot;: &quot;2bd94002-5624-9129-916b-fbdde107b4ba&quot;
+}
+</code></pre></div><input id="fig-code-group-8-qwen-image-2-1-series-tab" type="radio" name="check-fig-code-group-8"/><label for="fig-code-group-8-qwen-image-2-1-series-tab">qwen-image-2.1 series</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-8-qwen-image-2-1-series" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;output&quot;: {
+        &quot;task_id&quot;: &quot;17d7d840-82b9-485b-a954-724d06bc88d2&quot;,
+        &quot;task_status&quot;: &quot;SUCCEEDED&quot;,
+        &quot;submit_time&quot;: &quot;2026-08-07 15:50:14.837&quot;,
+        &quot;scheduled_time&quot;: &quot;2026-08-07 15:50:14.884&quot;,
+        &quot;end_time&quot;: &quot;2026-08-07 15:50:33.607&quot;,
+        &quot;rewrite_status&quot;: &quot;not_use&quot;,
+        &quot;choices&quot;: [
+            {
+                &quot;finish_reason&quot;: &quot;stop&quot;,
+                &quot;message&quot;: {
+                    &quot;role&quot;: &quot;assistant&quot;,
+                    &quot;content&quot;: [
+                        {
+                            &quot;image&quot;: &quot;https://dashscope-result-sz.oss-cn-shenzhen.aliyuncs.com/xxx.png?Expires=xxx&quot;,
+                            &quot;type&quot;: &quot;image&quot;
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    &quot;usage&quot;: {
+        &quot;image_count&quot;: 1,
+        &quot;width&quot;: 1024,
+        &quot;height&quot;: 1024
+    },
+    &quot;request_id&quot;: &quot;2bd94002-5624-9129-916b-fbdde107b4ba&quot;
+}
+</code></pre></div></div></section><section id="task-execution-exception-3" class="section"><h4 id="task-execution-exception-3-h4">Task execution exception</h4><p>If the task fails, task_status will be set to FAILED, and an error code and message will be provided. See <a href="/help/en/model-studio/error-code">Error codes</a> for troubleshooting.</p><pre data-tag="codeblock" id="code-block-7" outputclass="language-json" code-type="xCode" class="pre codeblock language-json"><code>{
+    &quot;output&quot;: {
+        &quot;task_id&quot;: &quot;17d7d840-82b9-485b-a954-724d06bc88d2&quot;,
+        &quot;task_status&quot;: &quot;FAILED&quot;,
+        &quot;code&quot;: &quot;InternalError&quot;,
+        &quot;message&quot;: &quot;An internal error has occurred.&quot;
+    },
+    &quot;request_id&quot;: &quot;31f808fd-8eef-9004-xxxxx&quot;
+}
+</code></pre></section></section></td></tr></tbody></table>
+<h2 id="faq">FAQ <span id="faq-image-background"></span></h2>
+<h3 id="how-do-i-generate-an-image-with-an-alpha-channel-using-the-openai-compatible-api">How do I generate an image with an alpha channel using the OpenAI-compatible API?</h3>
+<p>For Qwen-Image 3.5, set <code>force_rgba=true</code> at the top level of the request body and specify which areas to make transparent in the prompt. Leave <code>consistent_edit</code> off.</p>
+<h3 id="do-the-openai-compatible-apis-of-the-qwen-image-3-0-and-2-1-series-support-the-background-parameter">Do the OpenAI-compatible APIs of the Qwen-Image 3.0 and 2.1 series support the <code>background</code> parameter?</h3>
+<p>No.</p>
+<p>When editing images with 2.1 Pro or 2.1 Turbo, you can request a transparent background in the prompt, and the model will decide accordingly whether to output an image with an alpha channel.</p>
+<h2 id="error-codes">Error codes <span id="OajFO"></span> <span id="6740266-error-codes-conref"></span></h2>
+<p>If the model call fails and returns an error message, see <a href="/help/en/model-studio/error-code">Error codes</a> for troubleshooting.</p></div>
+</div>
+</article>
+<script type="text/javascript">
+window.storeDocs = {
+language: '$lang',
+docGithubLink: '$!githubInfo.url'
+}
+</script>
+<div class="nav-footer">
+ </div>
+<div class="alicloud-document-ask clearfix"></div>
+<div class="feedback-message" style="display:none;">
+<span class="hasfeedback acon acon-done-16"></span>
+Thank you! We've received your  feedback.
+</div>
+</div>
+<div class="col-log-2 col-md-2 col-sm-0 col-xs-0 nav-catalog">
+<div class="article-catalog" id="articleCatalog"></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script
+crossorigin
+src="https://g.alicdn.com/code/lib/??react/16.8.6/umd/react.production.min.js,react-dom/16.8.6/umd/react-dom.production.min.js"
+></script>
+<script
+src="https://g.alicdn.com/code/lib/lodash.js/4.17.21/lodash.min.js"
+crossorigin="anonymous"
+></script>
+<script src="//g.alicdn.com/aliyun-help/help-portal-fe/0.12.66/js/vendor.js"></script>
+<script src="//g.alicdn.com/aliyun-help/help-portal-fe/0.12.66/js/index.js"></script>
+<script defer src="https://cloud-assets.alicdn.com/alicdn/dawn/user-tracker/latest/js/index.js"></script>
+</body>
+</html>

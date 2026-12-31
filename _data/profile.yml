@@ -29,6 +29,21 @@ experience:
 technical-report:
   empty: No technical reports listed yet.
   entries:
+    - date: "2026-12-31"
+      model: Qwen
+      title: "Qwen-Image-3.5｜换掉印章底色，海报上还有哪里变了？"
+      url: /technical-reports/qwen-image-3-5/
+      detail: "核对 12 段演示、两项互斥参数和一对原始 PNG。把一次编辑的逐像素测量与连续百轮的稳定性分开。"
+    - date: "2026-12-31"
+      model: RedKnot
+      title: "REDKNOT-MLA｜共享同一个文件，为什么三个编程智能体都掉了分？"
+      url: /technical-reports/redknot-mla/
+      detail: "重算八项质量、十项吞吐和八组十分钟完成量。区分前缀命中、深层状态复用和单轮长文问答的代价。"
+    - date: "2026-12-31"
+      model: Baram
+      title: "Baram｜视频生成快了 62 倍，观众什么时候看见第一帧？"
+      url: /technical-reports/baram/
+      detail: "对齐单卡去噪、视频解码和三路接收的时钟，再用 282 个动作样例与 408 次人评解释质量代价。"
     - date: "2026-12-30"
       model: HyperCLOVA
       title: "HyperCLOVA X Omni｜点得准，就能办完一件事吗？"

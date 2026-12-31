@@ -2084,3 +2084,164 @@ swin-fig-4:
   source: Swin Transformer v2 · 图 4 · PDF 第 5 页
   url: https://arxiv.org/pdf/2103.14030v2#page=5
   caption: 循环移位将边缘碎片拼入规整窗口。颜色不同且原本不相邻的区域会被掩码隔开，计算后再移回原位。
+qwen-image-3-5-edit-1:
+  image: qwen-image-3-5-edit-1.png
+  width: 1536
+  height: 1920
+  source: Qwen-Image-3.5 · 阿里云指南 · 第 1 次编辑
+  url: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide
+  caption: "第一次编辑把海报改成夜景。这张 PNG 是下一次改色的输入基准，点开可逐像素查看。"
+qwen-image-3-5-edit-2:
+  image: qwen-image-3-5-edit-2.png
+  width: 1536
+  height: 1920
+  source: Qwen-Image-3.5 · 阿里云指南 · 第 2 次编辑
+  url: https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide
+  caption: "第二次只要求改右上角印章底色。可以对照标题、星空和三栏日程，检查哪些内容沿用了上一张图。"
+instructpix2pix-fig-2:
+  image: instructpix2pix-fig-2.png
+  width: 2099
+  height: 652
+  source: InstructPix2Pix v2 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/2211.09800v2#page=3
+  caption: "左侧从原始描述生成修改要求和新描述，再为两段描述配图。右侧真正编辑照片时，只需原图和一句指令。"
+instructpix2pix-fig-4:
+  image: instructpix2pix-fig-4.png
+  width: 1332
+  height: 1310
+  source: InstructPix2Pix v2 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2211.09800v2#page=5
+  caption: "横向把文字引导从 3 加到 15，纵向把图像引导从 1.0 加到 1.6。看机械部件的增减，也看原来肩颈的朝向。"
+instructpix2pix-fig-8:
+  image: instructpix2pix-fig-8.png
+  width: 1365
+  height: 528
+  source: InstructPix2Pix v2 · 图 8 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2211.09800v2#page=7
+  caption: "固定文字引导 7.5。横轴衡量变化方向是否吻合，纵轴衡量编辑后与输入的图像相似度。比较时先在横轴选一个共同位置。"
+instructpix2pix-fig-10:
+  image: instructpix2pix-fig-10.png
+  width: 1343
+  height: 528
+  source: InstructPix2Pix v2 · 图 10 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2211.09800v2#page=7
+  caption: "右端能到达多强的编辑与整条曲线有多高是两个问题。橙、红两条缩小数据集，绿线移除 CLIP 筛选。"
+magicbrush-fig-2:
+  image: magicbrush-fig-2.png
+  width: 2049
+  height: 880
+  source: MagicBrush 会议版 · 图 2 · PDF 第 4 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2023/file/64008fa30cba9b4d1ab1bd3bd3d57d61-Paper-Datasets_and_Benchmarks.pdf#page=4
+  caption: "众包流程分为人员筛选、分批采集和事后核查。中间模块由标注员反复调整描述和区域，最后才选出目标图。"
+magicbrush-fig-5:
+  image: magicbrush-fig-5.png
+  width: 2100
+  height: 1701
+  source: MagicBrush 会议版 · 图 5 · PDF 第 8 页
+  url: https://proceedings.neurips.cc/paper_files/paper/2023/file/64008fa30cba9b4d1ab1bd3bd3d57d61-Paper-Datasets_and_Benchmarks.pdf#page=8
+  caption: "顺着同一列从上往下读。目标列先换表情，再改服装，最后改球拍。其他列从各自上轮的结果继续编辑。"
+redknot-mla-fig-2:
+  image: redknot-mla-fig-2.png
+  width: 2100
+  height: 1182
+  source: REDKNOT-MLA v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=4
+  caption: "Reader 读过文件 X，Coder 和 Reviewer 改了前缀却要再读同一文件。下半图展示局部与全局两组缓存。层号以图 4 和第 2.2 节的实现为准。"
+redknot-mla-fig-3:
+  image: redknot-mla-fig-3.png
+  width: 2100
+  height: 776
+  source: REDKNOT-MLA v1 · 图 3 · PDF 第 8 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=8
+  caption: "左路准备文件与缓存页，右路检查实际送入模型的 token。文件命中后还要等内容验证和各卡投票。"
+redknot-mla-fig-4:
+  image: redknot-mla-fig-4.png
+  width: 2099
+  height: 1538
+  source: REDKNOT-MLA v1 · 图 4 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=9
+  caption: "从上到下依次选择重算行、压紧序列、构造局部与全局两组键值、合并注意力。深层只更新保留下来的查询行。"
+redknot-mla-fig-6:
+  image: redknot-mla-fig-6.png
+  width: 2100
+  height: 837
+  source: REDKNOT-MLA v1 · 图 6 · PDF 第 18 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=18
+  caption: "八个任务用各自的计分规则。橙色为标准前缀缓存，蓝色为跨前缀复用，平均值相同的两组在各列有升有降。"
+redknot-mla-fig-7:
+  image: redknot-mla-fig-7.png
+  width: 2099
+  height: 782
+  source: REDKNOT-MLA v1 · 图 7 · PDF 第 19 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=19
+  caption: "每个任务把自己的前缀缓存吞吐量设为 1。横向比较的是加速比，无法据此判断哪类任务每秒实际完成得更多。"
+redknot-mla-fig-9:
+  image: redknot-mla-fig-9.png
+  width: 2100
+  height: 777
+  source: REDKNOT-MLA v1 · 图 9 · PDF 第 22 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=22
+  caption: "并发 16，十分钟内完成的任务数。每一列有自己的起点和终点，八列的加总比值和逐列增幅的平均值会有差别。"
+redknot-mla-fig-11:
+  image: redknot-mla-fig-11.png
+  width: 2099
+  height: 1128
+  source: REDKNOT-MLA v1 · 图 11 · PDF 第 24 页
+  url: https://arxiv.org/pdf/2612.46785v1#page=24
+  caption: "四格分别考察页粒度、能跳过多少行才划算、重算预算与定位步长。左下是单轮 P1 问答，与图 6 的多智能体均分分开读。"
+baram-fig-2:
+  image: baram-fig-2.png
+  width: 2100
+  height: 629
+  source: Baram v1 · 图 2 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=5
+  caption: "上方的参考图决定身份，中间的音频决定口型，文字约束动作。学生网络分块生成，最右侧的解码器才输出视频帧。"
+baram-fig-7:
+  image: baram-fig-7.png
+  width: 2100
+  height: 632
+  source: Baram v1 · 图 7 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=13
+  caption: "从第二阶段向右分出蒸馏与强化学习两条路径。上路得到三步学生，下路在多步模型上训练低秩增量，最后才合并。"
+baram-fig-8:
+  image: baram-fig-8.png
+  width: 2100
+  height: 801
+  source: Baram v1 · 图 8 · PDF 第 13 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=13
+  caption: "左侧展开有历史的 12 个潜帧。右侧橙色模块是第二阶段新增的音频交叉注意力和投影，灰色部分保持冻结。"
+baram-fig-9:
+  image: baram-fig-9.png
+  width: 2099
+  height: 700
+  source: Baram v1 · 图 9 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=15
+  caption: "左图用固定时间点的误差监控第一阶段，右图用嘴形和语音的同步置信度选择第二阶段检查点。两条纵轴不能相减。"
+baram-fig-10:
+  image: baram-fig-10.png
+  width: 2100
+  height: 759
+  source: Baram v1 · 图 10 · PDF 第 17 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=17
+  caption: "左侧每次生成三个潜帧，历史只保留参考块与前一块。右侧两个评分网络都能看完整段学生输出。"
+baram-fig-11:
+  image: baram-fig-11.png
+  width: 2100
+  height: 691
+  source: Baram v1 · 图 11 · PDF 第 19 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=19
+  caption: "身份奖励和全局运动稳定性奖励趋于平缓时，亮度漂移还可能增加。两条曲线的训练长度和超参数也不同。"
+baram-fig-12:
+  image: baram-fig-12.png
+  width: 1398
+  height: 506
+  source: Baram v1 · 图 12 · PDF 第 21 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=21
+  caption: "只移动第三个参考键的读取位置 p。底部数字以外层迭代为单位，和每块内部三步去噪使用不同的计数。"
+baram-fig-17:
+  image: baram-fig-17.png
+  width: 2100
+  height: 741
+  source: Baram v1 · 图 17 · PDF 第 28 页
+  url: https://arxiv.org/pdf/2612.46015v1#page=28
+  caption: "从左往右，解码、按时送帧、实际接收各有不同的计时终点。图下方标出了启动缓冲和实时播放的条件。"

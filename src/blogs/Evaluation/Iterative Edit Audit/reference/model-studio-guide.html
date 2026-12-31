@@ -1,0 +1,1143 @@
+
+<!DOCTYPE html>
+<html lang="en" class="transparent alicloud back-to-top new_default light" traceid="9b66d19a17986826962844574d">
+<link rel="stylesheet" href="//g.alicdn.com/aliyun-help/help-portal-fe/0.12.66/css/index.css" />
+<head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<meta name="spm-id" content="a2c63">
+<meta name="data-spm" content="a2c63" />
+<meta name="aplus-core" content="aplus.js">
+<meta name="aplus-ajax" content="chksum">
+<meta name="aplus-waiting" content="MAN">
+<meta name="aplus-pvhash" content="1">
+ <!-- MINOR_LANG_ENTRY_GATE：vi/th 入口暂关；开放时把码追加到下方 content 并同步 Constants 卡点列表 -->
+<meta name="kloud:supported-langs" content="en,zh,tc,ja,id,pt-BR,fr,es,tr,ko,de"/>
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="aplus-rhost-v" content="sg.mmstat.com">
+<meta name="aplus-rhost-g" content="sg.mmstat.com">
+<title>
+ Generate and edit images with Qwen - Alibaba Cloud Model Studio - Alibaba Cloud Documentation Center
+
+</title>
+ <meta name="keywords" content="Qwen-Image,qwen-image-3.5,qwen-image-3.0,qwen-image-2.1,Create a poster,Edit an existing image,Combine images,Remove a background">
+ <meta name="description" content="Use Qwen-Image 3.5 to generate posters, refine an image over several edits, combine reference images, and create transparent PNGs.">
+ <script>
+window.globalData = {
+website: "intl",
+language: "en",
+nodeId:"2977275",
+channel: "",
+notfound: "",
+statusCode: "",
+errorType: ""
+};
+// UT的全局配置变量，在CDN加载前配置
+window.$ACE_TRACKER_CONFIG = {
+enableHistory: true,
+enableHash: false
+};
+</script>
+<!-- <base href="https://www.alibabacloud.com">-->
+<link rel="canonical" href="https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide"/>
+ <meta property="og:title" content="Generate and edit images with Qwen - Alibaba Cloud" />
+ <meta property="og:type" content="website" />
+ <meta property="og:url" content="https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide" />
+ <meta property="og:image" content="https://img.alicdn.com/tfs/TB1xpNqnmslXu8jSZFuXXXg7FXa-1200-630.png_.webp" />
+ <meta property="og:description" content="Use Qwen-Image 3.5 to generate posters, refine an image over several edits, combine reference images, and create transparent PNGs." />
+ <link rel="shortcut icon" href="//img.alicdn.com/tfs/TB1ugg7M9zqK1RjSZPxXXc4tVXa-32-32.png"/>
+<link rel="stylesheet" href="https://o.alicdn.com/fund/alicloud-pure-layout/css/index.min.css" />
+ <link
+rel="icon"
+href="https://img.alicdn.com/imgextra/i2/O1CN01TFs5Qw27uYvfA6gib_!!6000000007857-55-tps-32-32.svg"
+type="image/x-icon"
+/>
+</head>
+<body data-spm="" class="HAS_ALPS_RESOURCE"><script>
+with(document)with(body)with(insertBefore(createElement("script"),firstChild))setAttribute("exparams","category=&userid=&aplus&yunid=&&trid=9b66d19a17986826962844574d&asid=AQAAAABIuDVrO1iLBAAAAAAD0yWpJI9jnw==",id="tb-beacon-aplus",src=(location>"https"?"//g":"//g")+".alicdn.com/alilog/mlog/aplus_v2.js")
+</script>
+
+ <script async src="https://o.alicdn.com/fund/alicloud-pure-layout/index.js"></script>
+
+<div id="app">
+<div class="aliyun-app-layout">
+
+<!-- docId:2977275 -->
+<input type="hidden" id="website" value="intl">
+<div class="products-wrapper$tip" data-spm="879954">
+<section id="products" class="intl-product container">
+<div class="row">
+<div class="col-lg-3 col-md-3 col-sm-4 col-xs-12" id="navDocument">
+<div class="doc-nav">
+<a class="doc-center" href="/help/en">
+<i class="icon-docs icon-docs-back"></i>
+Document Center
+</a>
+</div>
+<div class="placeholder-ele">&nbsp;</div>
+</div>
+<div class="col-lg-7 col-md-7 col-sm-8 col-xs-12 doc-content">
+<div class="all-products action" id="J_AllProducts">
+<div class="all-products-head">
+<div class="all-products-title">All Products</div>
+<div class="all-products-search-wrapper">
+<div class="all-products-search focus">
+<input autocomplete="off" class="all-products-search-box-input" id="J_AllProductsSearch" placeholder="Search Product" data-spm-anchor-id="a2c4g.11186623.6.i0.1f753945H9RVzu">
+<i class="icon-search icon-docs icon-docs-search"></i>
+<ul class="all-products-search-result" style="display: none;">
+</ul>
+</div>
+</div>
+</div>
+<div class="all-products-body" id="J_AllProductsBody"></div>
+</div>
+<div class="search-product-modal">
+Search
+</div>
+<div class="breadcrumbs-top" data-spm="a1">
+<div class="row nav-breadcrumb">
+ <div class="col-md-12 hidden-sm hidden-xs">
+<ul class="breadcrumb text-sm">
+<li><a class="active" title="Document Center" href="/help/en">Document Center</a></li>
+ <li><a class="active" title="Alibaba Cloud Model Studio" href="/help/en/model-studio/">Alibaba Cloud Model Studio</a></li>
+ <li><a class="active" title="Models" href="/help/en/model-studio/model-user-guide/">Models</a></li>
+ <li><a class="active" title="Model calls" href="/help/en/model-studio/model-experience/">Model calls</a></li>
+ <li><a class="active" title="Vision" href="/help/en/model-studio/image-and-video-generation/">Vision</a></li>
+ <li><a class="active" title="Images" href="/help/en/model-studio/image-model/">Images</a></li>
+ <li><a class="active" title="Generate and edit images with Qwen" href="/help/en/model-studio/qwen-image-edit-guide">Generate and edit images with Qwen</a></li>
+ </ul>
+</div>
+ <div class="col-md-4 col-sm-12">
+<button type="button" class="navbar-toggle bc mr0" data-toggle="collapse"
+data-target="#sideMenu-mobile">
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+all-products-head <span class="icon-bar"></span>
+</button>
+</div>
+</div>
+<form class="search-bar clearfix" method="GET" action="/s/en">
+<input type="hidden" name="type" value="doc"/>
+<div class="select">
+<p class="select-text">
+<span class="placeholder">This Product</span>
+<i class="icon-docs icon-docs-selected"></i>
+</p>
+<ul class="select-options" style="display:none;">
+<li class="option selected" data-value="h_pid_$productId">This Product</li>
+<li class="option" data-value="">All Products</li>
+</ul>
+<input type="hidden" name="rangeinfo" value="h_pid_2400256"/>
+</div>
+<input autocomplete="off" class="search-key" type="text" placeholder="Search by keyword" name="k"/>
+<ul class="help-top-search-result" style="display: block;"></ul>
+<button class="search-submit" type="submit">
+<i class="icon-docs icon-docs-search"></i>
+</button>
+<div class="collapse-menus select">
+<p class="select-text">
+<span class="placeholder">Alibaba Cloud Model Studio:Generate and edit images with Qwen</span>
+<i class="icon-docs icon-docs-more"></i>
+</p>
+</div>
+</form>
+</div>
+<header id="header-faq" class="clearfix">
+<a class="doc-center" href="/help/en">
+<i class="icon-docs icon-docs-back"></i>
+Document Center
+</a>
+<div class="download-links">
+ </div>
+<h1 class="page-title">Alibaba Cloud Model Studio:Generate and edit images with Qwen</h1>
+<div class="doc-status">
+Last Updated:Dec 30, 2026
+</div>
+</header>
+<article class="product-description markdown-body">
+<div lang="en" class="icms-help-docs-content">
+<link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8adb.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8a12.png"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8a11.png"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8add.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad1.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad6.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aeb.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aef.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae3.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae7.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae4.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8afa.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8afd.webp"/><link rel="preload" as="image" href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8af3.png"/><div lang="en" class="icms-help-docs-content"><p data-tag="shortdesc" class="shortdesc">Use Qwen-Image 3.5 to generate posters, refine an image over several edits, combine reference images, and create transparent PNGs.</p><style>.ig-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(10px,2vw,18px); max-width:944px; margin:20px auto; } .ig-grid.ig-pair { max-width:clamp(680px,96vh,944px); } .ig-grid.ig-trio { grid-template-columns:repeat(3,minmax(0,1fr)); } .ig-grid.ig-wood { grid-template-columns:1fr 0.52fr 1fr; align-items:center; } .ig-grid.ig-room figure:first-child img { outline:1px solid rgba(116,122,140,0.14); outline-offset:-1px; } .ig-grid.ig-room { grid-template-columns:1.5fr 1fr 1.25fr; } .ig-grid.ig-items { grid-template-columns:repeat(4,minmax(0,1fr)); } .ig-grid figure { min-width:0; padding:0; margin:0; border:0; } .ig-grid figure p { margin:0; } .ig-grid figure img { display:block; width:100%; margin:0 auto !important; max-width:100%; height:auto; border-radius:8px; } .ig-grid:is(.ig-room,.ig-items) + img,.ig-grid:is(.ig-room,.ig-items) + div img { display:block; width:min(100%,944px); height:auto; margin:16px auto 24px !important; border-radius:8px; } .ig-grid figure img.lazy-loading { aspect-ratio:4/5 !important; height:auto !important; min-height:0 !important; } .ig-grid.ig-items img.lazy-loading,.ig-grid.ig-alpha img.lazy-loading,.ig-grid.ig-room figure:nth-child(2) img.lazy-loading { aspect-ratio:1/1 !important; } .ig-grid.ig-room figure:first-child img.lazy-loading { aspect-ratio:3/2 !important; } .ig-grid.ig-room figure:last-child img.lazy-loading { aspect-ratio:5/4 !important; } .ig-grid:is(.ig-room,.ig-items) + img.lazy-loading,.ig-grid:is(.ig-room,.ig-items) + div img.lazy-loading { aspect-ratio:3/2 !important; height:auto !important; } .ig-grid.ig-wood figure:nth-child(2) img.lazy-loading { aspect-ratio:9/7 !important; } .ig-grid.ig-palette img.lazy-loading { aspect-ratio:22/15 !important; } .ig-output { margin:20px auto; max-width:944px; padding:16px 18px; border:1px solid rgba(126,138,160,0.32); border-radius:12px; } .ig-output-head { display:flex; flex-wrap:wrap; gap:4px 16px; align-items:baseline; font-size:14px; line-height:1.6; margin-bottom:14px; } .ig-output-head span { font:13px/1.6 ui-monospace,monospace; opacity:0.75; } .ig-grid.ig-interleave { margin:0; align-items:stretch; } .ig-grid.ig-interleave figure { display:grid; grid-template-rows:1fr auto; } .ig-grid.ig-interleave figcaption { display:flex; align-items:center; margin:0 0 12px; padding-left:10px; border-left:2px solid #90acf3; color:inherit; font-size:16px; text-align:left; } .ig-grid.ig-interleave img.lazy-loading { aspect-ratio:3/2 !important; } .ig-grid .ig-colors { display:flex; flex-wrap:wrap; margin-top:4px; justify-content:center; gap:2px 12px; font:12px/1.55 ui-monospace,monospace; } .ig-grid .ig-colors span { white-space:nowrap; } @supports (grid-template-rows:subgrid) { @media (min-width:640px) { :is(.card-group,.adoc-help-center-card-group):has(+ .ig-tasks) > a { display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0; align-items:start; } } } .ig-tasks { display:flex; align-items:center; flex-wrap:wrap; gap:6px 20px; margin:16px 0 24px; } .ig-tasks a,.ig-source a { font-size:14px; font-weight:500; } .ig-tasks ~ :is(h2,h3) { position:relative; } .ig-tasks ~ :is(h2,h3) span { scroll-margin-top:inherit; } .ig-tasks ~ :is(h2,h3) span span[id]:empty { position:absolute; left:0; top:0; } .ig-tasks ~ :is(p,span,ul,ol,table,div) span[id]:empty,.ig-tasks ~ span[id]:empty { scroll-margin-top:9rem; } .ig-source { margin:8px 0 16px; } .ig-grid figcaption { margin:8px 0 0; padding:0; font-size:14px; line-height:1.55; text-align:center; overflow-wrap:anywhere; text-wrap:balance; } .ig-grid figcaption a { font-weight:500; } .ig-pair .ig-value { margin-left:8px; } .ig-pair ~ ol li > code,.ig-pair ~ :is(p,span) > code,.ig-pair ~ :is(details,section) :is(p,span,li) > code { display:inline-block; max-width:100%; vertical-align:baseline; white-space:normal; overflow-wrap:anywhere; } @media (max-width:700px) { .ig-pair .ig-value { display:block; margin:1px 0 0; } } .ig-grid.ig-alpha { max-width:700px; } .ig-grid .ig-cutout img { background:conic-gradient(#e3e6ec 25%,#f8f9fb 0 50%,#e3e6ec 0 75%,#f8f9fb 0) 0 0/24px 24px !important; } .ig-grid:has(.ig-mark) figure img { max-width:100% !important; } .ig-grid .ig-mark { position:relative; line-height:0; width:100%; } .ig-grid .ig-mark:before,.ig-grid .ig-mark:after { content:""; position:absolute; pointer-events:none; z-index:1; left:34.6875%; top:3.75%; width:31.25%; height:23.875%; box-sizing:border-box; border:2px solid white; box-shadow:0 0 0 2px #0654b8,inset 0 0 0 1px #0654b8; } .ig-grid .ig-mark:before { left:23.75%; top:29.625%; width:52.5%; height:44.75%; } .ig-grid .ig-ratio { display:block; margin:8px 0 0; height:12px; border-radius:3px; } .ig-grid .ig-day { background:linear-gradient(to right,#f6e7c9 60%,#13575b 60% 90%,#e95a39 90%); } .ig-grid .ig-night { background:linear-gradient(to right,#14243f 60%,#6987ba 60% 90%,#ffd17a 90%); } .ig-prompt pre,.ig-prompt pre code,.ig-prompt pre code span { white-space:pre-wrap !important; overflow-wrap:anywhere !important; } .ig-prompt .help-code-block pre.codeblock { margin:0; padding:22px 14px 14px; } .ig-prompt .help-code-block code.hljs { padding:0; color:inherit; } .ig-prompt .help-code-block code.hljs span { color:inherit; } .ig-example [data-component-part="code-group-tab-bar"]:has(button[aria-haspopup="menu"]) > div:first-child:not(:has(button)) { display:none; } .ig-example [data-component-part="code-group-tab-bar"] > div:has(button[aria-haspopup="menu"]) { flex:1; justify-content:space-between; } @media (min-width:1024px) { .ig-example .code-group [data-component-part="code-block-root"] { min-height:clamp(300px,36vh,420px); } .ig-example .help-code-block pre.codeblock { max-height:clamp(300px,36vh,420px); overflow:auto; } } @media (max-width:640px) { .ig-grid.ig-wood { grid-template-columns:1fr 0.74fr 1fr; } .ig-grid { gap:10px; margin:14px auto; } .ig-grid figcaption { font-size:13px; } .ig-grid.ig-items { grid-template-columns:repeat(2,minmax(0,1fr)); } .ig-output { padding:14px; } .ig-grid.ig-interleave { grid-template-columns:1fr; gap:20px; } .ig-tasks { gap:8px 14px; } .ig-grid .ig-colors { font-size:11px; } }</style>
+<div class="ig-grid ig-trio"><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8adb.webp" alt="Sky Book Fair poster with a balloon lifting a miniature town on an open book and a three-column schedule at the bottom" width="300"/><figcaption><a href="#image-create">Original · Day</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8a12.png" alt="Night edition with a full moon beside the clock tower, a new stamp, and three new entries on the ticket" width="300"/><figcaption><a href="#image-edit">Edit 1 · Night</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8a11.png" alt="Night poster with a teal stamp in the upper right that still reads NIGHT" width="300"/><figcaption><a href="#image-continue">Edit 2 · Teal stamp</a></figcaption></figure></div>
+<p>The first edit changes the sky to night and updates the stamp text and all three events. The second changes only the stamp background to teal. The title, date, town, and schedule stay the same.</p>
+<p>The code examples and both poster edits use qwen-image-3.5. The original day poster and reading room images were generated with the 3.0 series. The film still and brooch images were generated with the 2.1 series.</p>
+<div class="ig-tasks"><a href="#image-compose">Render a sketch</a><a href="#ec1bc82f88x04">Combine images</a><a href="#image-alpha">Cutout (transparent PNG)</a></div>
+<h2 id="text-to-image">Text to image <span id="image-create"></span> <span id="61747164c4o6o"></span> <span id="1fff24bb33edl"></span></h2>
+<p>Use qwen-image-3.5 to design a Sky Book Fair poster. Describe the title, town, and ticket from top to bottom. Put the exact text in quotation marks and pair each time with its event.</p>
+<p><strong>Prompt</strong></p>
+<div class="ig-prompt"><pre data-tag="codeblock" id="code-block" code-type="xCode" class="pre codeblock"><code>Design a vertical festival poster printed edge to edge on warm ivory paper. Across the top, set “SKY BOOK FAIR” in bold navy display type, with a small vermilion stamp reading “DAY” clear of the letters. Below the title set “Summer Reading Festival   JUL 26”. The centerpiece is a miniature town floating above a sea of sunlit clouds. A red and cream striped hot-air balloon suspends an open navy book by fine ropes. Its gilded pages curl into hills. Seen from above at an angle, the pages hold tiny bookstalls with striped awnings, a round open-air theater, leafy trees, readers and a clock tower on the right. A yellow tram follows a curved elevated track across the spine. White origami swallows fly past the book. Show paper fibers, metallic glints and tiny cast shadows. At the bottom, add a cream ticket stub with perforated edges and three equal columns separated by fine rules. Set bold vermilion times above navy event names. Left “10:00” over “Book Swap”, center “13:30” over “Bookbinding”, right “16:00” over “Author Talk”. Print only the quoted text, exactly as written.
+</code></pre></div>
+<p><span id="image-setup"></span> Set <code>DASHSCOPE_API_KEY</code> to your <a href="https://modelstudio.console.alibabacloud.com/ap-southeast-1/model/settings/api-key">API key</a> for Singapore (International deployment scope). Replace <code>{WorkspaceId}</code> with your <a href="https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/workspace">workspace ID</a> for the same region. When you change regions, update the endpoint, API key and workspace ID together.</p>
+<div class="ig-example"><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs" class="tabbed-content-box section"><section id="dashscope" class="section"><h4 id="dashscope-h4">DashScope</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-python-tab" type="radio" name="check-fig-code-group" checked=""/><label for="fig-code-group-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code># python3 -m pip install requests
+import os
+from pathlib import Path
+
+import requests
+
+prompt = (
+    &quot;Design a vertical festival poster printed edge to edge on warm ivory paper. &quot;
+    &quot;Across the top, set “SKY BOOK FAIR” in bold navy display type, with a small &quot;
+    &quot;vermilion stamp reading “DAY” clear of the letters. &quot;
+    &quot;Below the title set “Summer Reading Festival   JUL 26”. &quot;
+    &quot;The centerpiece is a miniature town floating above a sea of sunlit clouds. &quot;
+    &quot;A red and cream striped hot-air balloon suspends an open navy book by fine &quot;
+    &quot;ropes. Its gilded pages curl into hills. Seen from above at an angle, the &quot;
+    &quot;pages hold tiny bookstalls with striped awnings, a round open-air theater, &quot;
+    &quot;leafy trees, readers and a clock tower on the right. &quot;
+    &quot;A yellow tram follows a curved elevated track across the spine. &quot;
+    &quot;White origami swallows fly past the book. Show paper fibers, metallic glints &quot;
+    &quot;and tiny cast shadows. At the bottom, add a cream ticket stub with perforated &quot;
+    &quot;edges and three equal columns separated by fine rules. &quot;
+    &quot;Set bold vermilion times above navy event names. &quot;
+    &quot;Left “10:00” over “Book Swap”, center “13:30” over “Bookbinding”, right &quot;
+    &quot;“16:00” over “Author Talk”. Print only the quoted text, exactly as written.&quot;
+)
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: prompt}]}]},
+    &quot;parameters&quot;: {&quot;n&quot;: 1, &quot;size&quot;: &quot;1536*1920&quot;},
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;code&quot;):
+    raise RuntimeError(data.get(&quot;request_id&quot;), data.get(&quot;code&quot;), data.get(&quot;message&quot;))
+
+urls = [
+    item[&quot;image&quot;]
+    for choice in data.get(&quot;output&quot;, {}).get(&quot;choices&quot;, [])
+    for item in choice.get(&quot;message&quot;, {}).get(&quot;content&quot;, [])
+    if item.get(&quot;image&quot;)
+]
+if not urls:
+    raise RuntimeError(data.get(&quot;request_id&quot;), &quot;output.choices[].message.content[].image&quot;)
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;poster.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-curl-tab" type="radio" name="check-fig-code-group"/><label for="fig-code-group-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code># Bash + curl + jq
+(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;input&quot;: {
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {
+            &quot;text&quot;: &quot;Design a vertical festival poster printed edge to edge on warm ivory paper. Across the top, set “SKY BOOK FAIR” in bold navy display type, with a small vermilion stamp reading “DAY” clear of the letters. Below the title set “Summer Reading Festival   JUL 26”. The centerpiece is a miniature town floating above a sea of sunlit clouds. A red and cream striped hot-air balloon suspends an open navy book by fine ropes. Its gilded pages curl into hills. Seen from above at an angle, the pages hold tiny bookstalls with striped awnings, a round open-air theater, leafy trees, readers and a clock tower on the right. A yellow tram follows a curved elevated track across the spine. White origami swallows fly past the book. Show paper fibers, metallic glints and tiny cast shadows. At the bottom, add a cream ticket stub with perforated edges and three equal columns separated by fine rules. Set bold vermilion times above navy event names. Left “10:00” over “Book Swap”, center “13:30” over “Bookbinding”, right “16:00” over “Author Talk”. Print only the quoted text, exactly as written.&quot;
+          }
+        ]
+      }
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1536*1920&quot;
+  }
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  first(.output.choices[]?.message.content[]? | .image // empty) // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o poster.png
+)
+</code></pre></div></div></section><section id="openai-compatible" class="section"><h4 id="openai-compatible-h4">OpenAI-compatible</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-2" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-2-python-tab" type="radio" name="check-fig-code-group-2" checked=""/><label for="fig-code-group-2-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-2-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code># python3 -m pip install requests
+import os
+from pathlib import Path
+
+import requests
+
+prompt = (
+    &quot;Design a vertical festival poster printed edge to edge on warm ivory paper. &quot;
+    &quot;Across the top, set “SKY BOOK FAIR” in bold navy display type, with a small &quot;
+    &quot;vermilion stamp reading “DAY” clear of the letters. &quot;
+    &quot;Below the title set “Summer Reading Festival   JUL 26”. &quot;
+    &quot;The centerpiece is a miniature town floating above a sea of sunlit clouds. &quot;
+    &quot;A red and cream striped hot-air balloon suspends an open navy book by fine &quot;
+    &quot;ropes. Its gilded pages curl into hills. Seen from above at an angle, the &quot;
+    &quot;pages hold tiny bookstalls with striped awnings, a round open-air theater, &quot;
+    &quot;leafy trees, readers and a clock tower on the right. &quot;
+    &quot;A yellow tram follows a curved elevated track across the spine. &quot;
+    &quot;White origami swallows fly past the book. Show paper fibers, metallic glints &quot;
+    &quot;and tiny cast shadows. At the bottom, add a cream ticket stub with perforated &quot;
+    &quot;edges and three equal columns separated by fine rules. &quot;
+    &quot;Set bold vermilion times above navy event names. &quot;
+    &quot;Left “10:00” over “Book Swap”, center “13:30” over “Bookbinding”, right &quot;
+    &quot;“16:00” over “Author Talk”. Print only the quoted text, exactly as written.&quot;
+)
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: prompt,
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1536x1920&quot;,
+    &quot;response_format&quot;: &quot;url&quot;,
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;error&quot;):
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), data.get(&quot;error&quot;))
+
+urls = [item[&quot;url&quot;] for item in data.get(&quot;data&quot;, []) if item.get(&quot;url&quot;)]
+if not urls:
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), &quot;data[].url&quot;)
+
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;poster.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-2-curl-tab" type="radio" name="check-fig-code-group-2"/><label for="fig-code-group-2-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-2-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code># Bash + curl + jq
+(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;prompt&quot;: &quot;Design a vertical festival poster printed edge to edge on warm ivory paper. Across the top, set “SKY BOOK FAIR” in bold navy display type, with a small vermilion stamp reading “DAY” clear of the letters. Below the title set “Summer Reading Festival   JUL 26”. The centerpiece is a miniature town floating above a sea of sunlit clouds. A red and cream striped hot-air balloon suspends an open navy book by fine ropes. Its gilded pages curl into hills. Seen from above at an angle, the pages hold tiny bookstalls with striped awnings, a round open-air theater, leafy trees, readers and a clock tower on the right. A yellow tram follows a curved elevated track across the spine. White origami swallows fly past the book. Show paper fibers, metallic glints and tiny cast shadows. At the bottom, add a cream ticket stub with perforated edges and three equal columns separated by fine rules. Set bold vermilion times above navy event names. Left “10:00” over “Book Swap”, center “13:30” over “Bookbinding”, right “16:00” over “Author Talk”. Print only the quoted text, exactly as written.&quot;,
+  &quot;n&quot;: 1,
+  &quot;size&quot;: &quot;1536x1920&quot;,
+  &quot;response_format&quot;: &quot;url&quot;
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  .data[0].url // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o poster.png
+)
+</code></pre></div></div></section></section></div>
+<p><span id="image-results"></span> The example saves the poster as <code>poster.png</code> and overwrites any file with that name. Image URLs expire after 24 hours.</p>
+<h2 id="image-editing">Image editing <span id="image-edit"></span> <span id="4b444a1ae43hz"></span> <span id="ab5f7e9f13c0t"></span> <span id="edit-request"></span></h2>
+<p><span id="9cae04c1813pz"></span> <span id="c90a7d9194k2z"></span> <span id="801542a01agqh"></span> <span id="4feadcda55a5u"></span> <span id="98ef7c1efc1ge"></span> <span id="3fd397ff4fgbf"></span> <span id="ecb13d474al4f"></span> <span id="e362a38799sv5"></span> <span id="283abbf15eygg"></span> <span id="e1a7cc7da089f"></span> <span id="f2dc87f477869"></span> <span id="3698d5e344uvu"></span> <span id="6ffb9cd9568z7"></span> <span id="03f071047dvho"></span> Edit the <a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png">day poster</a> with qwen-image-3.5. Give the new text for the stamp and each column, describe the lighting changes, and specify which text and objects to keep. <a href="#supported-models">Charges</a> may also apply to input images when you edit.</p>
+<p>In DashScope, put the images in order and add one <code>text</code> item at the end of a single <code>user</code> message. In the OpenAI-compatible API, send <code>image</code> and <code>prompt</code> at the top level of the JSON body to <code>/images/generations</code>.</p>
+<p><strong>Prompt</strong></p>
+<div class="ig-prompt"><pre data-tag="codeblock" id="code-block-2" code-type="xCode" class="pre codeblock"><code>Create a night edition of the same festival poster. Change the “DAY” stamp to “NIGHT”. Replace the three ticket entries from left to right with “18:00” over “Poetry”, “19:30” over “Shadow Play”, and “21:00” over “Star Talks”. Keep the main title, subtitle and date unchanged. Keep the cream ticket, perforated edge, column dividers and type hierarchy. Turn daylight into a deep indigo starry sky with a pale golden full moon behind the clock tower on the right. Light the balloon from within, string warm bulbs between the stalls and scatter glowing fireflies over the pages. Preserve the position and proportions of the book, balloon, yellow tram, clock tower and white origami birds. Use light lettering against the dark sky.
+</code></pre></div>
+<div class="ig-example"><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-2" class="tabbed-content-box section"><section id="dashscope-2" class="section"><h4 id="dashscope-2-h4">DashScope</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-3" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-3-python-tab" type="radio" name="check-fig-code-group-3" checked=""/><label for="fig-code-group-3-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-3-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;,
+]
+prompt = (
+    &quot;Create a night edition of the same festival poster. &quot;
+    &quot;Change the “DAY” stamp to “NIGHT”. Replace the three ticket entries from left &quot;
+    &quot;to right with “18:00” over “Poetry”, “19:30” over “Shadow Play”, and “21:00” &quot;
+    &quot;over “Star Talks”. Keep the main title, subtitle and date unchanged. &quot;
+    &quot;Keep the cream ticket, perforated edge, column dividers and type hierarchy. &quot;
+    &quot;Turn daylight into a deep indigo starry sky with a pale golden full moon &quot;
+    &quot;behind the clock tower on the right. Light the balloon from within, string &quot;
+    &quot;warm bulbs between the stalls and scatter glowing fireflies over the pages. &quot;
+    &quot;Preserve the position and proportions of the book, balloon, yellow tram, &quot;
+    &quot;clock tower and white origami birds. Use light lettering against the dark sky.&quot;
+)
+content = [{&quot;image&quot;: image} for image in images] + [{&quot;text&quot;: prompt}]
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content}]},
+    &quot;parameters&quot;: {
+        &quot;n&quot;: 1,
+        &quot;size&quot;: &quot;1536*1920&quot;,
+        &quot;prompt_extend&quot;: True,
+        &quot;prompt_extend_mode&quot;: &quot;agent&quot;,
+        &quot;consistent_edit&quot;: True,
+    },
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;code&quot;):
+    raise RuntimeError(data.get(&quot;request_id&quot;), data.get(&quot;code&quot;), data.get(&quot;message&quot;))
+
+urls = [
+    item[&quot;image&quot;]
+    for choice in data.get(&quot;output&quot;, {}).get(&quot;choices&quot;, [])
+    for item in choice.get(&quot;message&quot;, {}).get(&quot;content&quot;, [])
+    if item.get(&quot;image&quot;)
+]
+if not urls:
+    raise RuntimeError(data.get(&quot;request_id&quot;), &quot;output.choices[].message.content[].image&quot;)
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;revised.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-3-curl-tab" type="radio" name="check-fig-code-group-3"/><label for="fig-code-group-3-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-3-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;input&quot;: {
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;
+          },
+          {
+            &quot;text&quot;: &quot;Create a night edition of the same festival poster. Change the “DAY” stamp to “NIGHT”. Replace the three ticket entries from left to right with “18:00” over “Poetry”, “19:30” over “Shadow Play”, and “21:00” over “Star Talks”. Keep the main title, subtitle and date unchanged. Keep the cream ticket, perforated edge, column dividers and type hierarchy. Turn daylight into a deep indigo starry sky with a pale golden full moon behind the clock tower on the right. Light the balloon from within, string warm bulbs between the stalls and scatter glowing fireflies over the pages. Preserve the position and proportions of the book, balloon, yellow tram, clock tower and white origami birds. Use light lettering against the dark sky.&quot;
+          }
+        ]
+      }
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1536*1920&quot;,
+    &quot;prompt_extend&quot;: true,
+    &quot;prompt_extend_mode&quot;: &quot;agent&quot;,
+    &quot;consistent_edit&quot;: true
+  }
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  first(.output.choices[]?.message.content[]? | .image // empty) // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o revised.png
+)
+</code></pre></div></div></section><section id="openai-compatible-2" class="section"><h4 id="openai-compatible-2-h4">OpenAI-compatible</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-4" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-4-python-tab" type="radio" name="check-fig-code-group-4" checked=""/><label for="fig-code-group-4-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-4-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;,
+]
+prompt = (
+    &quot;Create a night edition of the same festival poster. &quot;
+    &quot;Change the “DAY” stamp to “NIGHT”. Replace the three ticket entries from left &quot;
+    &quot;to right with “18:00” over “Poetry”, “19:30” over “Shadow Play”, and “21:00” &quot;
+    &quot;over “Star Talks”. Keep the main title, subtitle and date unchanged. &quot;
+    &quot;Keep the cream ticket, perforated edge, column dividers and type hierarchy. &quot;
+    &quot;Turn daylight into a deep indigo starry sky with a pale golden full moon &quot;
+    &quot;behind the clock tower on the right. Light the balloon from within, string &quot;
+    &quot;warm bulbs between the stalls and scatter glowing fireflies over the pages. &quot;
+    &quot;Preserve the position and proportions of the book, balloon, yellow tram, &quot;
+    &quot;clock tower and white origami birds. Use light lettering against the dark sky.&quot;
+)
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: prompt,
+    &quot;image&quot;: images[0],
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1536x1920&quot;,
+    &quot;prompt_extend&quot;: True,
+    &quot;prompt_extend_mode&quot;: &quot;agent&quot;,
+    &quot;consistent_edit&quot;: True,
+    &quot;response_format&quot;: &quot;url&quot;,
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;error&quot;):
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), data.get(&quot;error&quot;))
+
+urls = [item[&quot;url&quot;] for item in data.get(&quot;data&quot;, []) if item.get(&quot;url&quot;)]
+if not urls:
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), &quot;data[].url&quot;)
+
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;revised.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-4-curl-tab" type="radio" name="check-fig-code-group-4"/><label for="fig-code-group-4-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-4-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;prompt&quot;: &quot;Create a night edition of the same festival poster. Change the “DAY” stamp to “NIGHT”. Replace the three ticket entries from left to right with “18:00” over “Poetry”, “19:30” over “Shadow Play”, and “21:00” over “Star Talks”. Keep the main title, subtitle and date unchanged. Keep the cream ticket, perforated edge, column dividers and type hierarchy. Turn daylight into a deep indigo starry sky with a pale golden full moon behind the clock tower on the right. Light the balloon from within, string warm bulbs between the stalls and scatter glowing fireflies over the pages. Preserve the position and proportions of the book, balloon, yellow tram, clock tower and white origami birds. Use light lettering against the dark sky.&quot;,
+  &quot;n&quot;: 1,
+  &quot;size&quot;: &quot;1536x1920&quot;,
+  &quot;prompt_extend&quot;: true,
+  &quot;prompt_extend_mode&quot;: &quot;agent&quot;,
+  &quot;consistent_edit&quot;: true,
+  &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/en/images/6a4b3c2d1e0f8ac5.png&quot;,
+  &quot;response_format&quot;: &quot;url&quot;
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  .data[0].url // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o revised.png
+)
+</code></pre></div></div></section></section></div>
+<h3 id="refine-the-night-poster">Refine the night poster <span id="image-continue"></span></h3>
+<p>Set <code>consistent_edit</code> to <code>true</code> to help preserve areas outside the requested edit. Send the previous RGB image and the new instruction in each request. Omit the message history. Leave <code>force_rgba</code> off and avoid asking for a transparent background.</p>
+<p>To change only the stamp color, run either Python editing example above. Replace the assignments to <code>images</code> and <code>prompt</code> with the following code. Change the output filename to <code>revised-v2.png</code> and rerun the example to keep both versions.</p>
+<pre data-tag="codeblock" id="code-block-3" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import base64
+
+encoded = base64.b64encode(Path(&quot;revised.png&quot;).read_bytes()).decode(&quot;ascii&quot;)
+images = [&quot;data:image/png;base64,&quot; + encoded]
+prompt = &quot;Change only the background color of the stamp in the upper right to teal. Keep the lettering, night sky, title, date, and three schedule columns unchanged.&quot;
+</code></pre>
+<span id="f3dddcc9cc2w0"></span>
+<span id="c110bdcd2erhh"></span>
+<section class="collapse" id="accordion-use-your-own-image"><p>Use your own image</p><div><p>Check the <a href="#image-specs">input requirements</a> before using your own image.</p><p>For a public image, replace the sample URL with your HTTP or HTTPS URL. For a local file, replace the entire <code>images = [...]</code> assignment in the Python editing example with the code below. Replace <code>poster.png</code> on the last line with your file path. <code>image_source</code> converts local files to Base64 data URLs and returns public URLs unchanged.</p><pre data-tag="codeblock" id="code-block-4" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import base64
+import mimetypes
+from pathlib import Path
+
+def image_source(value):
+    if value.startswith((&quot;https://&quot;, &quot;http://&quot;)):
+        return value
+    mime, _ = mimetypes.guess_type(value)
+    if not mime or not mime.startswith(&quot;image/&quot;):
+        raise ValueError(value)
+    encoded = base64.b64encode(Path(value).read_bytes()).decode(&quot;ascii&quot;)
+    return f&quot;data:{mime};base64,{encoded}&quot;
+
+images = [image_source(&quot;poster.png&quot;)]
+</code></pre><p>For testing, <a href="/help/en/model-studio/get-temporary-file-url">temporary storage</a> is available in China (Beijing) and Singapore. If your model supports temporary files, use the same model ID and API keys from the same Alibaba Cloud primary account for upload and inference. Within 48 hours of upload, put the <code>oss://</code> URL directly in <code>images</code> without calling <code>image_source</code>. Add the <code>X-DashScope-OssResourceResolve: enable</code> header to the DashScope request.</p></div></section>
+<h2 id="render-a-sketch">Render a sketch <span id="8fadfa0717t1o"></span> <span id="fddad781bd3dy"></span> <span id="image-compose"></span> <span id="bf15c676fb8di"></span> <span id="f319c68261oqy"></span> <span id="87e8051f646bi"></span> <span id="cd17cccb85tff"></span></h2>
+<p>Use qwen-image-3.5 to render a reading room. Refer to the images in input order. Image 1 sets the viewpoint and furniture layout, image 2 provides the chair design, and image 3 supplies the rug pattern.</p>
+<div class="ig-grid ig-room"><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8add.webp" alt="Perspective sketch of a reading room with two arched windows, curved bookshelves, and a chair on the left" width="284"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad8.png">1 · Room sketch</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad1.webp" alt="Vermilion upholstered armchair with a gap under the curved back and cylindrical legs" width="190"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad3.png">2 · Armchair</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad6.webp" alt="Cobalt rug with a branching white curve, an orange circle, and short fringe" width="237"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad7.png">3 · Rug</a></figcaption></figure></div>
+<img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aeb.webp" alt="Sunlight pours through two arches onto a red chair and a blue rug that recedes toward bookshelves in a seaside reading room" width="734"/>
+<p><strong>Prompt</strong></p>
+<div class="ig-prompt"><pre data-tag="codeblock" id="code-block-5" code-type="xCode" class="pre codeblock"><code>Turn the pencil sketch in image 1 into an architectural photograph of a seaside reading room on the Mediterranean. Keep the viewpoint and perspective of the sketch. The left wall has exactly two arched windows that reach the floor. Walnut bookshelves line the right wall and curve around the back. A low stone table sits directly under a white globe pendant. Place the armchair from image 2 in the left foreground facing the camera. Preserve the vermilion upholstery, the crescent opening under the backrest, and the cylindrical legs. Lay out the entire rug from image 3 in the lower part of the frame, foreshortened to match the floor. Keep the cobalt blue ground, the branching white curve, the orange circle on the right, and the short fringe. Place an open art book and a slender amber glass vase with a few red-orange flowers on the table. Beyond the windows are a blue bay, distant cliffs, and white sails. Golden sunlight streams in from the left, casting patches of light, long arched shadows, and amber reflections from the vase. Make the room warm and inviting, with rich tones in both light and shadow. No people, text, or borders.
+</code></pre></div>
+<div class="ig-example"><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-3" class="tabbed-content-box section"><section id="dashscope-3" class="section"><h4 id="dashscope-3-h4">DashScope</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-5" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-5-python-tab" type="radio" name="check-fig-code-group-5" checked=""/><label for="fig-code-group-5-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-5-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad8.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad3.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad7.png&quot;,
+]
+prompt = (
+    &quot;Turn the pencil sketch in image 1 into an architectural photograph of a &quot;
+    &quot;seaside reading room on the Mediterranean. &quot;
+    &quot;Keep the viewpoint and perspective of the sketch. &quot;
+    &quot;The left wall has exactly two arched windows that reach the floor. &quot;
+    &quot;Walnut bookshelves line the right wall and curve around the back. &quot;
+    &quot;A low stone table sits directly under a white globe pendant. &quot;
+    &quot;Place the armchair from image 2 in the left foreground facing the camera. &quot;
+    &quot;Preserve the vermilion upholstery, the crescent opening under the backrest, &quot;
+    &quot;and the cylindrical legs. Lay out the entire rug from image 3 in the lower &quot;
+    &quot;part of the frame, foreshortened to match the floor. &quot;
+    &quot;Keep the cobalt blue ground, the branching white curve, the orange circle on &quot;
+    &quot;the right, and the short fringe. Place an open art book and a slender amber &quot;
+    &quot;glass vase with a few red-orange flowers on the table. &quot;
+    &quot;Beyond the windows are a blue bay, distant cliffs, and white sails. &quot;
+    &quot;Golden sunlight streams in from the left, casting patches of light, long &quot;
+    &quot;arched shadows, and amber reflections from the vase. &quot;
+    &quot;Make the room warm and inviting, with rich tones in both light and shadow. &quot;
+    &quot;No people, text, or borders.&quot;
+)
+content = [{&quot;image&quot;: image} for image in images] + [{&quot;text&quot;: prompt}]
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content}]},
+    &quot;parameters&quot;: {&quot;n&quot;: 1, &quot;size&quot;: &quot;1920*1280&quot;, &quot;prompt_extend&quot;: False},
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;code&quot;):
+    raise RuntimeError(data.get(&quot;request_id&quot;), data.get(&quot;code&quot;), data.get(&quot;message&quot;))
+
+urls = [
+    item[&quot;image&quot;]
+    for choice in data.get(&quot;output&quot;, {}).get(&quot;choices&quot;, [])
+    for item in choice.get(&quot;message&quot;, {}).get(&quot;content&quot;, [])
+    if item.get(&quot;image&quot;)
+]
+if not urls:
+    raise RuntimeError(data.get(&quot;request_id&quot;), &quot;output.choices[].message.content[].image&quot;)
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;reading-room.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-5-curl-tab" type="radio" name="check-fig-code-group-5"/><label for="fig-code-group-5-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-5-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;input&quot;: {
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad8.png&quot;
+          },
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad3.png&quot;
+          },
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad7.png&quot;
+          },
+          {
+            &quot;text&quot;: &quot;Turn the pencil sketch in image 1 into an architectural photograph of a seaside reading room on the Mediterranean. Keep the viewpoint and perspective of the sketch. The left wall has exactly two arched windows that reach the floor. Walnut bookshelves line the right wall and curve around the back. A low stone table sits directly under a white globe pendant. Place the armchair from image 2 in the left foreground facing the camera. Preserve the vermilion upholstery, the crescent opening under the backrest, and the cylindrical legs. Lay out the entire rug from image 3 in the lower part of the frame, foreshortened to match the floor. Keep the cobalt blue ground, the branching white curve, the orange circle on the right, and the short fringe. Place an open art book and a slender amber glass vase with a few red-orange flowers on the table. Beyond the windows are a blue bay, distant cliffs, and white sails. Golden sunlight streams in from the left, casting patches of light, long arched shadows, and amber reflections from the vase. Make the room warm and inviting, with rich tones in both light and shadow. No people, text, or borders.&quot;
+          }
+        ]
+      }
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1920*1280&quot;,
+    &quot;prompt_extend&quot;: false
+  }
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  first(.output.choices[]?.message.content[]? | .image // empty) // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o reading-room.png
+)
+</code></pre></div></div></section><section id="openai-compatible-3" class="section"><h4 id="openai-compatible-3-h4">OpenAI-compatible</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-6" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-6-python-tab" type="radio" name="check-fig-code-group-6" checked=""/><label for="fig-code-group-6-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-6-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad8.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad3.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad7.png&quot;,
+]
+prompt = (
+    &quot;Turn the pencil sketch in image 1 into an architectural photograph of a &quot;
+    &quot;seaside reading room on the Mediterranean. &quot;
+    &quot;Keep the viewpoint and perspective of the sketch. &quot;
+    &quot;The left wall has exactly two arched windows that reach the floor. &quot;
+    &quot;Walnut bookshelves line the right wall and curve around the back. &quot;
+    &quot;A low stone table sits directly under a white globe pendant. &quot;
+    &quot;Place the armchair from image 2 in the left foreground facing the camera. &quot;
+    &quot;Preserve the vermilion upholstery, the crescent opening under the backrest, &quot;
+    &quot;and the cylindrical legs. Lay out the entire rug from image 3 in the lower &quot;
+    &quot;part of the frame, foreshortened to match the floor. &quot;
+    &quot;Keep the cobalt blue ground, the branching white curve, the orange circle on &quot;
+    &quot;the right, and the short fringe. Place an open art book and a slender amber &quot;
+    &quot;glass vase with a few red-orange flowers on the table. &quot;
+    &quot;Beyond the windows are a blue bay, distant cliffs, and white sails. &quot;
+    &quot;Golden sunlight streams in from the left, casting patches of light, long &quot;
+    &quot;arched shadows, and amber reflections from the vase. &quot;
+    &quot;Make the room warm and inviting, with rich tones in both light and shadow. &quot;
+    &quot;No people, text, or borders.&quot;
+)
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: prompt,
+    &quot;image&quot;: images,
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1920x1280&quot;,
+    &quot;prompt_extend&quot;: False,
+    &quot;response_format&quot;: &quot;url&quot;,
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;error&quot;):
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), data.get(&quot;error&quot;))
+
+urls = [item[&quot;url&quot;] for item in data.get(&quot;data&quot;, []) if item.get(&quot;url&quot;)]
+if not urls:
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), &quot;data[].url&quot;)
+
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;reading-room.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-6-curl-tab" type="radio" name="check-fig-code-group-6"/><label for="fig-code-group-6-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-6-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;prompt&quot;: &quot;Turn the pencil sketch in image 1 into an architectural photograph of a seaside reading room on the Mediterranean. Keep the viewpoint and perspective of the sketch. The left wall has exactly two arched windows that reach the floor. Walnut bookshelves line the right wall and curve around the back. A low stone table sits directly under a white globe pendant. Place the armchair from image 2 in the left foreground facing the camera. Preserve the vermilion upholstery, the crescent opening under the backrest, and the cylindrical legs. Lay out the entire rug from image 3 in the lower part of the frame, foreshortened to match the floor. Keep the cobalt blue ground, the branching white curve, the orange circle on the right, and the short fringe. Place an open art book and a slender amber glass vase with a few red-orange flowers on the table. Beyond the windows are a blue bay, distant cliffs, and white sails. Golden sunlight streams in from the left, casting patches of light, long arched shadows, and amber reflections from the vase. Make the room warm and inviting, with rich tones in both light and shadow. No people, text, or borders.&quot;,
+  &quot;n&quot;: 1,
+  &quot;size&quot;: &quot;1920x1280&quot;,
+  &quot;prompt_extend&quot;: false,
+  &quot;image&quot;: [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad8.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad3.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ad7.png&quot;
+  ],
+  &quot;response_format&quot;: &quot;url&quot;
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  .data[0].url // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o reading-room.png
+)
+</code></pre></div></div></section></section></div>
+<h2 id="combine-images">Combine images <span id="ec1bc82f88x04"></span> <span id="33ac7fee16bml"></span></h2>
+<p>Use qwen-image-3.5 to combine four references in a film still. The fox in image 1 drives the motorcycle in image 3. The puffin in image 2 holds the parcel in the sidecar. The lighthouse and clock tower in image 4 anchor the background.</p>
+<div class="ig-grid ig-items"><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aef.webp" alt="Felt fox in brass goggles and a yellow scarf" width="170"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aea.png">1 · Fox</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae3.webp" alt="Puffin in a red hat holding a parcel with a wax seal" width="170"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aee.png">2 · Puffin</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae7.webp" alt="Mint green motorcycle with a windshield on the sidecar" width="170"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae1.png">3 · Motorcycle</a></figcaption></figure><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae4.webp" alt="Rain-slick harbor street with a lighthouse on the left and a clock tower on the right" width="170"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae5.png">4 · Harbor</a></figcaption></figure></div>
+<img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8afa.webp" alt="A fox drives through the wet harbor with the headlight on. A puffin holds the parcel in the sidecar on the right." width="734"/>
+<p><strong>Prompt</strong></p>
+<div class="ig-prompt"><pre data-tag="codeblock" id="code-block-6" code-type="xCode" class="pre codeblock"><code>Use the four reference images to create a widescreen still from a stop-motion film. Use the street in image 4 as the set. Keep the lighthouse on the left, the clock tower on the right, and the sunset over the sea. The mint green motorcycle and sidecar from image 3 race toward the camera across a curved stone bridge glistening after the rain. The front wheel points slightly left and the golden headlight casts a long reflection in the water. The fox from image 1 is driving, wearing a blue cap and brass goggles, with a paw on each handlebar and a yellow scarf streaming in the wind. The puffin from image 2 rides in the sidecar on the right, carrying the parcel with a red wax seal. Keep the red hat, orange beak, and striped sweater. Shoot close to the ground. Backlight the damp felt and flying droplets from the side, with soft golden streetlights in the distance. The characters and motorcycle fill two-thirds of the frame. Focus on the two characters and the headlight. Show only one vehicle, two characters, and one parcel. No text.
+</code></pre></div>
+<div class="ig-example"><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-4" class="tabbed-content-box section"><section id="dashscope-4" class="section"><h4 id="dashscope-4-h4">DashScope</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-7" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-7-python-tab" type="radio" name="check-fig-code-group-7" checked=""/><label for="fig-code-group-7-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-7-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aea.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aee.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae1.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae5.png&quot;,
+]
+prompt = (
+    &quot;Use the four reference images to create a widescreen still from a stop-motion &quot;
+    &quot;film. Use the street in image 4 as the set. &quot;
+    &quot;Keep the lighthouse on the left, the clock tower on the right, and the sunset &quot;
+    &quot;over the sea. The mint green motorcycle and sidecar from image 3 race toward &quot;
+    &quot;the camera across a curved stone bridge glistening after the rain. &quot;
+    &quot;The front wheel points slightly left and the golden headlight casts a long &quot;
+    &quot;reflection in the water. The fox from image 1 is driving, wearing a blue cap &quot;
+    &quot;and brass goggles, with a paw on each handlebar and a yellow scarf streaming &quot;
+    &quot;in the wind. The puffin from image 2 rides in the sidecar on the right, &quot;
+    &quot;carrying the parcel with a red wax seal. Keep the red hat, orange beak, and &quot;
+    &quot;striped sweater. Shoot close to the ground. &quot;
+    &quot;Backlight the damp felt and flying droplets from the side, with soft golden &quot;
+    &quot;streetlights in the distance. The characters and motorcycle fill two-thirds &quot;
+    &quot;of the frame. Focus on the two characters and the headlight. &quot;
+    &quot;Show only one vehicle, two characters, and one parcel. &quot;
+    &quot;No text.&quot;
+)
+content = [{&quot;image&quot;: image} for image in images] + [{&quot;text&quot;: prompt}]
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content}]},
+    &quot;parameters&quot;: {&quot;n&quot;: 1, &quot;size&quot;: &quot;1728*1152&quot;},
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;code&quot;):
+    raise RuntimeError(data.get(&quot;request_id&quot;), data.get(&quot;code&quot;), data.get(&quot;message&quot;))
+
+urls = [
+    item[&quot;image&quot;]
+    for choice in data.get(&quot;output&quot;, {}).get(&quot;choices&quot;, [])
+    for item in choice.get(&quot;message&quot;, {}).get(&quot;content&quot;, [])
+    if item.get(&quot;image&quot;)
+]
+if not urls:
+    raise RuntimeError(data.get(&quot;request_id&quot;), &quot;output.choices[].message.content[].image&quot;)
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;mail-run.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-7-curl-tab" type="radio" name="check-fig-code-group-7"/><label for="fig-code-group-7-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-7-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;input&quot;: {
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aea.png&quot;
+          },
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aee.png&quot;
+          },
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae1.png&quot;
+          },
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae5.png&quot;
+          },
+          {
+            &quot;text&quot;: &quot;Use the four reference images to create a widescreen still from a stop-motion film. Use the street in image 4 as the set. Keep the lighthouse on the left, the clock tower on the right, and the sunset over the sea. The mint green motorcycle and sidecar from image 3 race toward the camera across a curved stone bridge glistening after the rain. The front wheel points slightly left and the golden headlight casts a long reflection in the water. The fox from image 1 is driving, wearing a blue cap and brass goggles, with a paw on each handlebar and a yellow scarf streaming in the wind. The puffin from image 2 rides in the sidecar on the right, carrying the parcel with a red wax seal. Keep the red hat, orange beak, and striped sweater. Shoot close to the ground. Backlight the damp felt and flying droplets from the side, with soft golden streetlights in the distance. The characters and motorcycle fill two-thirds of the frame. Focus on the two characters and the headlight. Show only one vehicle, two characters, and one parcel. No text.&quot;
+          }
+        ]
+      }
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1728*1152&quot;
+  }
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  first(.output.choices[]?.message.content[]? | .image // empty) // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o mail-run.png
+)
+</code></pre></div></div></section><section id="openai-compatible-4" class="section"><h4 id="openai-compatible-4-h4">OpenAI-compatible</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-8" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-8-python-tab" type="radio" name="check-fig-code-group-8" checked=""/><label for="fig-code-group-8-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-8-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aea.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aee.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae1.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae5.png&quot;,
+]
+prompt = (
+    &quot;Use the four reference images to create a widescreen still from a stop-motion &quot;
+    &quot;film. Use the street in image 4 as the set. &quot;
+    &quot;Keep the lighthouse on the left, the clock tower on the right, and the sunset &quot;
+    &quot;over the sea. The mint green motorcycle and sidecar from image 3 race toward &quot;
+    &quot;the camera across a curved stone bridge glistening after the rain. &quot;
+    &quot;The front wheel points slightly left and the golden headlight casts a long &quot;
+    &quot;reflection in the water. The fox from image 1 is driving, wearing a blue cap &quot;
+    &quot;and brass goggles, with a paw on each handlebar and a yellow scarf streaming &quot;
+    &quot;in the wind. The puffin from image 2 rides in the sidecar on the right, &quot;
+    &quot;carrying the parcel with a red wax seal. Keep the red hat, orange beak, and &quot;
+    &quot;striped sweater. Shoot close to the ground. &quot;
+    &quot;Backlight the damp felt and flying droplets from the side, with soft golden &quot;
+    &quot;streetlights in the distance. The characters and motorcycle fill two-thirds &quot;
+    &quot;of the frame. Focus on the two characters and the headlight. &quot;
+    &quot;Show only one vehicle, two characters, and one parcel. &quot;
+    &quot;No text.&quot;
+)
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: prompt,
+    &quot;image&quot;: images,
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1728x1152&quot;,
+    &quot;response_format&quot;: &quot;url&quot;,
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;error&quot;):
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), data.get(&quot;error&quot;))
+
+urls = [item[&quot;url&quot;] for item in data.get(&quot;data&quot;, []) if item.get(&quot;url&quot;)]
+if not urls:
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), &quot;data[].url&quot;)
+
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;mail-run.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-8-curl-tab" type="radio" name="check-fig-code-group-8"/><label for="fig-code-group-8-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-8-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;prompt&quot;: &quot;Use the four reference images to create a widescreen still from a stop-motion film. Use the street in image 4 as the set. Keep the lighthouse on the left, the clock tower on the right, and the sunset over the sea. The mint green motorcycle and sidecar from image 3 race toward the camera across a curved stone bridge glistening after the rain. The front wheel points slightly left and the golden headlight casts a long reflection in the water. The fox from image 1 is driving, wearing a blue cap and brass goggles, with a paw on each handlebar and a yellow scarf streaming in the wind. The puffin from image 2 rides in the sidecar on the right, carrying the parcel with a red wax seal. Keep the red hat, orange beak, and striped sweater. Shoot close to the ground. Backlight the damp felt and flying droplets from the side, with soft golden streetlights in the distance. The characters and motorcycle fill two-thirds of the frame. Focus on the two characters and the headlight. Show only one vehicle, two characters, and one parcel. No text.&quot;,
+  &quot;n&quot;: 1,
+  &quot;size&quot;: &quot;1728x1152&quot;,
+  &quot;image&quot;: [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aea.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aee.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae1.png&quot;,
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8ae5.png&quot;
+  ],
+  &quot;response_format&quot;: &quot;url&quot;
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  .data[0].url // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o mail-run.png
+)
+</code></pre></div></div></section></section></div>
+<h2 id="cutout-transparent-png">Cutout (transparent PNG) <span id="image-alpha"></span></h2>
+<p>Use qwen-image-3.5 to extract the brooch from the <a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aff.png">original photo</a>. Specify which gaps should be transparent as well as the background.</p>
+<div class="ig-grid ig-alpha"><figure><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8afd.webp" alt="Blue and green enamel butterfly brooch with gold filigree on pink paper" width="340"/><figcaption>Original</figcaption></figure><figure class="ig-cutout"><img class="image break" src="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8af3.png" alt="Butterfly brooch without the paper or shadow, retaining the fine gold outline, both antennae, and three blue gems" width="340"/><figcaption><a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8af3.png">Cutout (transparent PNG)</a></figcaption></figure></div>
+<p>The checkerboard marks transparent areas, including the gaps between the antennae and along the wing edges. It appears only in the preview.</p>
+<p>Set <code>force_rgba=true</code> to output a PNG with an alpha channel. This works even with prompt rewriting off (<code>prompt_extend=false</code>). Specify which areas to make transparent in the prompt and leave <code>consistent_edit</code> off. <a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#faq-image-background">See transparency settings by model version</a>.</p>
+<p><strong>Prompt</strong></p>
+<div class="ig-prompt"><pre data-tag="codeblock" id="code-block-7" code-type="xCode" class="pre codeblock"><code>Isolate the butterfly brooch in the photo and output a PNG with a transparent background. Remove the pink paper and the cast shadow. Make the background around the brooch, the gap between the antennae, and every opening in the gold filigree along the outer edges of the upper wings fully transparent. Keep both gold antennae, the fine gold trim, the blue and green enamel, and the three blue gemstones down the center. Do not move or resize the brooch.
+</code></pre></div>
+<div class="ig-example"><section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-5" class="tabbed-content-box section"><section id="dashscope-5" class="section"><h4 id="dashscope-5-h4">DashScope</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-9" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-9-python-tab" type="radio" name="check-fig-code-group-9" checked=""/><label for="fig-code-group-9-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-9-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aff.png&quot;,
+]
+prompt = (
+    &quot;Isolate the butterfly brooch in the photo and output a PNG with a transparent &quot;
+    &quot;background. Remove the pink paper and the cast shadow. &quot;
+    &quot;Make the background around the brooch, the gap between the antennae, and &quot;
+    &quot;every opening in the gold filigree along the outer edges of the upper wings &quot;
+    &quot;fully transparent. Keep both gold antennae, the fine gold trim, the blue and &quot;
+    &quot;green enamel, and the three blue gemstones down the center. &quot;
+    &quot;Do not move or resize the brooch.&quot;
+)
+content = [{&quot;image&quot;: image} for image in images] + [{&quot;text&quot;: prompt}]
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;input&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: content}]},
+    &quot;parameters&quot;: {
+        &quot;n&quot;: 1,
+        &quot;size&quot;: &quot;1152*1152&quot;,
+        &quot;prompt_extend&quot;: False,
+        &quot;force_rgba&quot;: True,
+        &quot;seed&quot;: 42,
+    },
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;code&quot;):
+    raise RuntimeError(data.get(&quot;request_id&quot;), data.get(&quot;code&quot;), data.get(&quot;message&quot;))
+
+urls = [
+    item[&quot;image&quot;]
+    for choice in data.get(&quot;output&quot;, {}).get(&quot;choices&quot;, [])
+    for item in choice.get(&quot;message&quot;, {}).get(&quot;content&quot;, [])
+    if item.get(&quot;image&quot;)
+]
+if not urls:
+    raise RuntimeError(data.get(&quot;request_id&quot;), &quot;output.choices[].message.content[].image&quot;)
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;cutout.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-9-curl-tab" type="radio" name="check-fig-code-group-9"/><label for="fig-code-group-9-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-9-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;input&quot;: {
+    &quot;messages&quot;: [
+      {
+        &quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: [
+          {
+            &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aff.png&quot;
+          },
+          {
+            &quot;text&quot;: &quot;Isolate the butterfly brooch in the photo and output a PNG with a transparent background. Remove the pink paper and the cast shadow. Make the background around the brooch, the gap between the antennae, and every opening in the gold filigree along the outer edges of the upper wings fully transparent. Keep both gold antennae, the fine gold trim, the blue and green enamel, and the three blue gemstones down the center. Do not move or resize the brooch.&quot;
+          }
+        ]
+      }
+    ]
+  },
+  &quot;parameters&quot;: {
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1152*1152&quot;,
+    &quot;prompt_extend&quot;: false,
+    &quot;force_rgba&quot;: true,
+    &quot;seed&quot;: 42
+  }
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  first(.output.choices[]?.message.content[]? | .image // empty) // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o cutout.png
+)
+</code></pre></div></div></section><section id="openai-compatible-5" class="section"><h4 id="openai-compatible-5-h4">OpenAI-compatible</h4><div outputclass="tabbed-codeblock" data-tag="fig" id="fig-code-group-10" class="tabbed-codeblock-box"><div class="tab-box"></div><input id="fig-code-group-10-python-tab" type="radio" name="check-fig-code-group-10" checked=""/><label for="fig-code-group-10-python-tab">Python</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-10-python" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>import os
+from pathlib import Path
+
+import requests
+
+images = [
+    &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aff.png&quot;,
+]
+prompt = (
+    &quot;Isolate the butterfly brooch in the photo and output a PNG with a transparent &quot;
+    &quot;background. Remove the pink paper and the cast shadow. &quot;
+    &quot;Make the background around the brooch, the gap between the antennae, and &quot;
+    &quot;every opening in the gold filigree along the outer edges of the upper wings &quot;
+    &quot;fully transparent. Keep both gold antennae, the fine gold trim, the blue and &quot;
+    &quot;green enamel, and the three blue gemstones down the center. &quot;
+    &quot;Do not move or resize the brooch.&quot;
+)
+body = {
+    &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+    &quot;prompt&quot;: prompt,
+    &quot;image&quot;: images[0],
+    &quot;n&quot;: 1,
+    &quot;size&quot;: &quot;1152x1152&quot;,
+    &quot;prompt_extend&quot;: False,
+    &quot;force_rgba&quot;: True,
+    &quot;seed&quot;: 42,
+    &quot;response_format&quot;: &quot;url&quot;,
+}
+response = requests.post(
+    &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;DASHSCOPE_API_KEY&quot;]},
+    json=body,
+    timeout=300,
+)
+data = response.json()
+if not response.ok or data.get(&quot;error&quot;):
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), data.get(&quot;error&quot;))
+
+urls = [item[&quot;url&quot;] for item in data.get(&quot;data&quot;, []) if item.get(&quot;url&quot;)]
+if not urls:
+    raise RuntimeError(response.headers.get(&quot;x-request-id&quot;), &quot;data[].url&quot;)
+
+image = requests.get(urls[0], timeout=120)
+image.raise_for_status()
+path = Path(&quot;cutout.png&quot;)
+path.write_bytes(image.content)
+print(path)
+</code></pre></div><input id="fig-code-group-10-curl-tab" type="radio" name="check-fig-code-group-10"/><label for="fig-code-group-10-curl-tab">curl</label><div class="codeblock-item"><pre data-tag="codeblock" id="code-code-group-10-curl" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>(
+set -e
+response=$(curl -sS &quot;https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/images/generations&quot; \
+  -H &quot;Authorization: Bearer $DASHSCOPE_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  --data-binary @- &lt;&lt;&#x27;JSON&#x27;
+{
+  &quot;model&quot;: &quot;qwen-image-3.5&quot;,
+  &quot;prompt&quot;: &quot;Isolate the butterfly brooch in the photo and output a PNG with a transparent background. Remove the pink paper and the cast shadow. Make the background around the brooch, the gap between the antennae, and every opening in the gold filigree along the outer edges of the upper wings fully transparent. Keep both gold antennae, the fine gold trim, the blue and green enamel, and the three blue gemstones down the center. Do not move or resize the brooch.&quot;,
+  &quot;n&quot;: 1,
+  &quot;size&quot;: &quot;1152x1152&quot;,
+  &quot;prompt_extend&quot;: false,
+  &quot;force_rgba&quot;: true,
+  &quot;seed&quot;: 42,
+  &quot;image&quot;: &quot;https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8aff.png&quot;,
+  &quot;response_format&quot;: &quot;url&quot;
+}
+JSON
+)
+url=$(printf &#x27;%s&#x27; &quot;$response&quot; | jq -er &#x27;
+  .data[0].url // error([.request_id, .code, .message, .error] | tostring)
+&#x27;)
+curl -fsSL &quot;$url&quot; -o cutout.png
+)
+</code></pre></div></div></section></section></div>
+<section class="collapse" id="accordion-inspect-the-alpha-channel"><p>Inspect the alpha channel</p><div><p>Download the <a href="https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f8af3.png">transparent PNG</a> or open your <code>cutout.png</code>. A white or checkered background alone does not prove transparency. Read the alpha channel with Pillow. A value of 0 means fully transparent and 255 means fully opaque.</p><pre data-tag="codeblock" id="code-block-8" outputclass="language-bash" code-type="xCode" class="pre codeblock language-bash"><code>python3 -m pip install Pillow
+</code></pre><pre data-tag="codeblock" id="code-block-9" outputclass="language-python" code-type="xCode" class="pre codeblock language-python"><code>from PIL import Image
+
+with Image.open(&quot;cutout.png&quot;) as image:
+    print(image.size, image.mode)
+    alpha = image.convert(&quot;RGBA&quot;).getchannel(&quot;A&quot;)
+    print(alpha.getextrema())
+    if image.size == (1152, 1152):
+        for point in [(0, 0), (200, 320), (576, 560)]:
+            print(point, alpha.getpixel(point))
+</code></pre><p>In this 1152 × 1152 sample, the top-left corner and the opening in the upper left wing both read 0. The blue gem reads 255. Choose new sample points for a different image.</p></div></section>
+<h2 id="input-and-output-specifications">Input and output specifications <span id="image-specs"></span> <span id="96633cdad4avs"></span> <span id="cfa18c76f3wii"></span> <span id="fe491e0f39tfz"></span> <span id="2d3c365129zh8"></span> <span id="7995070a9ep8i"></span> <span id="fe3b38309f65z"></span></h2>
+<p><span id="e70c6f863ecyc"></span> <span id="5eb914c827539"></span> Use a prompt in English or Chinese. We recommend up to 4,500 tokens.</p>
+<table><thead><tr><th>Item</th><th>Input images</th><th>Output images</th></tr></thead><tbody><tr><td>Count</td><td>None for text-to-image. For edits, 1–10 reference images with 3.5 and 2.1, or 1–3 with 3.0.</td><td>For image URLs, set <code>n</code> to 1–6 (default 1). For Base64 output, <code>n</code> must be 1. The examples download only the first image.</td></tr><tr><td>Format</td><td>JPG, JPEG, PNG, BMP, TIFF, WebP, or GIF (first frame only). Up to 10 MB each.</td><td>PNG. By default, the API returns a URL.</td></tr><tr><td>Size</td><td>1–8,000 pixels per side. We recommend 384–2,048 pixels.</td><td>Total pixels range from 512 × 512 to 2,048 × 2,048.</td></tr><tr><td>Aspect ratio</td><td>1:10 to 10:1</td><td>1:8 to 8:1</td></tr></tbody></table>
+<p><span id="ca14ce5cee6m7"></span> <span id="ac07d69b4ag98"></span> Omit <code>size</code> to let the model choose dimensions based on the prompt. For the book fair poster, use <code>1536*1920</code> with DashScope and <code>1536x1920</code> with the OpenAI-compatible API. See <a href="/help/en/model-studio/image-model#ebc41fe492cyx">common aspect ratios</a>.</p>
+<h2 id="models-and-apis">Models and APIs <span id="435d878036n1t"></span> <span id="418c71d0b07el"></span> <span id="5e47636b7ekb5"></span> <span id="eea0c1fcf9qf7"></span></h2>
+<p>Qwen-Image 3.5 uses <code>agent</code> by default to rewrite prompts for generation and editing. Versions 3.0 and 2.1 default to <code>direct</code> and support <code>agent</code> only for text-to-image generation. Qwen-Image 2.1 Pro and Turbo use the prompt to decide whether to include an alpha channel.</p>
+<p><span id="supported-models"></span> Regions and deployment scopes for qwen-image-3.5</p>
+<section data-tag="tabbed-content-box" outputclass="tabbed-content-box" id="sec-tabs-6" class="tabbed-content-box section"><section id="singapore" class="section"><h4 id="singapore-h4">Singapore</h4><p>Deployment scopes: International and Global</p></section><section id="us-virginia" class="section"><h4 id="us-virginia-h4">US (Virginia)</h4><p>Deployment scope: Global</p></section><section id="china-beijing" class="section"><h4 id="china-beijing-h4">China (Beijing)</h4><p>Deployment scope: China Elastic Zone</p></section><section id="hong-kong-china" class="section"><h4 id="hong-kong-china-h4">Hong Kong (China)</h4><p>Deployment scope: Global</p></section><section id="germany-frankfurt" class="section"><h4 id="germany-frankfurt-h4">Germany (Frankfurt)</h4><p>Deployment scope: Global</p></section><section id="japan-tokyo" class="section"><h4 id="japan-tokyo-h4">Japan (Tokyo)</h4><p>Deployment scope: Global</p></section></section>
+<p>Regions and pricing　<a href="/help/en/model-studio/qwen-image-3-5#pricing">Qwen-Image 3.5</a> · <a href="/help/en/model-studio/model-pricing#9ecc1b872c7g4">Qwen-Image 3.0 series</a> · <a href="/help/en/model-studio/qwen-image-2-1-pro#h-2c1pro-price">Qwen-Image 2.1 Pro</a> · <a href="/help/en/model-studio/qwen-image-2-1-turbo#h-2c1turbo-price">Qwen-Image 2.1 Turbo</a></p>
+<p>API reference　<a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-sync-title">DashScope Sync</a> · <a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-async-title">DashScope Async</a> · <a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-openai-title">OpenAI-compatible API</a> · <a href="/help/en/model-studio/qwen-image-generation-and-editing-api-reference#6740266-sdk-title">Python SDK ≥ 2.0.1 / Java SDK</a></p>
+<p><span id="OajFO"></span> <span id="3e1e579599soq"></span> <span id="ae11776b04p4u"></span> <span id="129f7dfb3axu1"></span> <span id="5fb153423ct8z"></span> <span id="6b49b1be69q4c"></span> Related resources　<a href="/help/en/model-studio/image-model#image-download-domains">Download domain allowlist</a> · <a href="/help/en/model-studio/model-telemetry#h2-sec-overview">Model monitoring</a> · <a href="/help/en/model-studio/error-code">Errors</a> · <a href="/help/en/model-studio/rate-limit#11371335d3feh">Rate limits</a></p></div>
+</div>
+</article>
+<script type="text/javascript">
+window.storeDocs = {
+language: '$lang',
+docGithubLink: '$!githubInfo.url'
+}
+</script>
+<div class="nav-footer">
+ </div>
+<div class="alicloud-document-ask clearfix"></div>
+<div class="feedback-message" style="display:none;">
+<span class="hasfeedback acon acon-done-16"></span>
+Thank you! We've received your  feedback.
+</div>
+</div>
+<div class="col-log-2 col-md-2 col-sm-0 col-xs-0 nav-catalog">
+<div class="article-catalog" id="articleCatalog"></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script
+crossorigin
+src="https://g.alicdn.com/code/lib/??react/16.8.6/umd/react.production.min.js,react-dom/16.8.6/umd/react-dom.production.min.js"
+></script>
+<script
+src="https://g.alicdn.com/code/lib/lodash.js/4.17.21/lodash.min.js"
+crossorigin="anonymous"
+></script>
+<script src="//g.alicdn.com/aliyun-help/help-portal-fe/0.12.66/js/vendor.js"></script>
+<script src="//g.alicdn.com/aliyun-help/help-portal-fe/0.12.66/js/index.js"></script>
+<script defer src="https://cloud-assets.alicdn.com/alicdn/dawn/user-tracker/latest/js/index.js"></script>
+</body>
+</html>
