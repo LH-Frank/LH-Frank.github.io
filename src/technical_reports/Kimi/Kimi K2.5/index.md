@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "技术报告 Kimi|Kimi K2.5: Visual Agentic Intelligence"
-description: "补录 2026 年 8 月修订版。对照等量图文训练、视觉强化学习和智能体调度，核查 4.5 倍加速的适用条件。"
+description: "追踪 12 月修订版的视觉训练曲线，区分 OCRBench 起点、终点和最终模型，并重算并行搜索的收益。"
 model: Kimi
 lang: zh-CN
 date: 2026-12-21 00:00:00 +0800
@@ -14,9 +14,11 @@ permalink: /technical-reports/kimi-k2-5/
 
 # {{ page.title | escape }}
 
-Kimi Team · [arXiv 2602.02276v2](https://arxiv.org/abs/2602.02276) · [报告原文](https://arxiv.org/pdf/2602.02276) · 2026-02-02 首发，08-07 修订，2026-12-21 补录
+Kimi Team · [2026 年 8 月 7 日 v2](https://arxiv.org/pdf/2602.02276v2) · [12 月 30 日修订记录](https://arxiv.org/abs/2602.02276v3) · [v3 报告](https://arxiv.org/pdf/2602.02276v3) · 2027 年 1 月 2 日更新
 
 <div id="study" class="reading-point"></div>
+
+**本次修订影响哪项判断？** 图 2 的 OCRBench 曲线换了起点和绘图密度，MathVision 也改动了末两点。图下面的表 2 和最终结果表 4 保留原分数。下文对照两个版本，具体坐标和代码见[训练曲线核查](/blogs/evaluation/kimi-k25-curves/)。
 
 Kimi K2.5 在 BrowseComp 上的成绩，单智能体为 60.6，换成 Agent Swarm 后为 78.4。表 4 还有一行很重要。**给单智能体加上上下文管理，成绩就到了 74.9。** 拿哪一行当起点，决定了读者看到的差距是 17.8 分还是 3.5 分。
 
@@ -40,7 +42,7 @@ K2.5 从一个接近训练结束的 K2 语言模型检查点继续训练。第 2
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 1 · 固定图文总量，斜线内为两项独立分数 ↑">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v2#page=3">表 1 · 固定图文总量，斜线内为两项独立分数 ↑ ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v3#page=3">表 1 · 固定图文总量，斜线内为两项独立分数 ↑ ↗</a></caption>
     <thead><tr><th scope="col">先训文本</th><th scope="col">混训份数</th><th scope="col">视觉浓度</th><th scope="col">视觉推理 / OCR</th><th scope="col">视觉 / 文本知识</th><th scope="col">文本推理 / 代码</th></tr></thead>
     <tbody>
       <tr><th scope="row">0</th><td>100</td><td>10%</td><td>43.8 / 65.7</td><td>25.8 / 45.5</td><td>58.5 / 24.8</td></tr>
@@ -52,7 +54,7 @@ K2.5 从一个接近训练结束的 K2 语言模型检查点继续训练。第 2
 
 第三组只在最后 20 份里看图，20 × 50% 仍是 10 份。从最晚改到最早，视觉推理和 OCR 各多 4.8、4.2 分。文本推理的最高值却出现在中间组。附录图 9 里，中途突然加入视觉数据时，文本表现先回落再恢复。若只在刚切换数据时验收，就会高估长期损失。
 
-两种知识分项都随引入视觉数据的时间推迟而下降。代码在中、晚两组同为 24.0，未出现持续回落。文本推理的峰值还在中间组。评价引入时点要先说明优先保护哪种能力。
+图文混训开始得越晚，两种知识分项都越低。代码在中、晚两组同为 24.0。
 
 引入时间和混训浓度在这个设计里一起变化。它支持在固定图文总量下选择较早、较分散的方案，无法单独确定最佳比例。表 1 的 10% 是消融设置，也不能据此写出生产训练的数据清单。
 
@@ -62,13 +64,28 @@ K2.5 从一个接近训练结束的 K2 语言模型检查点继续训练。第 2
 
 [Zero-Vision SFT](/blogs/multimodal/zero-vision-sft/)用文本示范教模型调用程序。模型已经在预训练见过图文，也学过截图与代码的对应关系。能写裁剪程序仍然可能忽略图片。作者用必须依赖图像的定位、计数、图表、文档和理科题继续训练，再把筛选过的成功轨迹用于后续训练。
 
-{% include paper-figure.html id="kimi-k2-5-fig-2" %}
+{% include paper-figure.html id="kimi-k2-5-v3-fig-2" %}
+
+<div class="evidence-scroll" role="region" tabindex="0" aria-label="图 2 · 视觉强化学习曲线的首末点估读，单位为 %，括号内为绘图点数">
+  <table>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v3#page=4">图 2 · 视觉强化学习曲线的首末点估读，单位为 %，括号内为绘图点数 ↗</a></caption>
+    <thead><tr><th scope="col">任务</th><th scope="col">8 月 v2</th><th scope="col">12 月 v3</th><th scope="col">v3 表 4 最终分</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">OCRBench</th><td>79.4 → 91.0（81）</td><td>83.8 → 91.0（28）</td><td>92.3</td></tr>
+      <tr><th scope="row">MathVision</th><td>69.8 → 78.3（81）</td><td>69.8 → 77.7（81）</td><td>84.2</td></tr>
+      <tr><th scope="row">MMMU-Pro</th><td>71.3 → 76.0（81）</td><td>71.3 → 76.0（81）</td><td>78.5</td></tr>
+      <tr><th scope="row">CharXiv 推理</th><td>63.3 → 76.5（81）</td><td>63.3 → 76.5（81）</td><td>77.5</td></tr>
+    </tbody>
+  </table>
+</div>
+
+从[旧图 2](https://arxiv.org/pdf/2602.02276v2#page=4)读 OCRBench，首末点相差约 11.6 个百分点。修订后这段差值缩为 7.2 个百分点，原因在起点。横轴只有 RL FLOPs 的名称，无法确认两版从同一算力位置起画。两版[表 4](https://arxiv.org/pdf/2602.02276v3#page=12)给出的最终 OCRBench 都是 92.3。把它减去训练曲线的首点，会混入之后的训练和评测差异。
 
 第 2.3 节表 2 的前后对照和表 4 的最终系统给出了不同阶段的结果。
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 2、4 · 视觉强化学习前后与最终模型的纯文本成绩">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v2#page=4">表 2、4 · 视觉强化学习前后与最终模型的纯文本成绩 ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v3#page=4">表 2、4 · 视觉强化学习前后与最终模型的纯文本成绩 ↗</a></caption>
     <thead><tr><th scope="col">纯文本评测</th><th scope="col">视觉 RL 前</th><th scope="col">视觉 RL 后</th><th scope="col">最终系统</th></tr></thead>
     <tbody>
       <tr><th scope="row">MMLU-Pro</th><td>84.7</td><td>86.4</td><td>87.1</td></tr>
@@ -88,7 +105,7 @@ K2.5 从一个接近训练结束的 K2 语言模型检查点继续训练。第 2
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 5 · 每格为得分 ↑ 和平均输出词元数，K 表示千">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v2#page=13">表 5 · 每格为得分 ↑ 和平均输出词元数，K 表示千 ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v3#page=13">表 5 · 每格为得分 ↑ 和平均输出词元数，K 表示千 ↗</a></caption>
     <thead><tr><th scope="col">任务</th><th scope="col">K2 Thinking</th><th scope="col">K2.5</th></tr></thead>
     <tbody>
       <tr><th scope="row">AIME 2025</th><td>94.5（30K）</td><td>96.1（25K）</td></tr>
@@ -110,7 +127,7 @@ BrowseComp 看最终能否答对难搜的问题，WideSearch 用条目级 F1 衡
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="表 4 和表 6 · 同一 K2.5 的单智能体和群体设置，横线表示这里没有可比值">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v2#page=14">表 4 和表 6 · 同一 K2.5 的单智能体和群体设置，横线表示这里没有可比值 ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v3#page=14">表 4 和表 6 · 同一 K2.5 的单智能体和群体设置，横线表示这里没有可比值 ↗</a></caption>
     <thead><tr><th scope="col">任务</th><th scope="col">单智能体</th><th scope="col">单智能体加上下文管理</th><th scope="col">Agent Swarm</th></tr></thead>
     <tbody>
       <tr><th scope="row">BrowseComp</th><td>60.6</td><td>74.9</td><td>78.4</td></tr>

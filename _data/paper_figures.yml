@@ -2245,3 +2245,164 @@ baram-fig-17:
   source: Baram v1 · 图 17 · PDF 第 28 页
   url: https://arxiv.org/pdf/2612.46015v1#page=28
   caption: "从左往右，解码、按时送帧、实际接收各有不同的计时终点。图下方标出了启动缓冲和实时播放的条件。"
+kimi-k2-5-v3-fig-2:
+  image: kimi-k2-5-v3-fig-2.png
+  width: 1740
+  height: 988
+  source: Kimi K2.5 v3 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2602.02276v3#page=4
+  caption: "从左到右、从上到下依次为多学科理解、视觉数学、科研图表推理和文字识别。右下图没有标出每次评测消耗的 FLOPs。"
+dory2-fig-2:
+  image: dory2-fig-2.png
+  width: 1932
+  height: 1476
+  source: Dory2.0 4B v1 · 图 2 · PDF 第 4 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=4
+  caption: "输入和输出各算一次。中间 24 层用相同参数执行 k 遍，入口再次加入固定输入，出口控制本轮写回的幅度。"
+dory2-fig-3:
+  image: dory2-fig-3.png
+  width: 1932
+  height: 1036
+  source: Dory2.0 4B v1 · 图 3 · PDF 第 5 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=5
+  caption: "左边是受循环进度调节的残差层，右边三列是可放入其中的三种运算。GDP 先衰减旧状态，再按顺序写入三次。"
+dory2-fig-4:
+  image: dory2-fig-4.png
+  width: 1932
+  height: 264
+  source: Dory2.0 4B v1 · 图 4 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=9
+  caption: "每一步都保留多种循环深度。训练信号从助手词元的交叉熵，换成环境奖励，最后换成同模型多算一轮给出的逐词元反馈。"
+dory2-fig-5:
+  image: dory2-fig-5.png
+  width: 1932
+  height: 564
+  source: Dory2.0 4B v1 · 图 5 · PDF 第 12 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=12
+  caption: "看每条箭头的起点。学生先生成，教师只对这段回答打分。动态阶梯的最上端始终使用冻结的四轮模型。"
+dory2-fig-8:
+  image: dory2-fig-8.png
+  width: 1932
+  height: 1140
+  source: Dory2.0 4B v1 · 图 8 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=15
+  caption: "同一循环数下比较蒸馏前后。色块是相对变化，左侧两数的差值才是分数变化。最下面两行分别为 Elo 和综合分。"
+dory2-fig-9:
+  image: dory2-fig-9.png
+  width: 1580
+  height: 1168
+  source: Dory2.0 4B v1 · 图 9 · PDF 第 18 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=18
+  caption: "每项都用自己的一轮成本作分母。横向比较同一行的两根柱子，才能看到从两轮增加到四轮的代价。"
+dory2-fig-10:
+  image: dory2-fig-10.png
+  width: 1425
+  height: 795
+  source: Dory2.0 4B v1 · 图 10 · PDF 第 20 页
+  url: https://arxiv.org/pdf/2612.47240v1#page=20
+  caption: "相对普通四轮自回归解码的吞吐倍率。验证仍用四轮，浅层草稿每次提出四个候选词元。"
+elastic-latent-recurrence-fig-4:
+  image: elastic-latent-recurrence-fig-4.png
+  width: 1932
+  height: 884
+  source: Elastic Latent Recurrence v1 · 图 4 · PDF 第 11 页
+  url: https://arxiv.org/pdf/2610.12582v1#page=11
+  caption: "独立的 GPT-0.5B 消融。左图换状态更新规则，右图逐行固定训练深度，再沿列改变测试深度。"
+dory1-fig-5:
+  image: dory1-fig-5.png
+  width: 1904
+  height: 1152
+  source: Dory1.0-4B v1 · 图 5 · PDF 第 10 页
+  url: https://arxiv.org/pdf/2611.03998v1#page=10
+  caption: "前代 Dory1.0 早期检查点。每对柱子左侧为随机分配，右侧为按难度分配。首格用 Elo，其余为百分比。"
+resnet-fig-2:
+  image: resnet-fig-2.png
+  width: 810
+  height: 425
+  source: ResNet v1 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/1512.03385v1#page=2
+  caption: "输入 x 绕过两层带权重的计算，在加号处汇合，再经过 ReLU。捷径保持同样的张量形状。"
+resnet-fig-5:
+  image: resnet-fig-5.png
+  width: 1165
+  height: 425
+  source: ResNet v1 · 图 5 · PDF 第 6 页
+  url: https://arxiv.org/pdf/1512.03385v1#page=6
+  caption: "左侧基本块在 64 通道上做两次空间卷积。右侧瓶颈块只在中间的 64 通道做空间运算，外侧保持 256 通道。"
+resnet-fig-4:
+  image: resnet-fig-4.png
+  width: 1772
+  height: 572
+  source: ResNet v1 · 图 4 · PDF 第 5 页
+  url: https://arxiv.org/pdf/1512.03385v1#page=5
+  caption: "ImageNet 训练。细线看训练误差，粗线看中心单裁剪验证误差。左图普通网络加深后训练误差更大，右图换成残差块后次序反转。"
+resnet-fig-6:
+  image: resnet-fig-6.png
+  width: 1632
+  height: 420
+  source: ResNet v1 · 图 6 · PDF 第 8 页
+  url: https://arxiv.org/pdf/1512.03385v1#page=8
+  caption: "CIFAR-10 上虚线对应训练集，粗线对应测试集。右图专门放大 110 层与 1202 层在训练末期的差距。"
+densenet-fig-1:
+  image: densenet-fig-1.png
+  width: 1285
+  height: 930
+  source: DenseNet v5 · 图 1 · PDF 第 1 页
+  url: https://arxiv.org/pdf/1608.06993v5#page=1
+  caption: "五层稠密块，每层新添四张特征图。沿任一条彩线可以追踪同一份输出如何送到后续各层。"
+densenet-fig-2:
+  image: densenet-fig-2.png
+  width: 2048
+  height: 304
+  source: DenseNet v5 · 图 2 · PDF 第 3 页
+  url: https://arxiv.org/pdf/1608.06993v5#page=3
+  caption: "这张三块示意图说明分辨率在哪里变化。论文的 ImageNet 网络使用四个稠密块，具体层数见原表 1。"
+densenet-fig-3:
+  image: densenet-fig-3.png
+  width: 1570
+  height: 580
+  source: DenseNet v5 · 图 3 · PDF 第 6 页
+  url: https://arxiv.org/pdf/1608.06993v5#page=6
+  caption: "两张图都用 ImageNet 单裁剪 top-1 错误率。左图的横轴是参数量，右图换成测试运算量。"
+densenet-fig-5:
+  image: densenet-fig-5.png
+  width: 1265
+  height: 540
+  source: DenseNet v5 · 图 5 · PDF 第 8 页
+  url: https://arxiv.org/pdf/1608.06993v5#page=8
+  caption: "从行找源层、从列找接收层。黑框是过渡层或分类器，颜色是按输入特征图数量归一的权重绝对值统计。"
+piccolo15-fig-2:
+  image: piccolo15-fig-2.png
+  width: 1852
+  height: 700
+  source: Piccolo-1.5 v2 · 图 2 · PDF 第 2 页
+  url: https://arxiv.org/pdf/2611.24651v2#page=2
+  caption: "同一页材料支持动作选择、边框定位、多题联合打分和选择后解释。注意右侧的解释在决定之后生成。"
+piccolo15-fig-5:
+  image: piccolo15-fig-5.png
+  width: 1824
+  height: 1056
+  source: Piccolo-1.5 v2 · 图 5 · PDF 第 7 页
+  url: https://arxiv.org/pdf/2611.24651v2#page=7
+  caption: "从左侧两行勾叉开始读。两个模型错在同一题时先查训练覆盖，错在不同题时再考虑组合。下方另存实验依据和权重来源。"
+piccolo15-fig-7:
+  image: piccolo15-fig-7.png
+  width: 1844
+  height: 984
+  source: Piccolo-1.5 v2 · 图 7 · PDF 第 9 页
+  url: https://arxiv.org/pdf/2611.24651v2#page=9
+  caption: "左边比较两个起点，中间搜索不同层的混合系数，右边记录最好的开发集结果。下方是逐项净改对数。"
+piccolo15-fig-13:
+  image: piccolo15-fig-13.png
+  width: 1844
+  height: 632
+  source: Piccolo-1.5 v2 · 图 13 · PDF 第 15 页
+  url: https://arxiv.org/pdf/2611.24651v2#page=15
+  caption: "按论文从 1 开始的层号，先将 A 连做两次，再将 B 连做两次。9B 在视觉侧也重复了第 19 层。"
+piccolo15-fig-18:
+  image: piccolo15-fig-18.png
+  width: 1848
+  height: 576
+  source: Piccolo-1.5 v2 · 图 18 · PDF 第 30 页
+  url: https://arxiv.org/pdf/2611.24651v2#page=30
+  caption: "左图固定共享材料，横轴改变问题数。右图以分开打分为零点，水平线表示以原始材料为单位重采样得到的配对 95% 区间。"

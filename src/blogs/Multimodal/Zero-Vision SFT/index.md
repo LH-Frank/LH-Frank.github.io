@@ -9,7 +9,7 @@ date: 2026-12-21 00:00:00 +0800
 permalink: /blogs/multimodal/zero-vision-sft/
 ---
 
-Kimi Team · [Kimi K2.5 报告 v2，第 2 节、第 4.4 节及附录 B.3](https://arxiv.org/pdf/2602.02276) · [技术报告解读](/technical-reports/kimi-k2-5/) · [Kimi-VL v3，第 2.4 节](https://arxiv.org/pdf/2504.07491)
+Kimi Team · [Kimi K2.5 报告 v3，第 2 节、第 4.4 节及附录 B.3](https://arxiv.org/pdf/2602.02276v3) · [技术报告解读](/technical-reports/kimi-k2-5/) · [Kimi-VL v3，第 2.4 节](https://arxiv.org/pdf/2504.07491)
 
 ## Summary
 
@@ -58,7 +58,9 @@ Kimi Team · [Kimi K2.5 报告 v2，第 2 节、第 4.4 节及附录 B.3](https:
 
 ## 实验分析
 
-{% include paper-figure.html id="kimi-k2-5-fig-2" %}
+{% include paper-figure.html id="kimi-k2-5-v3-fig-2" %}
+
+2026 年 12 月的 v3 把 OCRBench 图上的 81 个点换成 28 个点。按各自纵轴换算，首末差由约 11.6 改为 7.2 个百分点。横轴缺少算力刻度，无法推断两版训练了多久。[图 2 版本对读和复算代码](/blogs/evaluation/kimi-k25-curves/)还列出了 MathVision 末两点的变化。
 
 图 2 的 MMMU Pro、MathVision、CharXiv 推理题和 OCRBench 四条曲线，都从文本微调后的起点进入视觉强化学习。横轴是后续强化学习的计算量。图里没有另一条等预算的高质量图文微调对照线。作者提到早期图文微调实验效果差，并提出视觉数据质量可能是原因。这些材料足以说明文本起步可行，尚不足以认定高质量图文示范普遍有害。
 
@@ -68,7 +70,7 @@ Kimi Team · [Kimi K2.5 报告 v2，第 2 节、第 4.4 节及附录 B.3](https:
 
 <div class="evidence-scroll" role="region" tabindex="0" aria-label="K2.5 表 4，最终模型分数 ↑，与图 2 的训练曲线分开读">
   <table>
-    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v2#page=12">K2.5 表 4，最终模型分数 ↑，与图 2 的训练曲线分开读 ↗</a></caption>
+    <caption class="evidence-note"><a href="https://arxiv.org/pdf/2602.02276v3#page=12">K2.5 表 4，最终模型分数 ↑，与图 2 的训练曲线分开读 ↗</a></caption>
     <thead><tr><th scope="col">模型</th><th scope="col">OCRBench</th><th scope="col">CharXiv 推理</th></tr></thead>
     <tbody>
       <tr><th scope="row">Kimi K2.5</th><td>92.3</td><td>77.5</td></tr>
